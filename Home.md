@@ -266,3 +266,4 @@ memorywise (on host). Currently also hardcoded to use CPU. This is the only pure
 
 If you prefer using e-mail for contact, use the following address:
 
+![Contact](https://github.com/villekf/OMEGA/blob/master/docs/contact.png)
