@@ -82,7 +82,7 @@ imaging only.
 
 **Source coordinates (source_LMF)** = Are source coordinates obtained? Set to true if you want to save the "true" image. data_bytes needs to be 16 if this is set to true. data_bytes can be 16 even if this is false if source coordinates were saved during the simulation.
 
-**Clock time step (clock_time_step)** = What is the clock time step. This should be a value that when multiplied with the clock time step from the cch-files equals 1. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would (1e12).
+**Clock time step (clock_time_step)** = What is the clock time step. This should be a value that when multiplied with the clock time step from the cch-files equals 1. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would be 1e12.
 
 
 ### Root data format settings (only gate_main.m):
@@ -119,7 +119,7 @@ imaging only.
 
 **Number of sinograms used in reconstruction (NSinos)** = Less sinograms can be used in the reconstruction process itself (e.g. only parallel LORs). This is an experimental feature.
 
-**Distance side (ndist_side)** = When Ndist value is even, then one extra distance value has to be taken either from the "negative" or "positive" side. With this you can specific whether this is from the "negative" (+1) or "positive" (-1).
+**Distance side (ndist_side)** = When Ndist value is even, then one extra distance value has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value.
 
 **Sinogram rotation (offangle)** = How much is the sinogram rotated? Should be based on the total number of all detectors.
 
@@ -144,9 +144,9 @@ imaging only.
 **Only reconstructions (only_reconstruction)** = This skips all other steps except the reconstruction phase. Precompute step is also skipped even if set to true. All necessary data is loaded from the previously computed mat-files.
 
 **Use raw data (use_raw_data)** = Set this to true if you want to use raw list-mode data. I.e. data that has not been compressed at all. This step requires its own precompute phase. In order to use raw list-mode data with non-GATE data, 
-the data has to be formatted such that the measurement matrix has a size of total number of detectors X total number of detectors. This matrix should contain counts for all possible LOR combinations (e.g. element on row 5 and column 20 would have coincidences detected by detectors 5 and 20).
+the data has to be formatted such that the measurement matrix has a size of total number of detectors X total number of detectors (or alternatively the same in vector form). This matrix should contain counts for all possible LOR combinations (e.g. element on row 5 and column 20 would have coincidences detected by detectors 5 and 20).
 
-**How many pixels a LOR traverses (precompute_lor)** = This option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. This allows for more efficient memory management. This option also has to be set to true if you want to use OpenCL reconstruction. It is highly recommended to use this option. The only reason not to use this would be, if you know you will only do a single reconstruction ever. The precompute step has to be repeated if the image or sinogram dimensions are changed.
+**How many pixels a LOR traverses (precompute_lor)** = This option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. This allows for more efficient memory management. This option also has to be set to true if you want to use OpenCL reconstruction. It is highly recommended to use this option. The only reason not to use this would be, if you know you will only do a single reconstruction ever or if you constantly change your image and/or sinogram size. The precompute step has to be repeated if the image and/or sinogram dimensions are changed.
 
 **Precompute everything (precompute_all)** = This option causes the prepass phase to compute all mat-files even if they were not selected. E.g. if you use sinogram data, also all precomputations for raw list-mode data are done.
 
@@ -155,17 +155,17 @@ the data has to be formatted such that the measurement matrix has a size of tota
 
 ### Reconstruction properties (applies to both):
 
-**Reconstruction method (reconstruction_method)** = This option determines how the reconstructions and the system matrix are done. In all cases the system matrix is done through a mex-file. If set to 1, then all reconstructions will be done purely in MATLAB using nothing, but MATLAB commands. Method 1 also has the most amount of algorithms available. Method 2 is OpenCL/ArrayFire reconstruction and everything is done in a mex-file. In method 2 both the system matrix creation and reconstruction are performed on the device. With method 2, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to the methods 1 and 3. If set to 3, then all the computations are done sequentially. This is basically a matrix-free method that allows reconstruction of larger systems and image sizes without significant memory usage. However, this method is also most likely slower. Method 4 is similar to method 3, as it is a matrix-free method, but the computations are done by using OpenCL/ArrayFire. 
+**Reconstruction method (reconstruction_method)** = This option determines how the reconstructions and the system matrix are done. In all cases the system matrix is done through a mex-file. If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Method 1 also has the most amount of algorithms available. Method 2 is OpenCL/ArrayFire reconstruction and everything is done in a mex-file. In method 2 both the system matrix creation and reconstruction are performed on the device. With method 2, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to methods 1 and 3. If set to 3, then all the computations are done sequentially. This is basically a matrix-free method that allows reconstruction of larger systems and image sizes without significant memory usage. However, this method is also most likely slower. Method 4 is similar to method 3, as it is a matrix-free method, but the computations are done by using OpenCL/ArrayFire allowing parallel computations. 
 
 Method 1 should be used when you want to use algorithms other than OSEM or MLEM. Or if you don't want to use any additional dependencies like OpenCL and ArrayFire. Method 2 should be used when you just need OSEM and want speed. Method 3 if you need MLEM or have very large dimensions (e.g. using raw data), but for some reason can't use method 4. 
 
 **Device (use_device)** = This determines the device used in methods 2 and 4. On OpenCL this should include your GPUs and CPUs. Usually GPUs are first and then CPUs. I.e. if you have two GPUs and a CPU, then device 0 should be the "primary" GPU, device 1 the "secondary" GPU and device 2 the CPU.
 
-**Use MLEM/OSEM/etc.** = When any of these are set to true, the specific algorithm is computed. This is dependent on the reconstruction method used though. I.e. if method 2 is selected only OSEM has any effect.
+**Use MLEM/OSEM/etc.** = When any of these are set to true, the specific algorithm is computed. This is dependent on the reconstruction method used though. I.e. if method 2 is selected, only OSEM has any effect.
 
 **Number of iterations (Niter)** = The number of iterations.
 
-**Number of subsets (subsets)** = In subset methods, this value determines that in how many subsets is the sinogram/raw data divided. If you are using sinogram data, then subsets are taken along the angle dimension. For raw data, the subsets are selected randomly.
+**Number of subsets (subsets)** = In subset methods, this value determines the number of subsets that the sinogram/raw data is divided into. If you are using sinogram data, then subsets are taken along the angle dimension. For raw data, the subsets are selected randomly.
 
 **Initial value (x0)** = The initial value of all of the reconstruction methods.
 
@@ -235,7 +235,7 @@ All the algorithms implemented in method 1 are also available as separate functi
 ### visualize_pet.m:
 
 This file contains some optional visualization options. You can plot a single reconstruction. Iterations from a single 
-reconstruction. A group of different algorithms. The "true" image and a single reconstruction.  The "true" image and 
+reconstruction. A group of different algorithms. The "true" image and a single reconstruction. The "true" image and 
 several different reconstruction algorithms. 3D volume of one reconstruction by using the file exchange file [vol3d v2](https://se.mathworks.com/matlabcentral/fileexchange/22940-vol3d-v2).
 
 
