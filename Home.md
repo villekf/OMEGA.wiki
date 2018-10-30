@@ -58,7 +58,7 @@ determined as in the example.
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or root.
 
 **R-sector indices (rsector_ind1/2)** = Since the ASCII data is organized in columns this refers to the columns that 
-correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single.
+correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the [GATE wiki](http://wiki.opengatecollaboration.org/index.php/Users_Guide:Data_output#Coincidences_files_:_gateCoincidences.dat.28.bin.29).
 
 **Module and crystal indices (module_ind1/2, crs_ind1/2)** = Same as above, but with modules and crystals. If you use ECAT geometry then for modules use either 0 or empty vector.
 
