@@ -10,7 +10,7 @@ NOTE: Using ROOT data, as mentioned in readme, can cause MATLAB to crash during 
 
 Extracting the trues, randoms and/or scatter has no effect on the actual coincidences. I.e. they will also be extracted same regardless if any of the trues, randoms or scatter is extracted.
 
-All coincidences that are from different events (i.e. not from the same annihilation) will be considered as randoms. All coincidences that come from the same event, but have scattered in at least one of the four possibilities are considered scatter. All coincidences that originate from the same event, but have not scattered are considered as trues.
+All coincidences that are from different events (i.e. not from the same annihilation) will be considered as randoms. All coincidences that come from the same event but have scattered in at least one of the four possibilities are considered scatter. All coincidences that originate from the same event but have not scattered are considered as trues.
 
 ### Usage
 
@@ -40,11 +40,15 @@ Set `options.use_LMF = true` and specify the number of bytes in the LMF header a
 
 The location of the LMF .ccs files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
 
+You need to run install_mex before LMF support is available.
+
 NOTE: The source image can be unreliable with LMF data.
 
 **Using ROOT data**
 
 Simply set `options.use_root = true`. The location of the ROOT .root files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
+
+You need to run install_mex before ROOT support is available (Linux only).
 
 **Loading and saving data**
 
@@ -54,4 +58,4 @@ Sinograms can be formed of all the above data by running the next section. All t
 
 **Reconstruction**
 
-If you wish to reconstruct any data, run the next line. The selected data (trues, scatter, coincidences [default]) will be automatically selected.
+If you wish to reconstruct any data, run the next section. The selected data (trues, scatter, coincidences [default]) will be automatically selected.
