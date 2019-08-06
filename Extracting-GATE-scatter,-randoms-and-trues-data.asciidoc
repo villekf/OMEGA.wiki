@@ -1,4 +1,3 @@
-= Extracting GATE scatter, randoms and trues data
 
 :toc:
 
