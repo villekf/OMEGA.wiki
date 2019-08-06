@@ -22,11 +22,13 @@ Setting `options.obtain_trues = true` causes automatic extraction of trues. You 
 
 `options.store_scatter = true` allows the storing of scatter. However, in order to store scatter at least one element in the next vector needs to be 1. `options.scatter_components` stores the different scatter components as mentioned in introduction. The first one is Compton scattering in the phantom, second Compton scattering in the detector, this Rayleigh scattering in the phantom and fourth Rayleigh scattering in the detector. E.g. setting `options.scatter_components = [1 0 1 0]` stores only the Compton and Rayleigh scattering in the phantom, while scatter in the detectors will be ignored and not included either in the scatter data or trues. As with true data, you can optionally choose to reconstruct the scatter data by setting `options.reconstruct_scatter = true`. Only one of trues, scatter or coincidences can be reconstructed at the same time. 
 
-Randoms can be obtained by putting `options.store_randoms = true`. The randoms obtained like this will not be used for randoms correction if it is selected. Both the actual randoms and delayed coincidences (if selected in GATE) can be extracted at the same time and separately.
+Randoms can be obtained by putting `options.store_randoms = true`. The randoms obtained like this will not be used for randoms correction if it is selected. Both the actual randoms and delayed coincidences (if selected in GATE) can be extracted at the same time and in separate variables.
 
 The "true" image can be optionally stored as well by putting `options.source = true`. This will create a separate mat-file named `machine_name '_Ideal_image_coordinates_' name '_ASCII.mat'`, where `machine_name` is the name of the machine you've specified and `name` the name of the examination you've specified. The last elements of `C` contains the trues (e.g. `C{end}`), `RA` contains randoms and `SC` scatter. Randoms and scatter are stored as singles in the true images.
 
 Only ONE of the below output data can be used at a time (e.g. you cannot extract both LMF and ASCII data at the same time).
+
+If you intent to form sinograms as well, the SINOGRAM PROPERTIES block also needs to be filled with correct values.
 
 **Using ASCII data**
 
@@ -49,6 +51,8 @@ NOTE: The source image can be unreliable with LMF data.
 Simply set `options.use_root = true`. The location of the ROOT .root files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
 
 You need to run install_mex before ROOT support is available (Linux only).
+
+NOTE: Using ROOT data, as mentioned in the readme and above, can cause MATLAB to crash during GUI activity (using editor, viewing variables, new files in current folder, new text/values in command window). This can be prevented by using MATLAB in the -nodesktop mode (i.e. `matlab -nodesktop`) without any GUIs though you might still experience segmentation faults and should get one when you exit MATLAB. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file).
 
 **Loading and saving data**
 
