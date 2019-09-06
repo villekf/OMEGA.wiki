@@ -1,6 +1,6 @@
-## Function help
-
 :toc:
+
+## Function help
 
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
