@@ -73,7 +73,7 @@ imaging only.
 **Clock time step (clock_time_step)** = What is the clock time step. This should be a value that when multiplied with the clock time step from the cch-files equals 1. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would be 1e12.
 
 
-### Root data format settings (only gate_main.m):
+## Root data format settings (only gate_main.m):
 
 **use Root (use_root)** = True if you want to use GATE Root files as input data, false if you want to use ASCII or LMF.
 
