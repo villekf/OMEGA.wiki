@@ -1,5 +1,7 @@
 ## Function help
 
+:toc:
+
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
 ### gate_main.m and nongate_main.m:
