@@ -1,10 +1,8 @@
 :toc:
 
-## Function help
-
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
-### gate_main.m and nongate_main.m:
+# gate_main.m and nongate_main.m:
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties.
 
@@ -41,7 +39,7 @@ determined as in the example.
 **Machine name** = The name of your machine. Used for naming purposes.
 
 
-### ASCII data format settings (only gate_main.m):
+## ASCII data format settings (only gate_main.m):
 
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or root.
 
@@ -56,7 +54,7 @@ imaging only.
 **Source indices (source_index1/2)** = Columns corresponding to the source indices. Use empty vector or 0 if not used.
 
 
-### LMF data format settings (only gate_main.m):
+## LMF data format settings (only gate_main.m):
 
 **use LMF (use_LMF)** = True if you want to use GATE LMF files as input data, false if you want to use ASCII or root.
 
@@ -82,7 +80,7 @@ imaging only.
 **Source coordinates (source)** = Are source coordinates obtained? Set to true if you want to save the "true" image.
 
 
-### Reconstructed image properties (applicable to both):
+## Reconstructed image properties (applicable to both):
 
 **Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. This has to be equal to Ny.
 
@@ -91,7 +89,7 @@ imaging only.
 **Image size in z-direction (Nz)** = If the total image size is 128x128x63 then this is 63.
 
 
-### Sinogram properties (applicable to both): 
+## Sinogram properties (applicable to both): 
 
 **Span (span)** = The span factor (also called axial compression). The higher the number, the greater the compression of oblique LORs).
 
@@ -114,14 +112,14 @@ imaging only.
 **Sinogram rotation (offangle)** = How much is the sinogram rotated? Should be based on the total number of all detectors.
 
 
-### Dynamic imaging properties (applies to both), experimental feature:
+## Dynamic imaging properties (applies to both), experimental feature:
 
 **Total time (tot_time)** = The total time of the experiment.
 
 **Number of time step (partitions)** = How many time steps there are in the dynamic case.
 
 
-### Miscellanous properties (applies to both):
+## Miscellanous properties (applies to both):
 
 **Name (name)** = Name of the experiment/simulation/whatever. Used for naming purposes.
 
@@ -145,7 +143,7 @@ the data has to be formatted such that the measurement matrix has a size of tota
 **Status messages (verbose)** = If this is set to true, then you will receive occasional status messages and also elapsed time of functions.
 
 
-### Reconstruction properties (applies to both):
+## Reconstruction properties (applies to both):
 
 **Reconstruction method (reconstruction_method)** = This option determines how the reconstructions and the system matrix are done. In all cases the system matrix is done through a mex-file. If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Method 1 also has the most amount of algorithms available. Method 2 is OpenCL/ArrayFire reconstruction and everything is done in a mex-file. In method 2 both the system matrix creation and reconstruction are performed on the device. With method 2, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to methods 1 and 3. If set to 3, then all the computations are done sequentially. This is basically a matrix-free method that allows reconstruction of larger systems and image sizes without significant memory usage. However, this method is also most likely slower. Method 4 is similar to method 3, as it is a matrix-free method, but the computations are done by using OpenCL/ArrayFire allowing parallel computations. 
 
@@ -175,7 +173,7 @@ Method 1 should be used when you want to use algorithms other than OSEM or MLEM.
 
 
 
-### precompute_data.m and precompute_data_nongate.m:
+# precompute_data.m and precompute_data_nongate.m:
 
 These files compute the necessary files required for the reconstruction or sinogram formation processes. These include 
 detector coordinates, sinogram coordinates and how many pixels each LOR traverses. 
@@ -190,41 +188,41 @@ detector coordinates, sinogram coordinates and how many pixels each LOR traverse
 
 
 
-### load_GATE_data.m:
+# load_GATE_data.m:
 
 This file loads either the ASCII, LMF or Root data into MATLAB. First goes through all the files and then saves them in different formats depending on whether sinogram or raw data was selected. Raw data can be used immediately after this step. Source images are saved if the corresponding values were set to true.
 
 
 
-### form_sinograms.m:
+# form_sinograms.m:
 
 This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 50 to 67 form the Michelograms.
 
 
 
-### reconstruction_main.m:
+# reconstruction_main.m:
 
 The main reconstruction file. Handles all the reconstruction methods for all types of data.
 
 
 
-### observation_matrix_formation_nongate.m:
+# observation_matrix_formation_nongate.m:
 
 This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. For non-GATE data only.
 
 
 
-### observation_matrix_formation.m:
+# observation_matrix_formation.m:
 
 Same as above, but for GATE data and used when precompute_obs_matrix is set to true. Untested.
 
 
-### Various algorithm functions:
+# Various algorithm functions:
 
 All the algorithms implemented in method 1 are also available as separate functions and can be found from the bottom of nongate_main-file. These functions include the system matrix computation as well. These can be computed either manually or by setting singe_reconstructions to true and running the nongate_main-file.
 
 
-### visualize_pet.m:
+# visualize_pet.m:
 
 This file contains some optional visualization options. You can plot a single reconstruction. Iterations from a single 
 reconstruction. A group of different algorithms. The "true" image and a single reconstruction. The "true" image and 
@@ -232,7 +230,7 @@ several different reconstruction algorithms. 3D volume of one reconstruction by 
 
 
 
-### Additional files that are included, but not used:
+# Additional files that are included, but not used:
 
 **siddon_atten.m:**
 
