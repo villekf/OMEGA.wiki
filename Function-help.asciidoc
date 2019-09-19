@@ -6,12 +6,11 @@ Below is an explanation on what the various main-files and major functions do an
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties.
 
-The first section contains the device parameters and is included in both files. These include (name in parenthesis is 
-the MATLAB variable name):
+## MACHINE PROPERTIES
 
-**Number of rings (rings)** = The physical number of rings on your machine. If your machine contains pseudo rings, they are not counted here.
+The first section contains the device parameters and is included in both files. These include (name in parenthesis is the MATLAB variable name):
 
-**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each ring. If you have cylindrical PET geometry then this should be the amount of R-sectors/modules per ring. For ECAT it is the amount of blocks/R-sectors. If you need more help, see the included example. (# R E P E A T R S E C T O R)
+**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each ring. If you have cylindrical PET geometry then this should be the amount of R-sectors/modules per ring. For ECAT it is the amount of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
 
 **Linear multiply (linear_multip)** = The repeater number in GATE. See the example on how this compares with the GATE macros (# R E P E A T M O D U L E). For non-GATE it is the number of blocks in axial direction.
 
