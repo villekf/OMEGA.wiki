@@ -2,7 +2,7 @@
 
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
-# gate_main.m and nongate_main.m:
+# gate_main.m and nongate_main.m
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties.
 
@@ -22,23 +22,36 @@ The first section contains the device parameters and is included in both files. 
 
 **Bore diameter (diameter)** = Diameter of the machine bore. I.e. distance between perpendicular crystals.
 
-**Transaxial field-of-view (FOVa)** = Transaxial field-of-view (x- and y-direction), i.e. the reconstructed image location.
+**Transaxial field-of-view (FOVa_x)** = Transaxial field-of-view (x-direction), i.e. the reconstructed image location.
+
+**Transaxial field-of-view (FOVa_y)** = Transaxial field-of-view (y-direction), i.e. the reconstructed image location.
 
 **Axial FOV (axial_fov)** = Same as above, but in axial (z) direction.
 
-**Pseudo detectors (pseudot)** = The location of the pseudo rings. E.g. if you have 9 physical rings and 2 pseudo rings, and the pseudo rings are after every third ring then pseudot = [4,8]. If you have no pseudo rings, simply use empty vector. Do not use 0.
+**Pseudo rings (pseudot)** = The number of pseudo rings. Use 0 or [] if none.
 
 **Detectors per ring (det_per_ring)** = Number of detectors per ring without pseudo detectors. Can be automatically 
 determined as in the example.
 
-**Detectors per ring w/ pseudo detectors (det_w_pseudo)** = Same as above, but with pseudo detectors included.
+**Detectors per ring w/ pseudo detectors (det_w_pseudo)** = Same as above, but with pseudo detectors included. Since pseudo detectors are usually included in each detector block, you can determine this number by adding +1 to crystals per block. E.g. ``options.det_w_pseudo = options.blocks_per_ring*(options.cryst_per_block + 1);``
+
+**Total number of rings (rings)** = Number of crystal rings. Can be computed automatically.
 
 **Total number of detectors (detectors)** = Can be automatically determined.
 
 **Machine name** = The name of your machine. Used for naming purposes.
 
+## GATE SPECIFIC SETTINGS
 
-## ASCII data format settings (only gate_main.m):
+**Obtain trues (obtain_trues)** = If this is set to true, then the true coincidences are extracted separately from the GATE data. In order to obtain trues with ASCII or LMF format data, you need to enable event ID and scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the trues are obtained in the raw data format, but they can be transformed into sinogram format. True coincidences are coincidences without any random or scattered coincidences.
+
+**Reconstruct trues (reconstruct_trues)** = If this is set to true, then the true coincidences are used in the image reconstruction automatically. Requires an existing trues data file (sinogram or raw data).
+
+**Store scatter (store_scatter)** = If this is set to true, then the scattered coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the scatter data are obtained in the raw data format, but they can be transformed into sinogram format. The user can specify which scatter components to include, see below.
+
+**Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default all four are enabled. This variable only works if ``options.store_scatter = true``.
+
+## ASCII data format settings (only gate_main.m)
 
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or root.
 
