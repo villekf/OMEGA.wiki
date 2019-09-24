@@ -43,15 +43,25 @@ determined as in the example.
 
 ## GATE SPECIFIC SETTINGS
 
+These apply only to ``gate_main.m``.
+
 **Obtain trues (obtain_trues)** = If this is set to true, then the true coincidences are extracted separately from the GATE data. In order to obtain trues with ASCII or LMF format data, you need to enable event ID and scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the trues are obtained in the raw data format, but they can be transformed into sinogram format. True coincidences are coincidences without any random or scattered coincidences.
 
 **Reconstruct trues (reconstruct_trues)** = If this is set to true, then the true coincidences are used in the image reconstruction automatically. Requires an existing trues data file (sinogram or raw data).
 
-**Store scatter (store_scatter)** = If this is set to true, then the scattered coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the scatter data are obtained in the raw data format, but they can be transformed into sinogram format. The user can specify which scatter components to include, see below.
+**Store scatter (store_scatter)** = If this is set to true, then the scattered coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the scatter data are obtained in the raw data format, but they can be transformed into sinogram format. The user can specify which scatter components to include, see below. This data is not used for scatter correction.
 
 **Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default all four are enabled. This variable only works if ``options.store_scatter = true``.
 
-## ASCII data format settings (only gate_main.m)
+**Reconstruct scatter (reconstruct_scatter)** = As with trues, when set to true then the scattered coincidences are used in the image reconstruction automatically. Requires an existing scatter data file (sinogram or raw data). Trues take precedence over scatter, i.e. if both this and trues are set to true, then only trues are reconstructed. 
+
+**Store randoms (store_randoms)** = If this is set to true, then the true random coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable event ID in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the randoms data are obtained in the raw data format, but they can be transformed into sinogram format. This includes all coincidences that do not share the same event ID. These counts are not used for randoms correction; delayed coincidences can be used for randoms correction.
+
+**Obtain source coordinates (source)** = If this is set to true, then the source coordinates of all the coincidences are saved in separate variable(s) and stored in mat-file. These can then be used to form the original decay image. Separate matrices are created for all different cases (prompts, trues, scatter and randoms) if any of them have been selected. E.g. if ``store_trues = true``, then the source image containing only the coordinates of the true coincidences are saved. Scatter and randoms are stored as singles, trues as coincidences (only one count at each coordinate) and prompts both as coincidences and singles.
+
+NOTE: Source coordinates obtained from LMF data can be unreliable.
+
+### ASCII DATA FORMAT SETTINGS
 
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or root.
 
@@ -66,7 +76,7 @@ imaging only.
 **Source indices (source_index1/2)** = Columns corresponding to the source indices. Use empty vector or 0 if not used.
 
 
-## LMF data format settings (only gate_main.m):
+### LMF DATA FORMAT SETTINGS
 
 **use LMF (use_LMF)** = True if you want to use GATE LMF files as input data, false if you want to use ASCII or root.
 
@@ -85,14 +95,11 @@ imaging only.
 **Clock time step (clock_time_step)** = What is the clock time step. This should be a value that when multiplied with the clock time step from the cch-files equals 1. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would be 1e12.
 
 
-## Root data format settings (only gate_main.m):
+### ROOT DATA FORMAT SETTINGS
 
 **use Root (use_root)** = True if you want to use GATE Root files as input data, false if you want to use ASCII or LMF.
 
-**Source coordinates (source)** = Are source coordinates obtained? Set to true if you want to save the "true" image.
-
-
-## Reconstructed image properties (applicable to both):
+## IMAGE PROPERTIES
 
 **Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. This has to be equal to Ny.
 
@@ -101,7 +108,7 @@ imaging only.
 **Image size in z-direction (Nz)** = If the total image size is 128x128x63 then this is 63.
 
 
-## Sinogram properties (applicable to both): 
+## SINOGRAM PROPERTIES
 
 **Span (span)** = The span factor (also called axial compression). The higher the number, the greater the compression of oblique LORs).
 
@@ -124,14 +131,17 @@ imaging only.
 **Sinogram rotation (offangle)** = How much is the sinogram rotated? Should be based on the total number of all detectors.
 
 
-## Dynamic imaging properties (applies to both), experimental feature:
+## CORRECTIONS
+
+
+## DYNAMIC IMAGING PROPERTIES
 
 **Total time (tot_time)** = The total time of the experiment.
 
 **Number of time step (partitions)** = How many time steps there are in the dynamic case.
 
 
-## Miscellanous properties (applies to both):
+## MISCELLANEOUS PROPERTIES
 
 **Name (name)** = Name of the experiment/simulation/whatever. Used for naming purposes.
 
@@ -155,13 +165,19 @@ the data has to be formatted such that the measurement matrix has a size of tota
 **Status messages (verbose)** = If this is set to true, then you will receive occasional status messages and also elapsed time of functions.
 
 
-## Reconstruction properties (applies to both):
+## RECONSTRUCTION PROPERTIES
+
+### IMPLEMENTATIONS
 
 **Reconstruction method (reconstruction_method)** = This option determines how the reconstructions and the system matrix are done. In all cases the system matrix is done through a mex-file. If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Method 1 also has the most amount of algorithms available. Method 2 is OpenCL/ArrayFire reconstruction and everything is done in a mex-file. In method 2 both the system matrix creation and reconstruction are performed on the device. With method 2, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to methods 1 and 3. If set to 3, then all the computations are done sequentially. This is basically a matrix-free method that allows reconstruction of larger systems and image sizes without significant memory usage. However, this method is also most likely slower. Method 4 is similar to method 3, as it is a matrix-free method, but the computations are done by using OpenCL/ArrayFire allowing parallel computations. 
 
 Method 1 should be used when you want to use algorithms other than OSEM or MLEM. Or if you don't want to use any additional dependencies like OpenCL and ArrayFire. Method 2 should be used when you just need OSEM and want speed. Method 3 if you need MLEM or have very large dimensions (e.g. using raw data), but for some reason can't use method 4. 
 
 **Device (use_device)** = This determines the device used in methods 2 and 4. On OpenCL this should include your GPUs and CPUs. Usually GPUs are first and then CPUs. I.e. if you have two GPUs and a CPU, then device 0 should be the "primary" GPU, device 1 the "secondary" GPU and device 2 the CPU.
+
+### PROJECTOR
+
+### RECONSTRUCTION SETTINGS
 
 **Use MLEM/OSEM/etc.** = When any of these are set to true, the specific algorithm is computed. This is dependent on the reconstruction method used though. I.e. if method 2 is selected, only OSEM has any effect.
 
@@ -177,9 +193,13 @@ Method 1 should be used when you want to use algorithms other than OSEM or MLEM.
 
 **Name of attenuation datafile (attenuation_datafile)** = The name of the file that contains the attenuation data. The file has to be a mat-file found in path and contain only the attenuation data. The attenuation data also has to be in the form of attenuation images (no LOR attenuation data). Dimensions also have to match that of the image size and the values need to have been scaled already for 511 keV.
 
+### MISC SETTINGS
+
 **Use Shuffle (use_Shuffle)** = Whether the MATLAB file exchange code [Shuffle](https://se.mathworks.com/matlabcentral/fileexchange/27076-shuffle) is used. Applies only to raw data. Speeds up the pre-process a bit and also uses less memory.
 
 **Use FSparse (use_fsparse)** = Whether [FSparse](https://github.com/stefanengblom/stenglib) is used. Only used if precompute_lor is set to false.
+
+### RECONSTRUCTION ALGORITHMS
 
 **Various image reconstruction parameters** = These parameters affect the reconstruction of all the other algorithms except MLEM and OSEM. See gate_main.m, nongate_main.m or the corresponding articles for more information on these.
 
