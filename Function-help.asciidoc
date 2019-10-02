@@ -105,9 +105,9 @@ imaging only.
 
 ## IMAGE PROPERTIES
 
-**Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. This has to be equal to Ny.
+**Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. Non-square sizes are technically supported, but untested.
 
-**Image size in y-direction (Ny)** = If the total image size is 128x128x63 then this is 128. This has to be equal to Nx.
+**Image size in y-direction (Ny)** = If the total image size is 128x128x63 then this is 128. Non-square sizes are technically supported, but untested. 
 
 **Image size in z-direction (Nz)** = If the total image size is 128x128x63 then this is 63.
 
