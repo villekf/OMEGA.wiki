@@ -7,7 +7,7 @@ OMEGA allows the import of GATE scatter, randoms and trues data into MATLAB eith
 
 Randoms are supported by all three formats (ASCII, LMF and ROOT). LMF only supports Compton scattering in the phantom, while ASCII and ROOT support also Compton scattering in the detector, Rayleigh scattering in the phantom and Rayleigh scattering in the detector. You can select any one of these in gate_main.m (options.scatter_components). Trues will be selected from coincidences that originate from the same event and have not gone through any scattering (as indicated by the GATE output files).
 
-NOTE: Using ROOT data, as mentioned in readme, can cause MATLAB to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file). ROOT is not supported on Windows.
+NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/master/README.md[readme], can cause MATLAB to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file). This issue is not present on Octave. ROOT is not supported on Windows on either MATLAB or Octave. 
 
 Extracting the trues, randoms and/or scatter has no effect on the actual coincidences. I.e. they will also be extracted same regardless if any of the trues, randoms or scatter is extracted.
 
@@ -53,7 +53,7 @@ Simply set `options.use_root = true`. The location of the ROOT .root files is sp
 
 You need to run install_mex before ROOT support is available (Linux only).
 
-NOTE: Using ROOT data, as mentioned in the readme and above, can cause MATLAB to crash during GUI activity (using editor, viewing variables, new files in current folder, new text/values in command window). This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`) without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file).
+NOTE: Using ROOT data, as mentioned in the readme and above, can cause MATLAB to crash during GUI activity (using editor, viewing variables, new files in current folder, new text/values in command window). This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`) without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file). This issue is not present on Octave.
 
 === Loading and saving data
 
