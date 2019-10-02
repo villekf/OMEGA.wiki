@@ -63,7 +63,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 ### ASCII DATA FORMAT SETTINGS
 
-**use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or root.
+**use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or ROOT.
 
 **R-sector indices (rsector_ind1/2)** = Since the ASCII data is organized in columns this refers to the columns that 
 correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the [GATE wiki](http://wiki.opengatecollaboration.org/index.php/Users_Guide:Data_output#Coincidences_files_:_gateCoincidences.dat.28.bin.29).
@@ -75,14 +75,18 @@ imaging only.
 
 **Source indices (source_index1/2)** = Columns corresponding to the source indices. Use empty vector or 0 if not used.
 
+**Event indices (event_index1/2)** = Columns corresponding to the event indices. Required for obtaining trues, scatter and randoms.
+
+**Scatter indices (scatter_index1/2)** = Columns corresponding to the scatter counts. Required for obtaining trues and scatter.
+
 
 ### LMF DATA FORMAT SETTINGS
 
-**use LMF (use_LMF)** = True if you want to use GATE LMF files as input data, false if you want to use ASCII or root.
+**use LMF (use_LMF)** = True if you want to use GATE LMF files as input data, false if you want to use ASCII or ROOT.
 
 **Number of header bytes (header_bytes)** = How many bytes are dedicated for LMF header.
 
-**Number of event bytes (data_bytes)** = How many bytes are at each event packet. Currently this can be at most 16 (time + detector indices + source indices) and has to be at least 10 (time + detector indices).
+**Number of event bytes (data_bytes)** = How many bytes are at each event packet. Currently this can be at most 21 (time + detector indices + source indices + event indices + number of Compton in phantom) and has to be at least 10 (time + detector indices).
 
 **Number of bits used for R-sectors (R_bits)** = How many bits in the 16-bit index packet are dedicated for R-sectors. This can be seen when the simulation starts.
 
@@ -90,14 +94,14 @@ imaging only.
 
 **Coincidence window length (coincidence_window)** = Length of the coincidence window in seconds.
 
-**Source coordinates (source_LMF)** = Are source coordinates obtained? Set to true if you want to save the "true" image. data_bytes needs to be 16 if this is set to true. data_bytes can be 16 even if this is false if source coordinates were saved during the simulation.
+**Source coordinates (source_LMF)** = Are source coordinates obtained? Set to true if you want to save the "true" image. data_bytes needs to be at least 16 if this is set to true. data_bytes can be 16 even if this is false if source coordinates were saved during the simulation.
 
-**Clock time step (clock_time_step)** = What is the clock time step. This should be a value that when multiplied with the clock time step from the cch-files equals 1. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would be 1e12.
+**Clock time step (clock_time_step)** = What is the clock time step. This should the clock time step from the cch-files. E.g. if clock time step is 1 ps (1e-12) in cch-files then this would be 1e-12.
 
 
 ### ROOT DATA FORMAT SETTINGS
 
-**use Root (use_root)** = True if you want to use GATE Root files as input data, false if you want to use ASCII or LMF.
+**use ROOT (use_root)** = True if you want to use GATE ROOT files as input data, false if you want to use ASCII or LMF.
 
 ## IMAGE PROPERTIES
 
@@ -114,24 +118,40 @@ imaging only.
 
 **Maximum ring difference (ring_difference)** = The maximum distance (in rings) from which oblique LORs are included.
 
-**Number of angles (Nang)** = How many different angles are in the sinogram. The angles depict the angle between the LOR and x-axis.
+**Number of angles (Nang)** = How many different angles (tangential positions) are in the sinogram. The angles depict the angle between the LOR and x-axis. Is mashing is used, this value should be the final sinogram size AFTER mashing.
 
-**Number of different distances (Ndist)** = How many different distances are in the sinogram. The distances are the shortest distance between the LOR and the origin.
+**Number of views (Ndist)** = How many different views (angular positions) are in the sinogram. The views are the shortest (orthogonal) distance between the LOR and the origin.
 
-**Segment table (segment_table)** = Oblique sinograms are divided into groups specified by the segment table. This value depends on the span value and can be automatically computed.
+**Segment table (segment_table)** = Oblique sinograms are divided into groups specified by the segment table. This value depends on the span value and can be automatically computed as in the example.
 
-**Arc correction (arc_corrected)** = At the moment does nothing.
+**Total number of sinograms (TotSinos)** = The total number of sinograms. Can be obtained by summing the segment table.
 
-**Total number of sinograms (TotSinos)** = The total number of sinograms. Can be obtained from the segment table.
+**Number of sinograms used in reconstruction (NSinos)** = Less sinograms can be used in the reconstruction process itself (e.g. only parallel LORs). This is an experimental feature. Only the N first sinograms can be used, e.g. you can't pick only 100 last sinograms, but you can pick the first 100.
 
-**Number of sinograms used in reconstruction (NSinos)** = Less sinograms can be used in the reconstruction process itself (e.g. only parallel LORs). This is an experimental feature.
+**Distance side (ndist_side)** = When Ndist value is even, then one extra view has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value. This varies from device to device.
 
-**Distance side (ndist_side)** = When Ndist value is even, then one extra distance value has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value.
+**Fill sinogram gaps (fill_sinogram_gaps)** = If pseudo detectors are used, setting this to true will fill the gaps caused by them. Experimental feature.
 
-**Sinogram rotation (offangle)** = How much is the sinogram rotated? Should be based on the total number of all detectors.
+**Gap filling method (gap_filling_method)** = What method is used to fill the gaps. Available methods are the MATLAB's built-in `fillmissing` or alternatively `https://se.mathworks.com/matlabcentral/fileexchange/4551-inpaint_nans[inpaint_nans]` from file exchange. Must be in char format.
+
+**Interpolation method (fillmissing) (interpolation_method_fillmissing)** = Which of the interpolation methods are used when using `fillmissing` for gap filling. See the help file on `fillmissing` for more information. Input is char, e.g. `'linear'`.
+
+**Interpolation method (inpaint_nans) (interpolation_method_inpaint)** = Which of the interpolation methods are used when using `inpaint_nans` for gap filling. See the help on `inpaint_nans` for more information. Input is a number.
 
 
 ## CORRECTIONS
+
+**Randoms correction (randoms_correction)** = If set to true, then the delayed coincidences are stored during data load (GATE and Inveon data) and used for randoms correction during sinogram formation or image reconstruction. For other data, the user will be prompted for the randoms correction data when it is required. The data (mat-file) should then include a variable named SinDelayed (sinogram data), delayed_coincidences (raw_data) or be the only variable in the file.
+
+**Scatter correction (scatter_correction)** = If set to true, scatter correction will be performed during sinogram formation or image reconstruction. In all cases, the user will be prompted for the scatter correction data. The input data (mat-file) must include a variable named SinScatter (sinogram data), scattered_coincidences (raw data) or be the only variable in the file. In the first two cases, the data can be scatter data created by OMEGA from a different MC scatter correction simulation.
+
+**Variance reduction (variance_reduction)** = If true, performs variance reduction (smoothing) to randoms and/or scatter data before corrections.
+
+**Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one machine. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
+
+**Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an .atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
+
+**Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported correction coefficients are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw list-mode data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors.
 
 
 ## DYNAMIC IMAGING PROPERTIES
