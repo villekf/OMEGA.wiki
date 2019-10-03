@@ -143,15 +143,31 @@ imaging only.
 
 **Randoms correction (randoms_correction)** = If set to true, then the delayed coincidences are stored during data load (GATE and Inveon data) and used for randoms correction during sinogram formation or image reconstruction. For other data, the user will be prompted for the randoms correction data when it is required. The data (mat-file) should then include a variable named SinDelayed (sinogram data), delayed_coincidences (raw_data) or be the only variable in the file.
 
+**Variance reduction (variance_reduction)** = If true, performs variance reduction to randoms data before corrections. The variance reduction uses 3D fan sum algorithm.
+
+**Randoms smoothing (randoms_smoothing)** = If true, performs smoothing to the randoms data before corrections. The smoothing is a fixed 8x8 moving mean smoothing. The window size can be adjusted in the original function `randoms_smoothing`. For sinogram data, the smoothing is done when the randoms sinogram is formed. Activating smoothing later and performing the corrections during reconstructions does NOT perform smoothing unless the sinogram formation step is done as well.
+
 **Scatter correction (scatter_correction)** = If set to true, scatter correction will be performed during sinogram formation or image reconstruction. In all cases, the user will be prompted for the scatter correction data. The input data (mat-file) must include a variable named SinScatter (sinogram data), scattered_coincidences (raw data) or be the only variable in the file. In the first two cases, the data can be scatter data created by OMEGA from a different MC scatter correction simulation.
 
-**Variance reduction (variance_reduction)** = If true, performs variance reduction (smoothing) to randoms and/or scatter data before corrections.
+**Normalize scatter (normalize_scatter)** = If set to true, performs normalization correction to the scatter correction data before the reconstruction phase. This phase is ignored if the corrections are applied directly to the measured data in which case it will be subtracted before the normalization correction.
+
+**Scatter smoothing (scatter_smoothing)** = If true, performs smoothing to the scatter data before corrections. The smoothing is a fixed 8x8 moving mean smoothing. The window size can be adjusted in the original function `randoms_smoothing`. 
 
 **Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one machine. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
 
 **Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an .atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
 
-**Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported correction coefficients are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw list-mode data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors.
+**Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported normalization correction components are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw list-mode data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors.
+
+**Normalization options (normalization_options)** = A vector representing all the four possible normalization correction steps that can be performed (see above). 1 means that the method is included, 0 that it is excluded. E.g. the default setting `[1 1 1 0]` computes axial geometric, detector efficiency and transaxial block profile corrections, but not transaxial geometric correction.
+
+**Phantom radius (normalization_phantom_radius)** = If the source phantom is cylinder that is smaller than the FOV, input the radius of the cylinder here (in cm). For an object encompassing the entire FOV, use an empty array `[]` or `inf`.
+
+**Scatter correction (normalization_scatter_correction)** = If a phantom, that is smaller than the FOV, is used, compute the scatter correction for the data. Requires the above cylinder radius and only supports sinogram data. For GATE data it is recommended to use trues in the normalization correction in order to skip this phase.
+
+**Apply normalization (normalization_correction)** = Once the normalization correction coefficients have been separately computed, turning this to true will enable them in the sinogram formation or in the reconstruction phase.
+
+**Apply user normalization (use_user_normalization)** = If this is true, then the user will be prompted for the normalization correction data. This file can be either a mat-file with one variable (the normalization coefficients, such that normalized_data = un_normalized_data * normalization) or an Inveon PET .nrm-file. 
 
 
 ## DYNAMIC IMAGING PROPERTIES
