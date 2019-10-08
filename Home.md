@@ -4,7 +4,7 @@ Welcome to the OMEGA wiki!
 
 ## Installation
 
-To install OMEGA, extract the the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB path. Finally run install_mex. When using git clone, the process is the same.
+To install OMEGA, extract the the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. Finally run install_mex. When using git clone, the process is the same. Installation on Octave is identical to that of MATLAB.
 
 ## Examples
 
