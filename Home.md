@@ -2,15 +2,21 @@ Welcome to the OMEGA wiki!
 
 # Getting Started
 
-First you need to put the OMEGA-folder and all its subfolders to MATLAB path and then run install_mex. 
+## Installation
 
-GATE users should use the gate_main.m file to reconstruct GATE data. For non-GATE users, the file you should start with is main_nongate.m. For computing the forward and/or backward projections use forward_backward_projections_example.m. For custom (gradient-based) priors, use custom_prior_test_main.m. A more simplified main-file for GATE data (simple OSEM reconstruction) is available in gate_main_simple.m
+To install OMEGA, extract the the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB path. Finally run install_mex. When using git clone, the process is the same.
+
+## Examples
+
+GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For non-GATE users, the file you should start with is [`main_nongate.m`](https://github.com/villekf/OMEGA/blob/master/main_nongate.m). For computing the forward and/or backward projections use `forward_backward_projections_example.m`. For custom (gradient-based) priors, use custom_prior_test_main.m. A more simplified main-file for GATE data (simple OSEM reconstruction) is available in `gate_main_simple.m`. Inveon uses should you `Inveon_PET_main.m`.
 
 A GATE example with GATE macros is available in exampleGATE-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from http://wiki.opengatecollaboration.org/index.php/Users_Guide:Defining_a_system#CylindricalPET
 
-When using GATE data, all the output files of the specified format will be read in the specified folder. E.g. if you select ASCII data, all .dat-files with Coincidences in the file name will be loaded from the specified folder, with LMF all .ccs files and with Root all .root files.
+When using GATE data, all the output files of the specified format will be read in the specified folder. E.g. if you select ASCII data, all .dat-files with Coincidences in the file name will be loaded from the specified folder, with LMF all .ccs files and with ROOT all .root files.
 
 Example MAT-files for non-GATE situation can be found from example-folder. These files are based on the above GATE-example.
+
+Example Inveon data is available from: . The `Inveon_PET_main.m` file can be used automatically for this data.
 
 # Help
 
