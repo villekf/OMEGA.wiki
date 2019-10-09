@@ -67,7 +67,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or ROOT.
 
 **R-sector indices (rsector_ind1/2)** = Since the ASCII data is organized in columns this refers to the columns that 
-correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the http://wiki.opengatecollaboration.org/index.php/Users_Guide:Data_output#Coincidences_files_:_gateCoincidences.dat.28.bin.29[GATE wiki].
+correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the https://opengate.readthedocs.io/en/latest/data_output_management.html#coincidences-files-gatecoincidences-dat-bin[GATE wiki].
 
 **Module and crystal indices (module_ind1/2, crs_ind1/2)** = Same as above, but with modules and crystals. If you use ECAT geometry then for modules use either 0 or empty vector.
 
@@ -266,7 +266,7 @@ On which implementation to select, see Recommendations.
 
 5 = Every nth row from the sinogram, takes an entire row and then jumps n row to the next. 
 
-6 = Uses n number of angles to form each subset. First the LORs are sorted according to the angle they create with the (positive) x-axis. Then `n_angles` (see below) angles are grouped together to form one subset. E.g. if `n_angles = 2` then angles 0 and 1 form one subset, 2 and 3 another, etc. For 2D slices there will be a total of latexmath:[\frac{180^{\circ}}{n_angles}] subsets and latexmath:[\frac{360^{\circ}}{n_angles}] for 3D. This method is explained in [4].
+6 = Uses n number of angles to form each subset. First the LORs are sorted according to the angle they create with the (positive) x-axis. Then `n_angles` (see below) angles are grouped together to form one subset. E.g. if `n_angles = 2` then angles 0 and 1 form one subset, 2 and 3 another, etc. For 2D slices there will be a total of 180&#176;/n~angles~ subsets and 360&#176;/n~angles~ for 3D. This method is explained in https://github.com/villekf/OMEGA/wiki/Function-help#references[[4]].
 
 **Number of angles (n_angles)** = If the above method 6 is selected, this value is used to determine how many angles are used in one subset.
 
@@ -276,11 +276,11 @@ On which implementation to select, see Recommendations.
 
 ### MISC SETTINGS
 
-**Use Shuffle (use_Shuffle)** = Whether the MATLAB file exchange code [Shuffle](https://se.mathworks.com/matlabcentral/fileexchange/27076-shuffle) is used. Applies only to `subset_type = 3`. Speeds up the pre-process a bit and also uses less memory.
+**Use Shuffle (use_Shuffle)** = Whether the MATLAB file exchange code https://se.mathworks.com/matlabcentral/fileexchange/27076-shuffle[Shuffle] is used. Applies only to `subset_type = 3`. Speeds up the pre-process a bit and also uses less memory.
 
-**Use FSparse (use_fsparse)** = Whether [FSparse](https://github.com/stefanengblom/stenglib) is used. Only used if precompute_lor is set to false.
+**Use FSparse (use_fsparse)** = Whether https://github.com/stefanengblom/stenglib[FSparse] is used. Only used if precompute_lor is set to false.
 
-**MRP-type prior without normalization (med_no_norm)** = Normally MPR-type priors (MRP, FMH, L-filter, AD and weighted mean) are of the form latexmath:[\frac{\lambda - M_b}{M_b}]. If this is set to true, then the denominator (normalization) is removed (i.e. latexmath:[\frac{\lambda - M_b}{1}]).
+**MRP-type prior without normalization (med_no_norm)** = Normally MPR-type priors (MRP, FMH, L-filter, AD and weighted mean) are of the form (&lambda; - M~b~)/M~b~. If this is set to true, then the denominator (normalization) is removed (i.e. (&lambda; - M~b~)/1).
 
 ### RECONSTRUCTION ALGORITHMS
 
@@ -294,83 +294,223 @@ On which implementation to select, see Recommendations.
 
 **ROSEM properties** = Relaxation parameter can be adjusted.
 
-**DRAMA properties** = Parameters latexmath:[\alpha], latexmath:[\beta] and latexmath:[\beta_0] can be adjusted. See [4], e.g. eq. (20).
+**DRAMA properties** = Parameters &alpha;, &beta; and &beta;~0~ can be adjusted. See [4], e.g. eq. (20).
 
-**Neighborhood properties** = Adjust how many neighboring voxels are taken into account. Used in MRP, quadratic prior, FMH, L-filter, weighted mean and NLM.
+**Neighborhood properties** = Adjust how many neighboring voxels are taken into account (`Ndx`, `Ndy` and `Ndz`). Used in MRP, quadratic prior, FMH, L-filter, weighted mean and NLM.
 
 **MRP properties** = Regularization parameters for all MAP-methods can be adjusted.
 
+**Quadratic prior properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+Custom weights can be input. The weights vector should be of size `(Ndx*2+1) * (Ndy*2+1) * (Ndz*2+1)` and the middle value inf.
+
+**L-filter properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+Custom weights can be input. The weights vector should be of size `(Ndx*2+1) * (Ndy*2+1) * (Ndz*2+1)` (middle value is NOT inf). 
+
+If custom weights are not given, the `options.oneD_weights` determines whether 1D (true) or 2D (false) weighting scheme is used. In 1D case, if `(Ndx*2+1) * (Ndy*2+1) * (Ndz*2+1)` = 3, = 9 or = 25 then the weights are exactly as in literature https://github.com/villekf/OMEGA/wiki/Function-help#references[[5]]. Otherwise the pattern follows a https://en.wikipedia.org/wiki/Laplace_distribution[Laplace distribution]. In 2D case, the weights follow Laplace distribution, but are also weighted based on the distance of the neighboring voxel from the center voxel. For Laplace distribution, the mean value is set to 0 and b = 1/sqrt(2). The weights are normalized such that the sum equals 1.
+
+**FMH properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+Custom weights can be input. The weights vector should be of size `[Ndx*2+1, 4]` if `Nz = 1` or `Ndz = 0` or ´[Ndx*2+1, 13]´ otherwise. The weight for the center pixel should also be the middle value when the weight matrix is in vector form. The weights are normalized such that the sum equals 1. 
+
+If custom weights are not provided, then the `options.fmh_center_weight` parameter is needed. Default value is 4 as in the original article https://github.com/villekf/OMEGA/wiki/Function-help#references[[6]].
+
+**Weighted mean properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+Custom weights can be input. The weights vector should be of size `(Ndx*2+1) * (Ndy*2+1) * (Ndz*2+1)`. 
+
+If custom weights are not provided, then the `options.weighted_center_weight` parameter is needed. Default value is 4 as in the original article https://github.com/villekf/OMEGA/wiki/Function-help#references[[6]]
+
+**TV properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+`options.TVsmoothing` is a "smoothing" parameter that also prevents zero in square root (it is summed to the square root values). (variable &beta; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[7]] eq. 11 and https://github.com/villekf/OMEGA/wiki/Function-help#references[[8]] eq. 13).
+
+If `options.TV_use_anatomical = true`, then an anatomical prior is used in TV regularization. `options.TV_reference_image` is the name of the file containing the anatomical reference images (image size needs to be the same as the reconstructed images). The reference images need to be the only variable in the file.
+
+`options.TVtype` controls the type of TV regularization used. For `TVtype = 1` see https://github.com/villekf/OMEGA/wiki/Function-help#references[[7]], `TVtype = 2` https://github.com/villekf/OMEGA/wiki/Function-help#references[[8]] and `TVtype = 3` https://github.com/villekf/OMEGA/wiki/Function-help#references[[9]]. If no anatomical prior is used, then type 1 and 2 are the same. Type 3 uses the same weights as quadratic prior.
+
+`options.T` is the edge threshold parameter in type 1 (variable C in https://github.com/villekf/OMEGA/wiki/Function-help#references[[7]], see e.g. eq. 8), scale parameter for side information in type 2 (variable &gamma; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[8]], see eq. 13), weight parameter for anatomical information in type 2 (variable &eta; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[9]], see eq. 11).
+
+`options.C` is the weight of the original image in type 3 (variable &delta; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[9]], see e.g. eq. 11).
+
+All TV types are isotropic.
+
+**MRP-AD properties** = In MRP-AD, the median filtered image is replaced with anisotropic diffusion smoothed image. I.e. if M~AD~ is the anisotropic diffusion smoothed image, the prior is (&lambda; - M~AD~)/M~AD~. Using this with implementation 1 requires the Image Processing Toolbox. This prior does not work on Octave.
+
+Regularization parameters for all MAP-methods can be adjusted. 
+
+`options.TimeStepAD` is the time step for the AD filter (implementation 2 only). More information link:++http://arrayfire.org/docs/group__image__func__anisotropic__diffusion.htm++[here].
+
+`options.KAD` is the conductivity/connectivity parameter. More information https://se.mathworks.com/help/images/ref/imdiffusefilt.html[here] and link:++http://arrayfire.org/docs/group__image__func__anisotropic__diffusion.htm++[here].
+
+`options.NiterAD` number of iterations for the AD smoothing part.
+
+`options.FluxType` is the flux/conduction type. Available methods are Exponential (1) and Quadratic (2). E.g. `options.FluxType = 2` uses quadratic.
+
+`options.DiffusionType` is the diffusion type (implementation 2 only). Available methods are Gradient (1) and Modified curvature (2). E.g. `options.DiffusionType= 2` uses modified curvature.
+
+**APLS properties** = Using asymmetric parallel level sets requires the use of anatomic prior. Without anatomical prior it functions as TV types 1 and 2. 
+
+Regularization parameters for all MAP-methods can be adjusted. 
+
+`options.eta` is a scaling parameter in regularized norm (see variable &eta; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[8]]).
+
+`options.APLSsmoothing` is a "smoothing" parameter that also prevents zero in square root (it is summed to the square root values). Has the same function as the `TVsmoothing` parameter (see https://github.com/villekf/OMEGA/wiki/Function-help#references[[8]] eq. 9).
+
+`options.APLS_reference_image` is the name of the file containing the anatomical reference images (image size needs to be the same as the reconstructed images). The reference images need to be the only variable in the file.
+
+**TGV properties** = Regularization parameters for all MAP-methods can be adjusted. 
+
+`options.betaTGV` is the first weighting value for the TGV (see parameter &alpha;~1~ in https://github.com/villekf/OMEGA/wiki/Function-help#references[[10]]).
+
+`options.alphaTGV` is the second weighting value for the TGV (see parameter &alpha;~0~ in https://github.com/villekf/OMEGA/wiki/Function-help#references[[10]]). Weight for the symmetrized derivative.
+
+`options.NiterTGV` number of iterations for the TGV smoothing part.
+
+**NLM properties** = Non-local means is only supported by implementation 1 at the moment.
+
+Regularization parameters for all MAP-methods can be adjusted. 
+
+`options.sigma` is the filtering parameter (see parameter h in https://github.com/villekf/OMEGA/wiki/Function-help#references[[11]] or &sigma; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[12]], eq. 6).
+
+The patch radius is controlled with parameters `options.Nlx`, `options.Nly` and `options.Nlz`. The similarity is investigated in this area.
+
+If `options.NLM_use_anatomical = true` then an anatomical reference image is used in the similarity search of the neighborhood. Normally the original image is used for this. `options.NLM_reference_image` is the name of the anatomical reference data file. The reference images need to be the only variable in the file.
+
+NLM can also be used like MRP (and MRP-AD) where the median filtered image is replaced with NLM replaced image. This is achieved by setting `options.NLM_MRP = true`. This is computed without normalization ((&lambda; - M~NLM~)/1).
+
+# precompute_data.m
+
+These files computes how many voxels each LOR traverses. Different versions are available for double precision or single precision (OpenCL) and sinogram or raw data.
+
+**lor_pixel_count_prepass** = computes the number of voxels each LOR traverses. This is needed when `options.precompute_lor = true`, however, if the file is not found the function is automatically called. Different image and sinogram sizes need their own files. Precomputing these variables gives faster reconstruction, especially with raw data. All data files are saved in `mat-files` folder
 
 
-# precompute_data.m and precompute_data_nongate.m:
+# load_data.m
 
-These files compute the necessary files required for the reconstruction or sinogram formation processes. These include 
-detector coordinates, sinogram coordinates and how many pixels each LOR traverses. 
+This file loads either the ASCII, LMF, ROOT or Inveon list-mode data into MATLAB/Octave. First goes through all the files and then saves them in the raw data format. Source images are saved if the corresponding values were set to true. Trues, scatter, randoms and delayed coincidences are saved if they were selected. The output data is in cell format, where each cell represent each time step. Static measurements have only one cell.
 
-**lor_pixel_prepass** computes the number of pixels each LOR traverses. Currently all precompute_lor methods need this.
+If `verbose` is set to true, then the number of counts at each time step are also output.
 
-
-
-# load_GATE_data.m:
-
-This file loads either the ASCII, LMF or Root data into MATLAB. First goes through all the files and then saves them in different formats depending on whether sinogram or raw data was selected. Raw data can be used immediately after this step. Source images are saved if the corresponding values were set to true.
+NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/master/README.md[readme], will cause MATLAB R2018b and EARLIER to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run `gate_main_simple.m`). This issue is not present on Octave or MATLAB R2019a and up. ROOT is not supported on Windows on either MATLAB or Octave. 
 
 
 
-# form_sinograms.m:
+# form_sinograms.m
 
-This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 50 to 67 form the Michelograms.
+This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 312 to 365 form the Michelograms. Separate sinograms are created for prompts, trues, scatter, randoms and delayed coincidences. If any corrections are done (and `options.corrections_during_reconstruction = false`) then also the raw, uncorrected, sinogram is saved. `SinM` contains the corrected sinogram, `raw_SinM` the uncorrected sinogram, `SinTrues` the sinogram of trues, `SinScatter` the scatter sinogram, `SinRandoms` the randoms sinogram and `SinDelayed` the sinogram of delayed coincidences. The sinograms are saved in the current working folder. Scatter, randoms and normalization correction can be done here.
 
-
-
-# reconstruction_main.m:
-
-The main reconstruction file. Handles all the reconstruction methods for all types of data.
+For Inveon data, if `options.use_machine = 2`, the sinogram created by the IAW is loaded (user will be prompted for the location of the file). Scatter correction (using custom data or IAW created) and normalization correction (custom or IAW data) are supported. The user will be prompted for the scatter data always if `options.scatter_correction = true` and normalization data if `options.normalization_correction = true` and `options.use_user_normalization = true`. If normalization data was created with OMEGA, and `options.use_user_normalization = false` the data will be automatically loaded. Randoms correction is not performed as it has already been done.
 
 
 
-# observation_matrix_formation_nongate.m:
+# reconstruction_main.m
+
+The main reconstruction file. Handles all the reconstruction implementations for all types of data.
+
+
+# forward_backward_projections_example.m
+
+
+
+# custom_prior_test_main.m
+
+
+
+
+# Randoms_variance_reduction.m
+
+
+
+# randoms_smoothing.m
+
+
+
+# normalization_coefficients.m
+
+
+
+# index_maker.m
+
+
+
+
+# get_coordinates.m
+
+## detector_coordinates.m
+
+## sinogram_coordinates_2D.m
+
+## sinogram_coordinates_3D.m
+
+
+
+# set_up_corrections.m
+
+
+
+# form_subset_indices.m
+
+
+
+# OMEGA_error_check.m
+
+
+
+# attenuation_correction_factors.m
+
+
+
+
+
+
+# observation_matrix_formation_nongate.m
 
 This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. For non-GATE data only.
 
 
 
-# observation_matrix_formation.m:
+# observation_matrix_formation.m
 
 Same as above, but for GATE data and used when precompute_obs_matrix is set to true. Untested.
 
 
-# Various algorithm functions:
+# Various algorithm functions
 
 All the algorithms implemented in method 1 are also available as separate functions and can be found from the bottom of nongate_main-file. These functions include the system matrix computation as well. These can be computed either manually or by setting singe_reconstructions to true and running the nongate_main-file.
 
 
-# visualize_pet.m:
+# visualize_pet.m
 
 This file contains some optional visualization options. You can plot a single reconstruction. Iterations from a single 
 reconstruction. A group of different algorithms. The "true" image and a single reconstruction. The "true" image and 
-several different reconstruction algorithms. 3D volume of one reconstruction by using the file exchange file [vol3d v2](https://se.mathworks.com/matlabcentral/fileexchange/22940-vol3d-v2).
+several different reconstruction algorithms. 3D volume of one reconstruction by using the file exchange file https://se.mathworks.com/matlabcentral/fileexchange/22940-vol3d-v2[vol3d v2]. You can also select the view to plot (transverse, frontal or sagittal). Dynamic plotting is also supported.
 
 
 
-# Additional files that are included, but not used:
+# Additional files that are included, but not used
 
-**siddon_atten.m:**
+## attenuationCT_to_511.m
+
+## create_atten_matrix_CT.m
+
+## siddon_atten.m
 
 The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want some specific variables or just study the code, this might be useful. Includes attenuation correction.
 
 
-**improved_siddon_atten.m:**
+## improved_siddon_atten.m
 
 The improved Siddon's algorithm written purely in MATLAB. Otherwise same as above.
 
 
-**Siddon_algorithm.cpp:**
+## Siddon_algorithm.cpp:
 
 C++ mex code implementing the regular Siddon's algorithm.
 
 
-**system_matrix_openCL.cpp & system_matrix_kernel.cl:**
+## system_matrix_openCL.cpp & system_matrix_kernel.cl
 
 C++ mex code for purely calculating the system matrix in OpenCL. Currently not included in the install_mex-file. Needs to be manually run from observation_matrix_formation_nongate.m though the current implementation is not that efficient 
 memorywise (on host). Currently also hardcoded to use CPU. This is the only pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data.
@@ -384,3 +524,17 @@ memorywise (on host). Currently also hardcoded to use CPU. This is the only pure
 3. R. D. Badawi et al., "Randoms variance reduction in 3D PET," 1999 Phys. Med. Biol. 44 941.
 
 4. Eiichi Tanaka and Hiroyuki Kudo, "Optimal relaxation parameters of DRAMA (dynamic RAMLA) aiming at one-pass image reconstruction for 3D-PET," 2010 Phys. Med. Biol. 55 2917
+
+5. A. Bovik, T. Huang and D. Munson, "A generalization of median filtering using linear combinations of order statistics," in IEEE Transactions on Acoustics, Speech, and Signal Processing, vol. 31, no. 6, pp. 1342-1350, December 1983.
+
+6. S. Alenius and U. Ruotsalainen, "Improving the visual quality of median root prior images in PET and SPECT   reconstruction," 2000 IEEE Nuclear Science Symposium. Conference Record (Cat. No.00CH37149), Lyon, France, 2000, pp. 15/216-15/223 vol.2. doi:10.1109/NSSMIC.2000.950105
+
+7. Wettenhovi, VV., Kolehmainen, V., Huttunen, J. et al., "State Estimation with Structural Priors in fMRI," J Math Imaging Vis (2018) 60: 174. https://doi.org/10.1007/s10851-017-0749-x
+
+8. M. J. Ehrhardt et al., "PET Reconstruction With an Anatomical MRI Prior Using Parallel Level Sets," in IEEE Transactions on Medical Imaging, vol. 35, no. 9, pp. 2189-2199, Sept. 2016. doi:10.1109/TMI.2016.
+
+9. Lijun Lu et al, "Anatomy-guided brain PET imaging incorporating a joint prior model," 2015 Phys. Med. Biol. 60 2145.
+
+10. Kristian Bredies, Karl Kunisch, and Thomas Pock, "Total Generalized Variation," SIAM Journal on Imaging Sciences 2010 3:3, 492-526.
+
+11. Xiaoqing Cao et al, "A regularized relaxed ordered subset list-mode reconstruction algorithm and its preliminary application to undersampling PET imaging," 2015 Phys. Med. Biol. 60 49
