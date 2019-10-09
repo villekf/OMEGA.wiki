@@ -1,3 +1,5 @@
+:toc:
+
 # Basic example
 
 ## Loading GATE data
