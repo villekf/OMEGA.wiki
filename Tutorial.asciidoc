@@ -1,5 +1,7 @@
 :toc:
 
+Two tutorials are presented, a simple one using `gate_main_simple.m` and a more advanced one utilizing `gate_main.m`.
+
 # Basic example
 
 ## Loading GATE data
