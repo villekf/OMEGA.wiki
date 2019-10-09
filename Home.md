@@ -8,7 +8,7 @@ To install OMEGA, extract the the contents of the zip-file (if you downloaded th
 
 ## Examples
 
-GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For non-GATE users, the file you should start with is [`main_nongate.m`](https://github.com/villekf/OMEGA/blob/master/main_nongate.m). For computing the forward and/or backward projections use `forward_backward_projections_example.m`. For custom (gradient-based) priors, use custom_prior_test_main.m. A more simplified main-file for GATE data (simple OSEM reconstruction) is available in `gate_main_simple.m`. Inveon uses should you `Inveon_PET_main.m`.
+GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For non-GATE users, the file you should start with is [`main_nongate.m`](https://github.com/villekf/OMEGA/blob/master/main_nongate.m). For computing the forward and/or backward projections use `forward_backward_projections_example.m`. For custom (gradient-based) priors, use custom_prior_test_main.m. A more simplified main-file for GATE data (simple OSEM reconstruction) is available in `gate_main_simple.m`. Inveon users should use `Inveon_PET_main.m`.
 
 A GATE example with GATE macros is available in exampleGATE-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from http://wiki.opengatecollaboration.org/index.php/Users_Guide:Defining_a_system#CylindricalPET
 
