@@ -3,11 +3,11 @@
 
 == Introduction
 
-OMEGA allows the import of GATE scatter, randoms and trues data into MATLAB either in the raw list-mode format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components are stored separately along with the actual coincidence data.
+OMEGA allows the import of GATE scatter, randoms and trues data into MATLAB either in the raw list-mode format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components are stored separately along with the actual coincidence data. The import can be done either by using `gate_main_m` or `gate_main_simple.m`, with the latter only supporting OSEM reconstruction. If you need only the data import, `gate_main_simple.m` is recommended for better readability.
 
 Randoms are supported by all three formats (ASCII, LMF and ROOT). LMF only supports Compton scattering in the phantom, while ASCII and ROOT support also Compton scattering in the detector, Rayleigh scattering in the phantom and Rayleigh scattering in the detector. You can select any one of these in gate_main.m (options.scatter_components). Trues will be selected from coincidences that originate from the same event and have not gone through any scattering (as indicated by the GATE output files).
 
-NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/master/README.md[readme], can cause MATLAB to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file). This issue is not present on Octave. ROOT is not supported on Windows on either MATLAB or Octave. 
+NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/master/README.md[readme], will cause MATLAB R2018b and EARLIER to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run `gate_main_simple.m`). This issue is not present on Octave or MATLAB R2019a and up. ROOT is not supported on Windows on either MATLAB or Octave. 
 
 Extracting the trues, randoms and/or scatter has no effect on the actual coincidences. I.e. they will also be extracted same regardless if any of the trues, randoms or scatter is extracted.
 
@@ -15,7 +15,7 @@ All coincidences that are from different events (i.e. not from the same annihila
 
 == Usage
 
-First block (MACHINE PROPERTIES) needs to be filled with the parameters corresponding to the machine in question. Components computed from earlier elements (e.g. `det_per_ring`) do not need to be filled.
+First block (MACHINE PROPERTIES) needs to be filled with the parameters corresponding to the machine in question. Components computed from earlier elements (e.g. `det_per_ring`) do not need to be filled (only `gate_main.m`).
 
 The second block (titled "GATE SPECIFIC SETTINGS") allows the user to specify which elements to extract by setting the appropriate options-value to true (or 1).
 
@@ -43,7 +43,7 @@ Set `options.use_LMF = true` and specify the number of bytes in the LMF header a
 
 The location of the LMF .ccs files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
 
-You need to run install_mex before LMF support is available.
+You need to run `install_mex` before LMF support is available.
 
 NOTE: The source image can be unreliable with LMF data.
 
@@ -51,9 +51,9 @@ NOTE: The source image can be unreliable with LMF data.
 
 Simply set `options.use_root = true`. The location of the ROOT .root files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
 
-You need to run install_mex before ROOT support is available (Linux only).
+You need to run `install_mex` before ROOT support is available (Linux only). If `thisroot.sh/csh` has been sourced, ROOT should be found automatically. Otherwise you can input the ROOT path with `install_mex(0, [], [], [], '/PATH/TO/ROOT')`.
 
-NOTE: Using ROOT data, as mentioned in the readme and above, can cause MATLAB to crash during GUI activity (using editor, viewing variables, new files in current folder, new text/values in command window). This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`) without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run the gate_main.m-file). This issue is not present on Octave.
+NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/master/README.md[readme], will cause MATLAB R2018b and EARLIER to crash during GUI activity. This can be prevented by using MATLAB in the -nojvm mode (i.e. `matlab -nojvm`), which means without any GUIs. It is recommended to use this only for data extraction (set `options.only_sinos = true` and run `gate_main_simple.m`). This issue is not present on Octave or MATLAB R2019a and up. ROOT is not supported on Windows on either MATLAB or Octave. 
 
 === Loading and saving data
 
@@ -63,4 +63,4 @@ Sinograms can be formed of all the above data by running the next section. All t
 
 === Reconstruction
 
-If you wish to reconstruct any data, run the next section. The selected data (trues, scatter, coincidences [default]) will be automatically selected.
+If you wish to reconstruct any data, run the next section (Reconstructions). The selected data (trues, scatter, coincidences [default]) will be automatically selected.
