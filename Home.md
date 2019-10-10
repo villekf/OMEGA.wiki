@@ -1,4 +1,4 @@
-Welcome to the OMEGA wiki!
+Welcome to the OMEGA wiki! This wiki is under construction and will get more documentation as the time goes on.
 
 # Getting Started
 
