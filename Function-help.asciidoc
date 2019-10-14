@@ -423,64 +423,63 @@ This file can be used to test a custom gradient-based prior with any of the MAP 
 
 # Randoms_variance_reduction.m
 
-
+Performs randoms variance reduction.
 
 # randoms_smoothing.m
 
-
+Performs randoms smoothing. Currently fixed (symmetric) 8x8 moving mean smoothing.
 
 # normalization_coefficients.m
 
-
+Computes the normalization coefficients.
 
 # index_maker.m
 
-
+Computes the indices of the current subset type.
 
 
 # get_coordinates.m
 
+Outputs the coordinates for the current method. Raw list-mode uses raw detector coordinates, sinogram data the sinogram coordinates.
+
 ## detector_coordinates.m
+
+Computes the raw (non-sinogram) detector coordinates.
 
 ## sinogram_coordinates_2D.m
 
+Compute the x- and y-coordinates of the sinogram bins
+
 ## sinogram_coordinates_3D.m
 
-
+Compute the z-coordinates of the sinogram slices.
 
 # set_up_corrections.m
 
-
+Loads up the correction data (attenuation, normalization, scatter and randoms).
 
 # form_subset_indices.m
 
-
+Adjusts the data such that it is ordered as the selected subset type requires.
 
 # OMEGA_error_check.m
 
-
+This function checks for any potential errors in the input data or combinations that are not supported.
 
 # attenuation_correction_factors.m
 
-
-
-
-
-
-# observation_matrix_formation_nongate.m
-
-This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. For non-GATE data only.
+This function computes the attenuation image for the Siemens Inveon by using the atn-file created by the IAW.
 
 
 
 # observation_matrix_formation.m
 
-Same as above, but for GATE data and used when precompute_obs_matrix is set to true. Untested.
+This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. Implementation 1 only. Hasn't been extensively tested.
 
 
 # Various algorithm functions
 
-All the algorithms implemented in method 1 are also available as separate functions and can be found from the bottom of nongate_main-file. These functions include the system matrix computation as well. These can be computed either manually or by setting singe_reconstructions to true and running the nongate_main-file.
+All the algorithms for implementation 1 are also available as separate functions and can be found from the bottom of nongate_main-file. These functions require the system matrix computed by the above `observation_matrix_formation.m `. These are only computed if `options.single_reconstructions = true` in `main_nongate.m`.
 
 
 # visualize_pet.m
@@ -495,7 +494,11 @@ several different reconstruction algorithms. 3D volume of one reconstruction by 
 
 ## attenuationCT_to_511.m
 
+Convert CT/HU values to 511 keV attenuation coefficients (i.e. convert CT images to PET attenuation images). Uses trilinear interpolation.
+
 ## create_atten_matrix_CT.m
+
+Experimental file that automatically loads CT DICOM images and converts them to 511 keV attenuation coefficients. Tested only with one PET/CT machine.
 
 ## siddon_atten.m
 
