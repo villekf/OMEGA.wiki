@@ -26,6 +26,8 @@ For help on using the individual main-fies or the various functions see [Functio
 
 If you want to extract GATE scatter, randoms and/or trues data to MATLAB see [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 
+For recommendations and things to watch out, see [Useful information](https://github.com/villekf/OMEGA/wiki/Useful-information)
+
 ## Contact
 
 If you prefer using e-mail for contact, use the following address:
