@@ -80,10 +80,22 @@ The number of angular positions (views) is the second dimension of a single sino
 
 ## Input data
 
+On Windows, specify the folder for the GATE data on line 303. On other systems on line 305.
+
 ## Other options
 
-## Reconstruction
+The name (line 297) is used for naming purposes only. I.e. sinograms are saved for specific examination and machine.
 
+Only sinograms can be computed by setting line 308 to true and running the file. This loads the GATE data and then forms the sinograms, but does not continue to image reconstruction.
 
+Likewise only reconstruction can be enabled on line 313. Running with this true, will skip the data load and sinogram formation steps. Previously created measurement data will be automatically loaded as long as such exists (name and machine name match).
+
+Raw data format (the data is stored in detector pair combinations) can be enabled by setting line 317 value to true.
+
+Status messages can be turned off by setting line 319 variable to false.
+
+## Reconstruction options
+
+The number of iterations and subsets can be selected in Reconstruction properties (lines 334 and 336). These are case specific and have not been optimized for this example.
 
 # Advanced example
