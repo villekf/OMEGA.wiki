@@ -528,7 +528,7 @@ The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want s
 
 ## plotMichelogram.m
 
-This code can be used to plot a Michelogram for the specified ring count, span amount and ring difference.
+This code can be used to plot a Michelogram for the specified ring count, span amount and ring difference. Not all ring, span and ring difference combinations work.
 
 
 ## improved_siddon_atten.m
