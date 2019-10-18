@@ -526,6 +526,11 @@ Experimental file that automatically loads CT DICOM images and converts them to 
 The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want some specific variables or just study the code, this might be useful. Includes attenuation correction.
 
 
+## plotMichelogram.m
+
+This code can be used to plot a Michelogram for the specified ring count, span amount and ring difference.
+
+
 ## improved_siddon_atten.m
 
 The improved Siddon's algorithm written purely in MATLAB. Otherwise same as above.
