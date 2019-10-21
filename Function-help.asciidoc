@@ -380,6 +380,20 @@ If `options.NLM_use_anatomical = true` then an anatomical reference image is use
 
 NLM can also be used like MRP (and MRP-AD) where the median filtered image is replaced with NLM replaced image. This is achieved by setting `options.NLM_MRP = true`. This is computed without normalization ((&lambda; - M~NLM~)/1).
 
+## Load measurement data
+
+This function is for non-GATE data ONLY (`main_nongate.m`).
+
+The function `loadMeasurementData` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NifTi, Analyze 7.5, DICOM and raw data. The first two require https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+
+Raw data can be of any type, but if raw data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the raw data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. The data is saved in the `options` structure. 
+
+Raw list-mode data can only be used with MATLAB-data.
+
+DICOM data currently supports only 2D slices.
+
+The user should also always check that the output measurement data looks correct (e.g. `imagesc(options.SinM(:,:,30))`). 
+
 # precompute_data.m
 
 These files computes how many voxels each LOR traverses. Different versions are available for double precision or single precision (OpenCL) and sinogram or raw data.
@@ -512,6 +526,22 @@ In case the selected algorithm does not exist in the cell matrix (i.e. the cell 
 
 
 # Additional files that are included, but not used
+
+## saveImage.m
+
+This function allows you to save the reconstructed images created by OMEGA to a specified medical imaging format. Currently supported are NifTi, Analyze 7.5, DICOM and raw 32-bit float. The first two require https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+
+DICOM conversion currently does not support time-series data. DICOM also produces one image for each slice.
+
+The OMEGA created `pz` cell matrices can be used as input. All non-empty cells are saved in a separate file. Saving a NifTi format image would in this case work with `saveImage(pz,'nifti')`.
+
+Single 3D, 4D or 5D image can be used as input as well. 4D images are expected to be the same is in OMEGA, where the 4th dimension is the number of iterations (last iteration is always used). 5th dimension is considered as time in the non-cell case. The images need to be in the XxYxZ(xN~iter~xT) format. When using a single image, either the output filename or `options` struct has to be input. Saving voxel size in the output images requires `options` to be input in the non-cell case.
+
+Analyze and NifTi use the same variable type as the input data (i.e. single (f32) precision when using the cell-matrix). DICOM always uses double.
+
+## saveSinogram.
+
+Same as above, but for sinogram format data. You can use either a XxYxZ(xT) sized sinogram or a cell matrix (where the cells are the time steps). I.e. simply inputting the output sinogram data created by `form_sinograms`.
 
 ## attenuationCT_to_511.m
 
