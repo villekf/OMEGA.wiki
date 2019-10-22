@@ -6,11 +6,11 @@ This page lists some useful information such as recommendations and possible iss
 
 ## Importing GATE data
 
-On Unix systems, it is highly recommended to use ROOT data as it takes less disk space than ASCII or LMF, but is also faster to load than ASCII and has more features than LMF. However, do take note of the crashing in MATLAB R2018b and earlier (see the README.md). 
+On Unix systems, it is highly recommended to use ROOT data as it takes less disk space than ASCII or LMF but is also faster to load than ASCII and has more features than LMF. However, do take note of the crashing in MATLAB R2018b and earlier (see the README.md). 
 
 On Windows systems ASCII is the recommended format. 
 
-LMF format is not recommended, but can be used for normal coincidence imaging (i.e. no trues or scatter extraction).
+LMF format is not recommended but can be used for normal coincidence imaging (i.e. no trues or scatter extraction).
 
 ## Using corrections
 
