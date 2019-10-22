@@ -48,7 +48,7 @@ Simply the name for your machine. Used only to name the saved mat-files.
 
 Before loading GATE data, you should specify first if you want to load some GATE specific data. These include trues, scatter, randoms and the source image. For more detailed information on extracting GATE trues, scatter and randoms see https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data[Extracting GATE scatter, randoms and trues data]. 
 
-By default the main-file saves trues, scatter, randoms and the source images. These can be, respectively, disabled by setting the values on lines 53, 58, 87 and 97 to false. Optionally, the trues or scatter can be reconstructed instead of prompts. For trues this is achieved by setting line 64 to true, and for scatter line 80.
+By default, the main-file saves trues, scatter, randoms and the source images. These can be, respectively, disabled by setting the values on lines 53, 58, 87 and 97 to false. Optionally, the trues or scatter can be reconstructed instead of prompts. For trues this is achieved by setting line 64 to true, and for scatter line 80.
 
 ### GATE input data setup
 
@@ -64,7 +64,7 @@ ROOT data is enabled from line 230 and doesn't need any specific information. RO
 
 ## Image settings
 
-The voxels counts for each slice and the slice count can be specified on lines 246-250. Slice count is usually the number of crystal rings x 2 - 1.
+The voxel counts for each slice and the slice count can be specified on lines 246-250. Slice count is usually the number of crystal rings x 2 - 1.
 
 Depending on how the system is built, you might need to rotate it or flip it in order for the reconstructed images to be correctly oriented (see lines 252 and 256). This is not necessary for the example case though. 
 
@@ -86,9 +86,9 @@ On Windows, specify the folder for the GATE data on line 303. On other systems o
 
 The name (line 297) is used for naming purposes only. I.e. sinograms are saved for specific examination and machine.
 
-Only sinograms can be computed by setting line 308 to true and running the file. This loads the GATE data and then forms the sinograms, but does not continue to image reconstruction.
+Only sinograms can be computed by setting line 308 to true and running the file. This loads the GATE data and then forms the sinograms but does not continue to image reconstruction.
 
-Likewise only reconstruction can be enabled on line 313. Running with this true, will skip the data load and sinogram formation steps. Previously created measurement data will be automatically loaded as long as such exists (name and machine name match).
+Likewise, only reconstruction can be enabled on line 313. Running with this true, will skip the data load and sinogram formation steps. Previously created measurement data will be automatically loaded if such exists (name and machine name match).
 
 Raw data format (the data is stored in detector pair combinations) can be enabled by setting line 317 value to true.
 
