@@ -11,7 +11,7 @@ This file contains all the device, sinogram, GATE output data and reconstruction
 
 The first section contains the device parameters and is included in both files. These include (name in parenthesis is the MATLAB variable name):
 
-**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each ring. If you have cylindrical PET geometry then this should be the amount of R-sectors/modules per ring. For ECAT it is the amount of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
+**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each ring. If you have cylindrical PET geometry, then this should be the number of R-sectors/modules per ring. For ECAT it is the number of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
 
 **Linear multiply (linear_multip)** = The repeater number in GATE. See the example on how this compares with the GATE macros (# R E P E A T M O D U L E). For non-GATE it is the number of blocks in axial direction.
 
@@ -52,7 +52,7 @@ These apply only to ``gate_main.m``.
 
 **Store scatter (store_scatter)** = If this is set to true, then the scattered coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the scatter data are obtained in the raw data format, but they can be transformed into sinogram format. The user can specify which scatter components to include, see below. This data is not used for scatter correction.
 
-**Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default all four are enabled. This variable only works if ``options.store_scatter = true``.
+**Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default, all four are enabled. This variable only works if ``options.store_scatter = true``.
 
 **Reconstruct scatter (reconstruct_scatter)** = As with trues, when set to true then the scattered coincidences are used in the image reconstruction automatically. Requires an existing scatter data file (sinogram or raw data). Trues take precedence over scatter, i.e. if both this and trues are set to true, then only trues are reconstructed. 
 
@@ -69,7 +69,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 **R-sector indices (rsector_ind1/2)** = Since the ASCII data is organized in columns this refers to the columns that 
 correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the https://opengate.readthedocs.io/en/latest/data_output_management.html#coincidences-files-gatecoincidences-dat-bin[GATE wiki].
 
-**Module and crystal indices (module_ind1/2, crs_ind1/2)** = Same as above, but with modules and crystals. If you use ECAT geometry then for modules use either 0 or empty vector.
+**Module and crystal indices (module_ind1/2, crs_ind1/2)** = Same as above, but with modules and crystals. If you use ECAT geometry, then for modules use either 0 or empty vector.
 
 **Time index (time_index)** = Column corresponding to the time stamp of either the first or second single. Used for dynamic 
 imaging only.
@@ -91,7 +91,7 @@ imaging only.
 
 **Number of bits used for R-sectors (R_bits)** = How many bits in the 16-bit index packet are dedicated for R-sectors. This can be seen when the simulation starts.
 
-**Number of bits used for modules, submodules, crystal and layers (M_bits, etc.)** = Same as above. Although submodules are not supported or used they should use at least 1 bit.
+**Number of bits used for modules, submodules, crystal and layers (M_bits, etc.)** = Same as above. Although submodules are not supported or used, they should use at least 1 bit.
 
 **Coincidence window length (coincidence_window)** = Length of the coincidence window in seconds.
 
@@ -156,7 +156,7 @@ imaging only.
 
 **Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one machine. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
 
-**Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an .atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
+**Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
 
 **Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported normalization correction components are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw list-mode data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors. Computation of the normalization coefficients follows the book [https://github.com/villekf/OMEGA/wiki/Function-help#references[1]]. Fan-sum algorithm, used in computing the detector efficiencies, can be found from [https://github.com/villekf/OMEGA/wiki/Function-help#references[2]].
 
@@ -215,11 +215,11 @@ In OMEGA the different ways to compute the different algorithms and projections 
 
 **Implementation (reconstruction_method)** = This option determines how the reconstructions and the system matrix are computed. In all cases the system matrix is done through a mex-file (implementation 1 does have fallback non-mex system matrix formation method, but that is very slow). 
 
-If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Implementation 1 also has the most amount of algorithms available. 
+If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Implementation 1 also has the most number of algorithms available. 
 
-Implementation 2 is an OpenCL/ArrayFire reconstruction and everything is done in a mex-file. This is a matrix-free method. In Implementation 2 both the system matrix creation and reconstruction are performed on the selected device. Supports all the same algorithms as implementation 1 except non-local means prior. AD-MRP prior also behaves differently.
+Implementation 2 is an OpenCL/ArrayFire reconstruction, and everything is done in a mex-file. This is a matrix-free method. In Implementation 2 both the system matrix creation and reconstruction are performed on the selected device. Supports all the same algorithms as implementation 1 except non-local means prior. AD-MRP prior also behaves differently.
 
-Implementation 3 uses pure OpenCL, i.e. not requiring ArrayFire librarires. This is a matrix-free method. Implementation 3, however, only supports OSEM and MLEM, but does support multi-device computation. The multi-device computation consist using of multiple GPUs (from the same manufacturer) or using GPU + CPU combination (from the same manufacturer). 
+Implementation 3 uses pure OpenCL, i.e. not requiring ArrayFire libraries. This is a matrix-free method. Implementation 3, however, only supports OSEM and MLEM, but does support multi-device computation. The multi-device computation consists using of multiple GPUs (from the same manufacturer) or using GPU + CPU combination (from the same manufacturer). 
 
 If set to 4, then all the computations are done parallel on the CPU by using OpenMP (if supported by the compiler). This is a matrix-free method. This implementation does not require OpenCL and should work on all CPUs. All CPUs/cores are used automatically.
 
@@ -227,11 +227,11 @@ In Implementations 2 and 3, the system matrix is created by using single precisi
 
 On which implementation to select, see Recommendations. 
 
-**Device (use_device)** = This determines the device used in implementation 2 and the platform in 4. For implementation 2 the devices mean the actual devices available that are either CPUs, GPUs or accelerators, with GPUs usually being first in the list (0 should use always use your GPU if you have one). Use `ArrayFire_OpenCL_device_info()` to determine the devices you have and their respective number. For implementation 4, the platforms are divided by manufacturer. Same manufacturer can have multiple platforms, however, if you have multiple OpenCL runtimes installed. Use `OpenCL_device_info()` to see the available platforms and the devices included in each of them. In implemenation 4, by default, all the devices associated with certain platform are used except devices that have less than 2 GB of memory. Single device can also be selected with the `options.cpu_to_gpu_factor` (see below).
+**Device (use_device)** = This determines the device used in implementation 2 and the platform in 4. For implementation 2 the devices mean the actual devices available that are either CPUs, GPUs or accelerators, with GPUs usually being first in the list (0 should use always use your GPU if you have one). Use `ArrayFire_OpenCL_device_info()` to determine the devices you have and their respective number. For implementation 4, the platforms are divided by manufacturer. Same manufacturer can have multiple platforms, however, if you have multiple OpenCL runtimes installed. Use `OpenCL_device_info()` to see the available platforms and the devices included in each of them. In implementation 4, by default, all the devices associated with certain platform are used except devices that have less than 2 GB of memory. Single device can also be selected with the `options.cpu_to_gpu_factor` (see below).
 
-**64 bit atomics (use_64bit_atomics)** = If true, then the 64 bit atomic functions are used. This affects ONLY implementations 2 and 3. If your device does not support 64 bit atomics, the result will be equivalent to setting this to false. Intel hardware usually do not support 64 bit atomics, but AMD or Nvidia GPUs should. Setting this to false will cause slower computations if the 64 bit atomics are supported, but can be slightly more reliable and accurate.
+**64 bit atomics (use_64bit_atomics)** = If true, then the 64 bit atomic functions are used. This affects ONLY implementations 2 and 3. If your device does not support 64-bit atomics, the result will be equivalent to setting this to false. Intel hardware usually do not support 64-bit atomics, but AMD or Nvidia GPUs should. Setting this to false will cause slower computations if the 64-bit atomics are supported but can be slightly more reliable and accurate.
 
-**Force build (force_build)** = If true, forces the building of the OpenCL binaries. Affects only implementation 2. By default OMEGA precompiles OpenCL binaries for each device on the first run, but setting this to true will cause the binaries to be rewritten to be built even if they had been previously built. Necessary when hardware changes occur or new OMEGA versions are installed and recommended after driver updates.
+**Force build (force_build)** = If true, forces the building of the OpenCL binaries. Affects only implementation 2. By default, OMEGA precompiles OpenCL binaries for each device on the first run but setting this to true will cause the binaries to be rewritten to be built even if they had been previously built. Necessary when hardware changes occur, or new OMEGA versions are installed and recommended after driver updates.
 
 **CPU to GPU factor (cpu_to_gpu_factor)** = Affects only implementation 3. This variable has dual purpose. The first purpose is in heterogeneous computing by delegating more LORs to the GPU part. E.g. if this is set to 2, then the GPU will have 2x more LORs compared to the CPU. Another use is obtained by setting this to 0, when it will use only a single device from the platform. GPUs are prioritized with the GPU having the most memory taken.
 
@@ -245,7 +245,7 @@ On which implementation to select, see Recommendations.
 
 **Accuracy factor (accuracy_factor)** = Affects only orthogonal distance-based ray tracer in 3D mode. This value determines the minimum distance in voxels where the distance is computed. Higher values allow for more accurate estimates while also taking longer to compute. The default value (5) should be good in most cases, though more accurate image sizes might benefit from higher value.
 
-**Number of rays (n_rays)** = Affects only improved Siddon's algorithm when `options.precompute_lor = false` and using any implementation other than 1 (i.e. works with implementations 2, 3 and 4). Allowed values range from 1 to 5, though it is recommended to use either 1 or 5. When using 5 rays, the pattern follows that of number five in six sided dice.
+**Number of rays (n_rays)** = Affects only improved Siddon's algorithm when `options.precompute_lor = false` and using any implementation other than 1 (i.e. works with implementations 2, 3 and 4). Allowed values range from 1 to 5, though it is recommended to use either 1 or 5. When using 5 rays, the pattern follows that of number five in six-sided dice.
 
 
 ### RECONSTRUCTION SETTINGS
@@ -284,7 +284,7 @@ On which implementation to select, see Recommendations.
 
 ### RECONSTRUCTION ALGORITHMS
 
-**Use MLEM/OSEM/etc.** = When any of these are set to true, the specific algorithm is computed. This is dependent on the selected implementation. Separate sections are for the maximum likelihood-based methods, maximum a posteriori methods and priors. MAP methods requires at least one prior and priors require at least one MAP method.
+**Use MLEM/OSEM/etc.** = When any of these are set to true, the specific algorithm is computed. This is dependent on the selected implementation. Separate sections are for the maximum likelihood-based methods, maximum a posteriori methods and priors. MAP methods require at least one prior and priors require at least one MAP method.
 
 **ACOSEM properties** = Only the acceleration factor can be adjusted. See the original article for details.
 
@@ -384,9 +384,11 @@ NLM can also be used like MRP (and MRP-AD) where the median filtered image is re
 
 This function is for non-GATE data ONLY (`main_nongate.m`).
 
-The function `loadMeasurementData` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM and raw data. The first two require https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+The function `loadMeasurementData` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
 
-Raw data can be of any type, but if raw data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the raw data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. The data is saved in the `options` structure. 
+The data is saved in the `options` structure, either in `SinM` (sinogram data) or `coincidences` (raw list-mode data).
+
+Raw data can be of any type, but if raw data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the raw data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. If the header is at the end of the file, using a negative value will ignore the last __n__ bytes. The data is saved in the `options` structure. 
 
 Raw list-mode data can only be used with MATLAB-data.
 
@@ -529,15 +531,17 @@ In case the selected algorithm does not exist in the cell matrix (i.e. the cell 
 
 ## saveImage.m
 
-This function allows you to save the reconstructed images created by OMEGA to a specified medical imaging format. Currently supported are NIfTI, Analyze 7.5, DICOM and raw 32-bit float. The first two require https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+This function allows you to save the reconstructed images created by OMEGA to a specified medical imaging format. Currently supported are NIfTI, Analyze 7.5, DICOM, Interfile (32-bit float) and raw 32-bit float. 
 
-DICOM conversion currently does not support time-series data. DICOM also produces one image for each slice.
+DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). NIfTI requires either image processing toolbox OR https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange. Analyze requires Tools for NIfTI and ANALYZE image.
 
-The OMEGA created `pz` cell matrices can be used as input. All non-empty cells are saved in a separate file. Saving a NIfTI format image would in this case work with `saveImage(pz,'nifti')`.
+DICOM conversion currently does not support time-series data andalso produces one image for each slice.
+
+The OMEGA created `pz` cell matrices can be used as input. All non-empty cells are saved in a separate file. Saving a NIfTI format image would in this case work with `saveImage(pz,'nifti')`. Analyze support is enabled with `analyze`, DICOM support with `dicom`, Interfile with `interfile` and raw with `raw`. Only one data type can be saved at a time.
 
 Single 3D, 4D or 5D image can be used as input as well. 4D images are expected to be the same is in OMEGA, where the 4th dimension is the number of iterations (last iteration is always used). 5th dimension is considered as time in the non-cell case. The images need to be in the XxYxZ(xN~iter~xT) format. When using a single image, either the output filename or `options` struct has to be input. Saving voxel size in the output images requires `options` to be input in the non-cell case.
 
-Analyze and NIfTI use the same variable type as the input data (i.e. single (f32) precision when using the cell-matrix). DICOM always uses double.
+Analyze and NIfTI use the same variable type as the input data (i.e. single (f32) precision when using the cell-matrix created by OpenCL methods, otherwise double). DICOM always uses double and Interfile always uses single.
 
 ## saveSinogram.
 
@@ -574,7 +578,7 @@ C++ mex code implementing the regular Siddon's algorithm.
 ## system_matrix_openCL.cpp & system_matrix_kernel.cl
 
 C++ mex code for purely calculating the system matrix in OpenCL. Currently not included in the install_mex-file. Needs to be manually run from observation_matrix_formation_nongate.m though the current implementation is not that efficient 
-memorywise (on host). Currently also hardcoded to use CPU. This is the only pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data.
+memory wise (on host). Currently also hardcoded to use CPU. This is the only pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data.
 
 # References
 
