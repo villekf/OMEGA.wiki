@@ -98,4 +98,8 @@ Status messages can be turned off by setting line 319 variable to false.
 
 The number of iterations and subsets can be selected in Reconstruction properties (lines 334 and 336). These are case specific and have not been optimized for this example.
 
+## Export data
+
+If you want to export the reconstructed image, you can use https://github.com/villekf/OMEGA/wiki/Function-help#saveimagem[saveImage] function. For example, you can export the reconstructed image as NIfTI format with the following command `saveImage(f_osem, 'nifti', [], options)`.
+
 # Advanced example
