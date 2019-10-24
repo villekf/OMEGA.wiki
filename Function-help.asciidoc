@@ -569,7 +569,7 @@ This code can be used to plot a Michelogram for the specified ring count, span a
 
 ## visualizeRawData.m
 
-This function can be used to visualize the raw data that is saved by `load_data.m`. Inputs are the raw data vector and the total number of detectors (i.e. `options.detectors`). E.g. `visualizeRawData(options.coincidence{1}, options.detectors)`.
+This function can be used to visualize the raw data that is saved by `load_data.m`. Inputs are the raw data vector and the total number of detectors (i.e. `options.detectors`). E.g. `visualizeRawData(options.coincidences{1}, options.detectors)`.
 
 ## improved_siddon_atten.m
 
