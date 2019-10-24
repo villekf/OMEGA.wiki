@@ -18,6 +18,8 @@ When using randoms correction (delayed coincidence window), variance reduction i
 
 Corrections during the reconstruction are recommended to preserve the Poisson nature of the measurement data, however, they will most likely slightly reduce the speed of the image reconstruction. This should be only marginal increase though.
 
+Normalization with raw list-mode data can be unreliable compared to sinogram data. Computing normalization coefficients for raw data also uses more memory.
+
 ## Selecting the correct implementation
 
 Implementation 2 is the recommended method if it is supported (e.g. it is not possible to use in Octave on Windows) and if single precision (f32) variables are not a problem. 
