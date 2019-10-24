@@ -457,6 +457,8 @@ Scatter correction is possible for cylinder sources.
 
 Transaxial geometric correction can be unreliable when using sources that do not cover the entire FOV/sinogram FOV. Currently transaxial geometric correction is hardcoded to have an upper bound of 1. It is recommended to visualize the corresponding matrix or the normalization matrix.
 
+Normalization with raw data should be used with slight caution as it may not work as well as the sinogram format.
+
 # index_maker.m
 
 Computes the indices of the current subset type.
@@ -564,6 +566,10 @@ The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want s
 
 This code can be used to plot a Michelogram for the specified ring count, span amount and ring difference. Not all ring, span and ring difference combinations work.
 
+
+## visualizeRawData.m
+
+This function can be used to visualize the raw data that is saved by `load_data.m`. Inputs are the raw data vector and the total number of detectors (i.e. `options.detectors`). E.g. `visualizeRawData(options.coincidence{1}, options.detectors)`.
 
 ## improved_siddon_atten.m
 
