@@ -4,6 +4,10 @@ Two tutorials are presented, a simple one using `gate_main_simple.m` and a more 
 
 Both files are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (lines 312-316 in `gate_main_simple.m`).
 
+Ready-made simulated GATE data can be found from (both ASCII and ROOT format):
+
+For reconstruction purposes, ready-made example raw data and sinograms can be found from:
+
 # Basic example
 
 ## Set up
@@ -103,3 +107,35 @@ The number of iterations and subsets can be selected in Reconstruction propertie
 If you want to export the reconstructed image, you can use https://github.com/villekf/OMEGA/wiki/Function-help#saveimagem[saveImage] function. For example, you can export the reconstructed image as NIfTI format with the following command `saveImage(f_osem, 'nifti', [], options)`.
 
 # Advanced example
+
+This is based on `gate_main.m`. The process is identical to that of the simple version, except that the non-simple one gives more possibilities for user adjustments.
+
+## Set up
+
+Almost identical to the simple version, but the number of pseudo rings/detectors can be adjusted. Aside from the pseudo rings/detectors, all other variables not present on the simple version are calculated automatically.
+
+**Pseudo rings** 
+
+These can be adjusted in `options.pseudot`. If your scanner has pseudo rings, input the number of pseudo rings here. If no pseudo rings are present (as is with most scanners), use 0 or empty array `[]`.
+
+**Pseudo detectors**
+
+Pseudo detectors can be added to `options.det_w_pseudo`. Normally, without pseudo detectors, this is computed as `options.det_w_pseudo = options.blocks_per_ring*(options.cryst_per_block);` which is the number of detectors on a one crystal ring. Usually pseudo detectors are a one additional detector on each block, which means that this becomes `options.det_w_pseudo = options.blocks_per_ring*(options.cryst_per_block + 1);` If no pseudo detectors are present, this should be the same as `options.det_per_ring`.
+
+## Sinogram settings
+
+**Segment table**
+
+Table of sinogram segments. This is automatically computed, but can be filled manually as well.
+
+**Total number of sinograms**
+
+This should be the total number of sinograms, i.e. the sum of the segment table.
+
+**Number of sinograms used in reconstruction**
+
+`options.NSinos` can be used to utilize __N__ FIRST sinograms in the image reconstruction. E.g. if you want to use only the direct plane sinograms, then this should equal the number of crystal rings * 2 - 1.
+
+**Angular cut-off**
+
+`options.ndist_side` is used to determine from which side is one angular position removed. E.g. if you have 128 views, as with the Inveon PET, that means that you have an even number of views. However, since the smallest orthogonal distance between a LOR and the center of the FOV is usually zero, that means that there should be 64 views on both sides + the center one. This would result in 129 views. Usually, however, one of the views is removed from either side. 
