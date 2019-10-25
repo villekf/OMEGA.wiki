@@ -11,7 +11,7 @@ NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/mas
 
 Extracting the trues, randoms and/or scatter has no effect on the actual coincidences. I.e. they will also be extracted same regardless if any of the trues, randoms or scatter is extracted.
 
-All coincidences that are from different events (i.e. not from the same annihilation) will be considered as randoms. All coincidences that come from the same event but have scattered in at least one of the four possibilities are considered scatter. All coincidences that originate from the same event but have not scattered are considered as trues.
+All coincidences that are from different events (i.e. not from the same annihilation) will be considered as randoms. All coincidences that come from the same event but have scattered in at least one of the four possibilities are considered scatter. All coincidences that originate from the same event but have not scattered are considered as trues. If a prompt has scattered in any way (any of the four components), it will not be accepted as a true.
 
 == Usage
 
@@ -33,7 +33,9 @@ If you intent to form sinograms as well, the SINOGRAM PROPERTIES block also need
 
 === Using ASCII data
 
-In order to extract scatter, randoms and/or trues from ASCII data you need to set `options.use_ASCII = true` in the ASCII DATA FORMAT SETTINGS block. Additionally you need to specify the columns corresponding to the R-sectors, modules, crystals, source coordinates (if `options.source = true`), event indices and scatter indices.
+In order to extract scatter, randoms and/or trues from ASCII data you need to set `options.use_ASCII = true` in the ASCII DATA FORMAT SETTINGS block. Additionally you need to copy-paste the ASCII coincidence mask used in your macro. E.g. if `/gate/output/ascii/setCoincidenceMask 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0` then `options.coincidence_mask = [0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0];`.
+
+If you are extracting trues, then ALL the scatter components need to be selected in the GATE coincidence mask before running the simulation.
 
 The location of the ASCII .dat files is specified by `options.fpath` in MISC PROPERTIES. Alternatively, the current working directory in MATLAB can be used as well.
 
