@@ -66,19 +66,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **use ASCII (use_ASCII)** = True if you want to use GATE ASCII files as input data, false if you want to use LMF or ROOT.
 
-**R-sector indices (rsector_ind1/2)** = Since the ASCII data is organized in columns this refers to the columns that 
-correspond to the R-sector numbers. ind1 refers to the first single and ind2 to the second single. To see how the ASCII columns are arranged, see the https://opengate.readthedocs.io/en/latest/data_output_management.html#coincidences-files-gatecoincidences-dat-bin[GATE wiki].
-
-**Module and crystal indices (module_ind1/2, crs_ind1/2)** = Same as above, but with modules and crystals. If you use ECAT geometry, then for modules use either 0 or empty vector.
-
-**Time index (time_index)** = Column corresponding to the time stamp of either the first or second single. Used for dynamic 
-imaging only.
-
-**Source indices (source_index1/2)** = Columns corresponding to the source indices. Use empty vector or 0 if not used.
-
-**Event indices (event_index1/2)** = Columns corresponding to the event indices. Required for obtaining trues, scatter and randoms.
-
-**Scatter indices (scatter_index1/2)** = Columns corresponding to the scatter counts. Required for obtaining trues and scatter.
+**Coincidence mask (coincidence_mask)** = This is the ASCII coincidence mask used in GATE macros. Simply copy-paste the number part of the mask to MATLAB inside brackets. E.g. if `/gate/output/ascii/setCoincidenceMask 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0`, then `options.coincidence_mask = [0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1 0 0];`. If you have not used a coincidence mask, use an empty array (i.e. `options.coincidence_mask = [];`).
 
 
 ### LMF DATA FORMAT SETTINGS
