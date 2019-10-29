@@ -1,8 +1,8 @@
 :toc:
 
-Two tutorials are presented, a simple one using `gate_main_simple.m` and a more advanced one utilizing `gate_main.m`. For non-GATE data the flow is similar except there are no GATE specific features. When using `main_nongate.m` or `Inveon_PET_main.m` without GATE data, the user will be prompted for the input data.
+Two tutorials are presented, a simple one using `https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m[gate_main_simple.m]` and a more advanced one utilizing `https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m]`. For non-GATE data the flow is similar except there are no GATE specific features. When using `https://github.com/villekf/OMEGA/blob/master/main_nongate.m[main_nongate.m]` or `https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m[Inveon_PET_main.m]` without GATE data, the user will be prompted for the input data.
 
-Both files are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (lines 312-316 in `gate_main_simple.m`).
+Both files are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L244[244-248] in `gate_main_simple.m`).
 
 Ready-made simulated GATE data can be found from (both ASCII and ROOT format):
 
@@ -16,7 +16,7 @@ The most important part of OMEGA is the Machine properties section. This has alr
 
 **Blocks per ring**
 
-In the GATE macro `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L64[camera.mac]` this is the found line 64. I.e. it is the ring/R-sector repeater. The R-sector in this case contains all the blocks/buckets in the axial direction and is repeated radially along the ring. Inside these R-sectors are the modules that are the individual blocks/buckets.
+In the GATE macro `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L64[camera.mac]` this is found from line 64. I.e. it is the ring/R-sector repeater. The R-sector in this case contains all the blocks/buckets in the axial direction and is repeated radially along the ring. Inside these R-sectors are the modules that are the individual blocks/buckets.
 
 **Linear multiply**
 
@@ -52,29 +52,29 @@ Simply the name for your machine. Used only to name the saved mat-files.
 
 Before loading GATE data, you should specify first if you want to load some GATE specific data. These include trues, scatter, randoms and the source image. For more detailed information on extracting GATE trues, scatter and randoms see https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data[Extracting GATE scatter, randoms and trues data]. 
 
-By default, the main-file saves trues, scatter, randoms and the source images. These can be, respectively, disabled by setting the values on lines 53, 58, 87 and 97 to false. Optionally, the trues or scatter can be reconstructed instead of prompts. For trues this is achieved by setting line 64 to true, and for scatter line 80.
+By default, the main-file saves trues, scatter, randoms and the source images. These can be, respectively, disabled by setting the values on lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L53[53], https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L58[58], https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L87[87] and https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L97[97] to false. Optionally, the trues or scatter can be reconstructed instead of prompts. For trues this is achieved by setting line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L64[64] to true, and for scatter line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L80[80].
 
 ### GATE input data setup
 
-Three GATE input data are supported: ASCII, LMF and ROOT. Of these ASCII is used by default. The column indices are correct if no modifications have been made. The numbers come straight from the ASCII data file order as specified by GATE (see GATE https://opengate.readthedocs.io/en/latest/data_output_management.html#coincidences-files-gatecoincidences-dat-bin[documentation]). If any of the columns are not selected, the column numbers decrease by one. I.e. event index is by default always the first column as the run IDs are not saved.
+Three GATE input data are supported: ASCII, LMF and ROOT. Of these ASCII is used by default (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L112[112]). The coincidence mask is correct if no modifications have been made. The numbers come straight from the ASCII mask order as specified by GATE (see GATE https://opengate.readthedocs.io/en/latest/data_output_management.html#coincidences-files-gatecoincidences-dat-bin[documentation]).
 
-LMF data can be enabled on line 188. For LMF data you need to specify the number of bits dedicated for each geometric element (R-sectors, modules, submodules, crystals, layers). This is output by GATE at the start of the simulation, see the image below:
+LMF data can be enabled on line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L130[130]. For LMF data you need to specify the number of bits dedicated for each geometric element (R-sectors, modules, submodules, crystals, layers). This is output by GATE at the start of the simulation, see the image below:
 
 image::https://github.com/villekf/OMEGA/blob/master/docs/lmf_bits.png[LMF bits]
 
 Furthermore, you need the coincidence window length as well the "clock time step" that can be found from the output cch-files.
 
-ROOT data is enabled from line 230 and doesn't need any specific information. ROOT data is, however, unstable on MATLAB R2018b and earlier and is not supported on Windows. See https://github.com/villekf/OMEGA#known-issues-and-limitations[Known issues and limitations] for more information.
+ROOT data is enabled from line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L172[172] and doesn't need any specific information. ROOT data is, however, unstable on MATLAB R2018b and earlier and is not supported on Windows. See https://github.com/villekf/OMEGA#known-issues-and-limitations[Known issues and limitations] for more information.
 
 ## Image settings
 
-The voxel counts for each slice and the slice count can be specified on lines 246-250. Slice count is usually the number of crystal rings x 2 - 1.
+The voxel counts for each slice and the slice count can be specified on lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L188[188-192]. Slice count is usually the number of crystal rings x 2 - 1.
 
-Depending on how the system is built, you might need to rotate it or flip it in order for the reconstructed images to be correctly oriented (see lines 252 and 256). This is not necessary for the example case though. 
+Depending on how the system is built, you might need to rotate it or flip it in order for the reconstructed images to be correctly oriented (see lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L194[194] and https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L198[198]). This is not necessary for the example case though. 
 
 ## Sinogram settings
 
-Span factor (line 271) determines the axial compression, that is how many sinograms are combined in the axial direction. Currently 3 is the smallest span factor supported (if you wish to use span of 1, use raw data). Higher span values compress the sinogram data more and result in faster reconstruction, but can have a negative impact on the image quality.
+Span factor (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L213[213]) determines the axial compression, that is how many sinograms are combined in the axial direction. Currently 3 is the smallest span factor supported (if you wish to use span of 1, use raw data). Higher span values compress the sinogram data more and result in faster reconstruction, but can have a negative impact on the image quality.
 
 Ring difference is related to the span value and can be at most the number of crystal rings - 1. Oblique sinograms are created from the ring distance specified by the ring difference. I.e. with maximum ring difference the coincidences between the first and last crystal ring are included. For more information on span and ring difference see http://tech.snmjournals.org/content/30/2/39.long[Data Acquisition in PET Imaging].
 
@@ -84,23 +84,23 @@ The number of angular positions (views) is the second dimension of a single sino
 
 ## Input data
 
-On Windows, specify the folder for the GATE data on line 303. On other systems on line 305.
+On Windows, specify the folder for the GATE data on line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L245[245]. On other systems on line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L247[247].
 
 ## Other options
 
-The name (line 297) is used for naming purposes only. I.e. sinograms are saved for specific examination and machine.
+The name (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L239[239]) is used for naming purposes only. I.e. sinograms are saved for specific examination and machine.
 
-Only sinograms can be computed by setting line 308 to true and running the file. This loads the GATE data and then forms the sinograms but does not continue to image reconstruction.
+Only sinograms can be computed by setting line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L250[250] to true and running the file. This loads the GATE data and then forms the sinograms but does not continue to image reconstruction.
 
-Likewise, only reconstruction can be enabled on line 313. Running with this true, will skip the data load and sinogram formation steps. Previously created measurement data will be automatically loaded if such exists (name and machine name match).
+Likewise, only reconstruction can be enabled on line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L255[255]. Running with this true, will skip the data load and sinogram formation steps. Previously created measurement data will be automatically loaded if such exists (name and machine name match).
 
-Raw data format (the data is stored in detector pair combinations) can be enabled by setting line 317 value to true.
+Raw data format (the data is stored in detector pair combinations) can be enabled by setting line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L259[259] value to true.
 
-Status messages can be turned off by setting line 319 variable to false.
+Status messages can be turned off by setting line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L261[261] variable to false.
 
 ## Reconstruction options
 
-The number of iterations and subsets can be selected in Reconstruction properties (lines 334 and 336). These are case specific and have not been optimized for this example.
+The number of iterations and subsets can be selected in Reconstruction properties (lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L276[276] and https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L278[278]). These are case specific and have not been optimized for this example.
 
 ## Export data
 
