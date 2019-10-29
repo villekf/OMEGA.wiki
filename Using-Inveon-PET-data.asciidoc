@@ -1,6 +1,6 @@
 :toc:
 
-This page describes the contents of the open Siemens Inveon PET data.
+This page describes the contents of the open Siemens Inveon PET data. The data can be obtained from: 
 
 = Files included
 
