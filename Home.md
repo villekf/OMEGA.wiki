@@ -16,7 +16,7 @@ exampleGATE also contains macros for normalization.
 
 When using GATE data, all the output files of the specified format will be read in the specified folder. E.g. if you select ASCII data, all .dat-files with Coincidences in the file name will be loaded from the specified folder, with LMF all .ccs files and with ROOT all .root files.
 
-Example MAT-files for non-GATE situation can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3522199.svg)](https://doi.org/10.5281/zenodo.3522199). These files are based on the above GATE-example. Raw data obtained from the above GATE macros can be found from: 
+Example MAT-files for non-GATE situation (created from GATE data) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3522199.svg)](https://doi.org/10.5281/zenodo.3522199). These files are based on the above GATE-example. Raw data obtained from the above GATE macros can be found from: 
 
 Example Inveon data is available from: . The `Inveon_PET_main.m` file can be used automatically for this data.
 
