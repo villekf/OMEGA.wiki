@@ -12,9 +12,11 @@ GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/
 
 A GATE example with GATE macros is available in exampleGATE-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default, ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from https://opengate.readthedocs.io/en/latest/defining_a_system_scanner_ct_pet_spect_optical.html#cylindricalpet
 
+exampleGATE also contains macros for normalization.
+
 When using GATE data, all the output files of the specified format will be read in the specified folder. E.g. if you select ASCII data, all .dat-files with Coincidences in the file name will be loaded from the specified folder, with LMF all .ccs files and with ROOT all .root files.
 
-Example MAT-files for non-GATE situation can be found from example-folder. These files are based on the above GATE-example.
+Example MAT-files for non-GATE situation can be found from: . These files are based on the above GATE-example. Raw data obtained from the above GATE macros can be found from: 
 
 Example Inveon data is available from: . The `Inveon_PET_main.m` file can be used automatically for this data.
 
