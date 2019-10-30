@@ -139,3 +139,19 @@ This should be the total number of sinograms, i.e. the sum of the segment table.
 **Angular cut-off**
 
 `options.ndist_side` is used to determine from which side is one angular position removed. E.g. if you have 128 views, as with the Inveon PET, that means that you have an even number of views. However, since the smallest orthogonal distance between a LOR and the center of the FOV is usually zero, that means that there should be 64 views on both sides + the center one. This would result in 129 views. Usually, however, one of the views is removed from either side. 
+
+**Gap filling**
+
+If pseudo detectors/rings are present on your scanner, these will not obviously receive any measurements. Due to this, the location of these pseudo detectors cause gaps in the formed sinogram. These gaps can be, however, filled if the `fill_sinogram_gaps` is set to true. 
+
+Two different gap filling methods can be selected. The first is `fillmissing` (built-in function in MATLAB), that uses 1D interpolation. Since it uses 1D interpolation, the quality of the gap filling may not be so good. You can also specify the type of interpolation used, default is `'linear'`. See the help of `fillmissing` for details on the interpolation methods. 
+
+The second interpolation method is `inpaint_nans` which is available from https://se.mathworks.com/matlabcentral/fileexchange/4551-inpaint_nans[MathWorks file exchange]. This is a 2D interpolation method. As with `fillmissing` it also supports different interpolation methods that you can specify. See the help for `inpaint_nans` for more information.
+
+## Corrections
+
+**Randoms correction**
+
+
+
+**Scatter correction**
