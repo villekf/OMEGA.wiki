@@ -152,6 +152,22 @@ The second interpolation method is `inpaint_nans` which is available from https:
 
 **Randoms correction**
 
+Randoms correction in OMEGA is performed by using the delayed coincidence window data. For GATE and Inveon data, the delayed coincidences are automatically (and only) collected when randoms correction is enabled. This delayed coincidence data is then used for the randoms corrections either in the sinogram or during reconstruction. For other devices, the user will be prompted for the location of the randoms correction (mat) file if randoms correction is enabled and then used similarly as in the GATE/Inveon case.
 
+If randoms correction is selected, the randoms can be optionally smoothed (with fixed 8x8 moving mean smoothing) and/or perform variance reduction on the randoms data. These are performed before the corrections.
 
 **Scatter correction**
+
+Scatter correction is not inherently provided in OMEGA. However, since you can extract scatter data from GATE simulations, you can use that data for scatter correction. If scatter correction is selected, the user will be prompted for the scatter data (scn or mat file). Data in other format could be converted with https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[`loadMeasurementData`].
+
+Like randoms, scatter data can also be similarly smoothed. Scatter data can also be normalized if normalization corrections is enabled and `normalize_scatter` is selected.
+
+**Attenuation correction**
+
+**Normalization correction**
+
+## Dynamic imaging
+
+## Other options
+
+## Reconstruction options
