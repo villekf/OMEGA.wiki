@@ -6,6 +6,8 @@ Both files are immediately ready to use, once the GATE data has been obtained. O
 
 Ready-made simulated GATE data can be found from (both ASCII and ROOT format):
 
+Ready-made simulated GATE data, imported to MAT-files can be found from: https://doi.org/10.5281/zenodo.3522199[https://doi.org/10.5281/zenodo.3522199]
+
 For reconstruction purposes, ready-made example raw data and sinograms can be found from:
 
 # Basic example
