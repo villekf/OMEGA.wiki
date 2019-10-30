@@ -160,9 +160,11 @@ If randoms correction is selected, the randoms can be optionally smoothed (with 
 
 Scatter correction is not inherently provided in OMEGA. However, since you can extract scatter data from GATE simulations, you can use that data for scatter correction. If scatter correction is selected, the user will be prompted for the scatter data (scn or mat file). Data in other format could be converted with https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[`loadMeasurementData`].
 
-Like randoms, scatter data can also be similarly smoothed. Scatter data can also be normalized if normalization corrections is enabled and `normalize_scatter` is selected.
+Like randoms, scatter data can also be similarly smoothed. Scatter data can also be normalized if normalization correction is enabled and `normalize_scatter` is selected.
 
 **Attenuation correction**
+
+Attenuation is achieved by using attenuation images scaled for 511 keV. CT and 122 keV attenuation (e.g. germanium phantom) can be converted to 511 keV attenuation images with https://github.com/villekf/OMEGA/blob/master/source/attenuationCT_to_511.m[`attenuationCT_to_511.m`] and https://github.com/villekf/OMEGA/blob/master/source/attenuation122_to_511.m[`attenuation122_to_511.m`].
 
 **Normalization correction**
 
