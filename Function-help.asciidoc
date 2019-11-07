@@ -586,7 +586,7 @@ C++ mex code implementing the regular Siddon's algorithm.
 ## system_matrix_openCL.cpp & system_matrix_kernel.cl
 
 C++ mex code for purely calculating the system matrix in OpenCL. Currently not included in the install_mex-file. Needs to be manually run from observation_matrix_formation_nongate.m though the current implementation is not that efficient 
-memory wise (on host). Currently also hardcoded to use CPU. This is the only pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data.
+memory wise (on host). Currently also hardcoded to use CPU. This is pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data. These files have not been updated since their initial release and as such are not guaranteed to work.
 
 # References
 
