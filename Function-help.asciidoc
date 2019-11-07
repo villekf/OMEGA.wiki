@@ -256,6 +256,8 @@ On which implementation to select, see Recommendations.
 
 6 = Uses n number of angles to form each subset. First the LORs are sorted according to the angle they create with the (positive) x-axis. Then `n_angles` (see below) angles are grouped together to form one subset. E.g. if `n_angles = 2` then angles 0 and 1 form one subset, 2 and 3 another, etc. For 2D slices there will be a total of 180&#176;/n~angles~ subsets and 360&#176;/n~angles~ for 3D. This method is explained in https://github.com/villekf/OMEGA/wiki/Function-help#references[[4]].
 
+7 = Uses golden angle sampling to select the subsets. Each sinogram uses the same number of angles and the same angles, the golden angle sampling is thus performed on single sinogram basis. The next angle is selected such that the difference is roughly the same as the golden angle (approx. 111.246&#176;). Currently this subset sampling is supported only by sinogram data.
+
 **Number of angles (n_angles)** = If the above method 6 is selected, this value is used to determine how many angles are used in one subset.
 
 **Initial value (x0)** = The initial value of all of the reconstruction methods. In dynamic studies all the time steps have the same initial value.
