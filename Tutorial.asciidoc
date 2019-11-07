@@ -166,11 +166,19 @@ Like randoms, scatter data can also be similarly smoothed. Scatter data can also
 
 Attenuation is achieved by using attenuation images scaled for 511 keV. CT and 122 keV attenuation (e.g. germanium phantom) can be converted to 511 keV attenuation images with https://github.com/villekf/OMEGA/blob/master/source/attenuationCT_to_511.m[`attenuationCT_to_511.m`] and https://github.com/villekf/OMEGA/blob/master/source/attenuation122_to_511.m[`attenuation122_to_511.m`], respectively. To use attenuation correction, the `attenuation_correction` needs to be set to true as well as provide the name (and if not present on MATLAB path also the full path) of the mat-file containing the attenuation images to `attenuation_datafile`.
 
-An experimental CT DICOM image to PET attenuation map is available with the function https://github.com/villekf/OMEGA/blob/master/source/create_atten_matrix_CT.m[`create_atten_matrix_CT.m`]. For converting of other formats it is recommended to try to use https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[`loadMeasurementData`] (data is saved to `options.SinM`).
+An experimental CT DICOM image to PET attenuation map is available with the function https://github.com/villekf/OMEGA/blob/master/source/create_atten_matrix_CT.m[`create_atten_matrix_CT.m`]. For converting of other formats it is recommended to try to use https://github.com/villekf/OMEGA/blob/master/source/importData.m[`importData`].
 
 Attenuation, unlike all other corrections, is always performed during the reconstruction. I.e. when computing the system matrix.
 
 **Normalization correction**
+
+The normalization correction is component based and contains the following components: axial block profile factors, axial geometric factors, intrinsic detector efficiencies, transaxial block profile, and transaxial geometric factors. These are grouped into four different groups, with axial block profile factors and axial geometric factors being one, detector efficiencies one, transaxial block profile one and transaxial geometric factors one. Each or any of these can be deselected. The corresponding function `normalization_coefficients.m` can also output any of the specific normalization coefficients. 
+
+First output is the normalization coefficient matrix, second the normalized input data (sinogram or raw data file), third the axial geometric coefficients, fourth axial block profiles, fifth the transaxial block profile, sixth the detector efficiencies and seventh the transaxial geometric factors.
+
+The process for sinogram data or raw list-mode data is slightly different. Sinogram data supports only fan-sum algorithm, while raw list-mode data also support single-plane Casey (detector efficiency). 
+
+Transaxial geometric factors can be unreliable if small (non-FOV covering) sources are used.
 
 ## Dynamic imaging
 
@@ -182,7 +190,7 @@ No inherent TAC or Patlak plotting is available (currently).
 
 ## Other options
 
-Setting the `precompute` option to true, enables precomputation when the `gate_main.m`, `Inveon_PET_main.m` or `main_nongate.m` is run. The precomputation phase includes the computation of the number of voxels that each LOR traverses. This allows for more efficient computation as LORs which are not inside the FOV can be ignored. This is especially true when using raw list-mode data. With sinogram data you may not get any benefit from precomputation, depending on the number of views.
+Setting the `precompute` option to true, enables precomputation when the `gate_main.m`, `Inveon_PET_main.m` or `main_nongate.m` is run. The precomputation phase includes the computation of the number of voxels that each LOR traverses. This allows for more efficient computation as LORs which are not inside the FOV can be ignored. This is especially true when using raw list-mode data. With sinogram data you may not get any benefit from precomputation, depending on the number of views. This is highly recommended when using implementation 1 as without precomputation it is NOT parallelized. With precomputation the memory for the system matrix can be preallocated and, as such, the matrix creation can be parallelized. 
 
 If implementation 1 is used, the entire system matrix (no subsets) can be computed by setting `precompute_obs_matrix`. This will most likely use significant amount of memory, however, as the matrix is output without any reduction to its size. This is the only way to compute MLEM with implementation 1.
 
