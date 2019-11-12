@@ -20,8 +20,14 @@ When using the Inveon data in OMEGA, one should use `Inveon_PET_main.m` file. Al
 
 Inveon data format is chosen in the second block/section below MACHINE PROPERTIES (INVEON DATA). Here you can specify whether to use GATE data (`options.use_machine = 0`), the list-mode (.lst) data (`options.use_machine = 1`, default) or sinogram data (`options.use_machine = 2`). For the list-mode case, the user will be prompted for the location of the list-mode data file when `load_data` is run. For the sinogram case, the prompt will be during sinogram formation (`form_sinograms`). Using GATE data works just as with any other GATE data.
 
-If `options.randoms_correction` is set to true, then the delayed coincidences will be automatically loaded when the prompts are loaded as well.
+When using any corrections, same rules and features apply as with any data.
+
+If `options.randoms_correction` is set to true, then the delayed coincidences will be automatically loaded when the prompts are loaded as well. 
 
 When using scatter correction, you can use the provided scn-files when prompted for the scatter data. Scatter data will be prompted FIRST, if you have it enabled.
 
 In static cases, the dynamic sinograms are summed together. However, if dynamic reconstruction are performed, then the number of time steps need to be same as in the sinograms (28) or less. Raw list-mode data is NOT affected by this; it can have any number of time steps.
+
+Normalization is included if `options.normalization_correction = true` and `options.use_user_normalization = true`. The user will then be prompted for the normalization file (.nrm) either during sinogram creation (if `options.corrections_during_reconstruction = false`) or after image reconstruction is initiated.
+
+For attenuation correction, first `options.attenuation_correction` must be set to `true` and secondly the section containing the function (or the function itself) `attenuation_correction_factors` needs to be run. The user will then be prompted to select the provided .atn-file. The function will then save a mat-file containing the attenuation images reconstructed from the attenuation sinogram. The output is the path to this mat-file which is needed during the image reconstruction phase. By default, no additional actions are needed from the user. For future use, it is recommended to modify `options.attenuation_datafile` path after `options.attenuation_correction` to the path of the saved attenuation datafile. Filename itself is enough if the file is in MATLAB search path.
