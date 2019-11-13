@@ -150,6 +150,12 @@ The second interpolation method is `inpaint_nans` which is available from https:
 
 ## Corrections
 
+When using sinogram data that has been previously saved, and `options.corrections_during_reconstruction = false`, applying any correction will automatically use the corrected sinogram, even if the sinogram did not actually contain that correction. E.g. if you have previously constructed a sinogram with ONLY normalization correction, both the raw uncorrected sinogram as well as the normalization corrected sinograms have been saved. Using this same data (same machine name and name) and setting all corrections to `false` will cause the uncorrected sinogram to be used during the reconstruction (if the sinogram is not re-created, i.e. `options.only_reconstructions = true`). Assuming that the sinogram is NOT re-created, setting any correction to true (e.g. randoms correction) will cause the corrected sinogram to be used although the specified correction may not have been included (in this case it would be the normalized sinogram).
+
+The above does NOT apply when `options.corrections_during_reconstruction = true` as the uncorrected sinogram is always used and corrections are not applied to measurement data. The above also does not apply to raw list-mode data. 
+
+Attenuation correction is always applied during the reconstruction and as such does not affect the measurement data in any case.
+
 **Randoms correction**
 
 Randoms correction in OMEGA is performed by using the delayed coincidence window data. For GATE and Inveon data, the delayed coincidences are automatically (and only) collected when randoms correction is enabled. This delayed coincidence data is then used for the randoms corrections either in the sinogram or during reconstruction. For other devices, the user will be prompted for the location of the randoms correction (mat) file if randoms correction is enabled and then used similarly as in the GATE/Inveon case.
