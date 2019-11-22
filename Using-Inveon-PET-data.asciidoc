@@ -31,3 +31,13 @@ In static cases, the dynamic sinograms are summed together. However, if dynamic 
 Normalization is included if `options.normalization_correction = true` and `options.use_user_normalization = true`. The user will then be prompted for the normalization file (.nrm) either during sinogram creation (if `options.corrections_during_reconstruction = false`) or after image reconstruction is initiated.
 
 For attenuation correction, first `options.attenuation_correction` must be set to `true` and secondly the section containing the function (or the function itself) `attenuation_correction_factors` needs to be run. The user will then be prompted to select the provided .atn-file. The function will then save a mat-file containing the attenuation images reconstructed from the attenuation sinogram. The output is the path to this mat-file which is needed during the image reconstruction phase. By default, no additional actions are needed from the user. For future use, it is recommended to modify `options.attenuation_datafile` path after `options.attenuation_correction` to the path of the saved attenuation datafile. Filename itself is enough if the file is in MATLAB search path.
+
+== Remarks on reconstruction
+
+The recommended (and default) resolution for the final image is 128x128x159. Arc correction is recommended as it decreases aliasing artifacts. Arc correction uses parallel computing toolbox (`parfor`) if it is available.
+
+Using higher resolution (256x256x159) causes aliasing artifacts with all projectors except orthogonal distance-based ray tracer in _3D_ mode. Using other projectors is possible if the sampling rate (`options.sampling`) is increased. Using a sampling rate of 4x should remove aliasing artifacts even with 1 ray Siddon. Arc correction may not be required when using increased sampling rate.
+
+Another solution to prevent aliasing artifacts should be the use of regularization, but this is untested.
+
+It is not recommended to use 3D orthogonal projector on CPU with 256x256x159 resolution.
