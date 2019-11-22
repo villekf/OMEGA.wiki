@@ -18,13 +18,19 @@ The most important part of OMEGA is the Machine properties section. This has alr
 
 In the GATE macro `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L64[camera.mac]` this is found from line 64. I.e. it is the ring/R-sector repeater. The R-sector in this case contains all the blocks/buckets in the axial direction and is repeated radially along the ring. Inside these R-sectors are the modules that are the individual blocks/buckets.
 
+For non-GATE data, this should be the number of blocks/buckets the machine has transaxially. This multiplied with the below crystals per block should equal the total number of detectors on one ring (transaxially).
+
 **Linear multiply**
 
 This is the axial repetition factor, from line 59 in `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L59[camera.mac]`. Each module (block/bucket) is repeated this many times in the axial direction. The blocks have small gaps between them (0.2 mm).
 
+For non-GATE data this should be the number of blocks/buckets axially. This multiplied with the below crystals per block should equal the number of crystal rings (e.g. the number of crystals along a line axially).
+
 **Crystals per block**
 
 This is simply the number of crystals/detectors in the module/block/bucket transaxially. Line 53 in `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L53[camera.mac]`.
+
+If you have a block with 20x10 crystals with 8 rings (e.g. Biograph Vision), set crystals per block to 20 and linear multiply to 4 (e.g. 20*4 = 10*8).
 
 **Crystal pitch**
 
