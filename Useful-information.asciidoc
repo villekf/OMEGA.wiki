@@ -26,7 +26,9 @@ Implementation 2 is the recommended method if it is supported (e.g. it is not po
 
 For pure OSEM/MLEM reconstructions, implementation 4 is recommended and should work on all platforms as long as C++11 compiler is available. Implementation 4 also uses double precision (f64) variables and works purely on the CPU. For NLM, implementation 4 is recommended.
 
-Implementation 3 is recommended if you have multiple GPUs and want to compute OSEM/MLEM reconstructions.
+Implementation 3 is recommended if you have multiple GPUs and want to compute OSEM/MLEM reconstructions. It is also most likely faster than implementation 2 when doing OSEM or MLEM reconstructions only.
+
+If you are doing OSEM or MLEM only and want the fastest method, then implementation 3 is recommended.
 
 Implementation 1 should only be used if none of the above cases are valid. This could be if you want to use some of the other algorithms (e.g. COSEM), but can't use implementation 2, or if you want to compute the system matrix. Note, however, that there are memory considerations when using implementation 1 (see below memory issues).
 
