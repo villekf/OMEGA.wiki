@@ -66,7 +66,7 @@ Three GATE input data are supported: ASCII, LMF and ROOT. Of these ASCII is used
 
 LMF data can be enabled on line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L130[130]. For LMF data you need to specify the number of bits dedicated for each geometric element (R-sectors, modules, submodules, crystals, layers). This is output by GATE at the start of the simulation, see the image below:
 
-image::https://github.com/villekf/OMEGA/blob/master/docs/lmf_bits.png[LMF bits]
+image::https://github.com/villekf/OMEGA/blob/master/doc/lmf_bits.png[LMF bits]
 
 Furthermore, you need the coincidence window length as well the "clock time step" that can be found from the output cch-files.
 
