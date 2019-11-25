@@ -36,7 +36,7 @@ For attenuation correction, first `options.attenuation_correction` must be set t
 
 The recommended (and default) resolution for the final image is 128x128x159. Arc correction is recommended as it decreases aliasing artifacts. Arc correction uses parallel computing toolbox (`parfor`) if it is available.
 
-Using higher resolution (256x256x159) causes aliasing artifacts with all projectors except orthogonal distance-based ray tracer in _3D_ mode. Using other projectors is possible if the sampling rate (`options.sampling`) is increased. Using a sampling rate of 4x should remove aliasing artifacts even with 1 ray Siddon. Arc correction may not be required when using increased sampling rate.
+Using higher resolution (256x256x159) causes aliasing artifacts with all projectors though orthogonal distance-based ray tracer in _3D_ mode only has some artifacts on higher iterations. Using other projectors is possible if the sampling rate (`options.sampling`) is increased. Using a sampling rate of 4x should remove aliasing artifacts even with 1 ray Siddon. Arc correction may not be required when using increased sampling rate.
 
 Another solution to prevent aliasing artifacts should be the use of regularization, but this is untested.
 
