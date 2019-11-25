@@ -119,6 +119,10 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Distance side (ndist_side)** = When Ndist value is even, then one extra view has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value. This varies from device to device. If you compare the sinogram produced by OMEGA to the machine generated one and see a slight shift, then this parameter is most likely incorrect.
 
+**Increasing sinogram sampling (sampling)** = The first dimension of the sinogram (views) can be increased with this value. For example setting sampling to 2, would double the size of the first dimension. The extra values are interpolated (see below). This can be used to prevent aliasing artifacts. Value should be either 1 or divisible by two.
+
+**Sampling interpolation type (sampling_interpolation_method)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp1` are available.
+
 **Fill sinogram gaps (fill_sinogram_gaps)** = If pseudo detectors are used, setting this to true will fill the gaps caused by them. Experimental feature.
 
 **Gap filling method (gap_filling_method)** = What method is used to fill the gaps. Available methods are the MATLAB's built-in `fillmissing` or alternatively `https://se.mathworks.com/matlabcentral/fileexchange/4551-inpaint_nans[inpaint_nans]` from file exchange. Must be in char format.
@@ -157,6 +161,10 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 **Apply normalization (normalization_correction)** = Once the normalization correction coefficients have been separately computed, turning this to true will enable them in the sinogram formation or in the reconstruction phase.
 
 **Apply user normalization (use_user_normalization)** = If this is true, then the user will be prompted for the normalization correction data. This file can be either a mat-file with one variable (the normalization coefficients, such that normalized_data = un_normalized_data * normalization) or an Inveon PET .nrm-file. In the latter case, the file needs to be exactly as output by the Siemens software.
+
+**Arc correction (arc_correction)** = Applies arc correction to the input sinogram data. For the interpolation method, see below.
+
+**Arc correction interpolation (arc_interpolation)** = Method used in the arc correction interpolation. All methods supported either by `scatteredInterpolant` or `griddata` are available. By default `scatteredInterpolant` is used, but if the method is not supported by it `gridddata` is used. `griddata` is also used if `scatteredInterpolant` is not found.
 
 **Apply corrections during reconstruction (corrections_during_reconstruction)** = If set to true, then the corrections are applied during the reconstruction phase. I.e. uncorrected sinogram/raw data is automatically loaded and used in the reconstruction process. The corrections data is also automatically loaded (assuming it has been previously created). Smoothing and/or variance reduction needs to be performed beforehand.
 
