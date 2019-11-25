@@ -34,4 +34,4 @@ For recommendations and things to watch out, see [Useful information](https://gi
 
 If you prefer using e-mail for contact, use the following address:
 
-![Contact](https://github.com/villekf/OMEGA/blob/master/docs/contact.png)
+![Contact](https://github.com/villekf/OMEGA/blob/master/doc/contact.png)
