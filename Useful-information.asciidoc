@@ -32,9 +32,11 @@ If you are doing OSEM or MLEM only and want the fastest method, then implementat
 
 Implementation 1 should only be used if none of the above cases are valid. This could be if you want to use some of the other algorithms (e.g. COSEM), but can't use implementation 2, or if you want to compute the system matrix. Note, however, that there are memory considerations when using implementation 1 (see below memory issues).
 
-## Image reconstruction parameters
+## Selecting the projector
 
 For best quality, the recommended projector is the orthogonal distance-based ray tracer in 3D mode. `options.tube_width_z` is recommended to be the FWHM or, alternatively, the approximately size of the crystal pitch. However, this is also the slowest method.
+
+## Image reconstruction parameters
 
 For the number of iterations, subsets, subset type, regularization parameters, etc. I can't give any recommendations. The optimal selections and values depend on the use case and as such it is best to either experiment or follow values in literature. 
 
