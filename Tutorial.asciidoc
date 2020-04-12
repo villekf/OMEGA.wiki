@@ -302,7 +302,7 @@ Adjust the various algorithm properties here.
 
 ## Load non-GATE data
 
-When using `main_nongate.m` you will be prompted for the input data when you either run the scrip, run the section or run the `loadMeasurementData` function.
+When using `main_nongate.m` you will be prompted for the input data when you either run the script, run the section or run the `loadMeasurementData` function.
 
 The input data can be either a mat-file (raw list-mode data supports ONLY mat files), NIfTI, Analyze, Interfile, DICOM or MetaImage file. The file type is detected from the file extension. .hdr, .img. .nii and .gz are considered either NIfTI or Analyze format images, .i33 and .h33 Interfile, .dcm DICOM, .mhd and .mha MetaImage and all others as raw data.
 
