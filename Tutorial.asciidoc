@@ -308,5 +308,5 @@ The input data can be either a mat-file (raw list-mode data supports ONLY mat fi
 
 DICOM support requires image processing toolbox. NIfTI either image processing toolbox or "Tools for NIfTI and ANALYZE image" toolbox from MathWorks file exchange https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image
 
-Sinogram data is saved in options.SinM and raw list-mode data to options.coincidences.
-Always check the correct orientation of the input data before proceeding.
+Sinogram data is loaded from options.SinM variable and raw list-mode data from options.coincidences.
+Always check the correct orientation of the input data before proceeding with reconstruction. E.g. for sinogram data the input data should have the dimensions of `[options.Ndist options.Nang options.TotSinos]`.
