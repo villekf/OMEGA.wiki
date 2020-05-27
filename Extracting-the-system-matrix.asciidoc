@@ -2,7 +2,7 @@ This page details how you can extract only the system matrix (or a subset of it)
 
 = Extracting the system matrix
 
-When extracting the system matrix, it is recommended to use main_PET.m and follow its general workflow. This means that you should input the necessary parameters to the initial section (machine properties, sinogram/raw data properties, etc.). It is also recommended to set `options.only_system_matrix = true`. Precompute step should be computed if you have set `options.precompute_lor = true`. The reconstruction step (`reconstructions_main`) should be ignored.
+When extracting the system matrix, it is recommended to use `https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]` and follow its general workflow. This means that you should input the necessary parameters to the initial section (machine properties, sinogram/raw data properties, etc.). It is also recommended to set `options.only_system_matrix = true`. Precompute step should be computed if you have set `options.precompute_lor = true`. The reconstruction step (`reconstructions_main`) should be ignored.
 
 After the reconstruction step, there is a specific section for the system matrix creation and (optionally) to separately compute any selected algorithms. It is important to run the `custom_prior_prepass` phase before the system matrix is created.
 
