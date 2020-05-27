@@ -18,21 +18,21 @@ When using randoms correction (delayed coincidence window), variance reduction i
 
 Corrections during the reconstruction are recommended to preserve the Poisson nature of the measurement data, however, they will most likely slightly reduce the speed of the image reconstruction. This should be only marginal increase though.
 
-Normalization with raw list-mode data can be unreliable compared to sinogram data. Computing normalization coefficients for raw data also uses more memory.
+Normalization with raw list-mode data can be unreliable compared to sinogram data. Computing normalization coefficients for raw data also uses more memory. Nevertheless, it is highly recommended to perform normalization coefficient computation to raw data if possible.
 
 ## Selecting the correct implementation
 
-Implementation 2 is the recommended method if it is supported and if single precision (f32) variables are not a problem. It should both the fastest method and also, along with implementation 1, has the widest array of supported features. For CUDA capable devices, it is recommended to enable CUDA if you are using improved Siddon (i.e. `projector_type = 1`) otherwise OpenCL is recommended.
+Implementation 2 is the recommended method if it is supported and if single precision (f32) variables are not a problem. It should be both the fastest method and also, along with implementation 1, has the widest array of supported features. For CUDA capable devices, it is recommended to enable CUDA if you are using improved Siddon (i.e. `projector_type = 1`) otherwise OpenCL is recommended.
 
-Implementation 3 is recommended if you have multiple GPUs and want to compute OSEM/MLEM reconstructions. For single GPU/device case it is recommended to use implementation 2 instead if possible. Implementation 3 is recommended over implementation 4, though the latter (4) uses double precision number while the former (3) uses single precision. If you are doing OSEM or MLEM only and want the simplest and fast method, then implementation 3 is recommended.
+Implementation 3 is recommended if you have multiple GPUs and want to compute OSEM/MLEM reconstructions. For single GPU/device case it is recommended to use implementation 2 instead if possible. Implementation 3 is recommended over implementation 4, though the latter (4) uses double precision numbers while the former (3) uses single precision. If you are doing OSEM or MLEM only and want the simplest and fast method, then implementation 3 is recommended. Implementation 3 is also recommended if you can't use implementation 2 (e.g. using MinGW on Windows), but want to utilize GPU(s).
 
-Implementation 4 is recommended when implementation 2 is not available and you need more than OSEM and/or MLEM, or, alternatively, if you are not interested or capable of installing the required OpenCL files.
+Implementation 4 is recommended when implementation 2 is not available and you need more than OSEM and/or MLEM, or, alternatively, if you are not interested or capable of installing the required OpenCL/ArrayFire files.
 
 Implementation 1 should only be used if none of the above cases are valid. This could be if you want to use some of the other algorithms (e.g. MBSREM), but can't use implementation 2, or if you want to compute the system matrix. Note, however, that there are memory considerations when using implementation 1 (see below memory issues).
 
 ## Selecting the projector
 
-For best quality, the recommended projector is the volume-based ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative.
+For best quality, the recommended projector is the volume of intersection ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative with 2.5D mode being even faster.
 
 If you want a compromise between speed and quality, then point spread function (PSF) reconstruction (i.e. `options.use_psf = true`) with improved Siddon is recommended. Improved Siddon with PSF is several times faster than orthogonal or volume-based ray tracers.
 
@@ -60,7 +60,7 @@ Implementation 1 is very memory intensive method since it is not a matrix-free m
 
 Due to above, only improved Siddon's algorithm is recommended as the projector. Especially 3D orthogonal distance-based or volume-based ray tracers can take significant amount of memory.
 
-On large neighborhoods MRP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9.
+On large neighborhoods MRP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9. In the case of MRP, however, this applies only if you do not have image processing toolbox.
 
 As already mentioned above, using implementation 1 with `options.precompute_lor = false` is simply NOT recommended. This is only supported in order to keep feature parity (and because it was the first version that was implemented).
 
