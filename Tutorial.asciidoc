@@ -1,6 +1,6 @@
 :toc:
 
-Two tutorials are presented, a simple one using `https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m[gate_main_simple.m]` and a more advanced one utilizing `https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m]`. For non-GATE data the flow is similar except there are no GATE specific features. When using `https://github.com/villekf/OMEGA/blob/master/main_nongate.m[main_nongate.m]` or `https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m[Inveon_PET_main.m]` without GATE data, the user will be prompted for the input data.
+Two tutorials are presented, a simple one using `https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m[gate_main_simple.m]` and a more advanced one utilizing `https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m]`. For non-GATE data the flow is similar except there are no GATE specific features. When using `https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]` or `https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m[Inveon_PET_main.m]`, `https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m[Biograph_mCT_main.m]`, `https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m[Biograph_Vision_main.m]` without GATE data, the user will be prompted for the input data.
 
 Both files are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (lines https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L244[244-248] in `gate_main_simple.m`).
 
