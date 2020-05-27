@@ -16,7 +16,7 @@ This page describes the contents of the open Siemens Inveon PET data. The data c
 
 = Inveon data in OMEGA
 
-When using the Inveon data in OMEGA, one should use `Inveon_PET_main.m` file. All the geometry and sinogram values have been adjusted just as the defaults are. This file includes support for GATE data, so when using the list-mode or sinogram data all the GATE specific sections can be ignored. 
+When using the Inveon data in OMEGA, one should use `https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m[Inveon_PET_main.m]` file. All the geometry and sinogram values have been adjusted just as the defaults are. This file includes support for GATE data, so when using the list-mode or sinogram data all the GATE specific sections can be ignored. 
 
 Inveon data format is chosen in the second block/section below MACHINE PROPERTIES (INVEON DATA). Here you can specify whether to use GATE data (`options.use_machine = 0`), the list-mode (.lst) data (`options.use_machine = 1`, default) or sinogram (.scn) data (`options.use_machine = 2`). For the list-mode case, the user will be prompted for the location of the list-mode data file when `load_data` is run. For the sinogram case, the prompt will be during sinogram formation (`form_sinograms`). Using GATE data works just as with any other GATE data.
 
