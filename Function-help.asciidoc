@@ -3,7 +3,7 @@
 
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
-# gate_main.m and nongate_main.m
+# gate_main.m and main_PET.m
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties.
 
@@ -94,11 +94,23 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 ## IMAGE PROPERTIES
 
-**Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. Non-square sizes are technically supported, but untested.
+**Image size in x-direction (Nx)** = If the total image size is 128x128x63 then this is 128. 
 
-**Image size in y-direction (Ny)** = If the total image size is 128x128x63 then this is 128. Non-square sizes are technically supported, but untested. 
+**Image size in y-direction (Ny)** = If the total image size is 128x128x63 then this is 128. 
 
 **Image size in z-direction (Nz)** = If the total image size is 128x128x63 then this is 63.
+
+**Flip image** = Flips the image in vertical direction (before reconstruction, e.g. flips the detector coordinates).
+
+**Image rotation (offangle)** = How much is the image rotated. This is performed before reconstruction and shifts the detector coordinates with the specified amount. Due to this, this should be a certain percentage of the total number of detectors on one ring (`det_per_ring`).
+
+## RAW DATA PROPERTIES
+
+**Maximum ring difference (ring_difference_raw)** = The maximum distance (in rings) from which LORs are included, when using raw list-mode data.
+
+**Increasing raw data sampling (sampling_raw)** = Interpolates additional rows and columns to the raw data. If this is set to two, it will double the size of the raw data in each dimension. Has to be 1 or divisible by 2. Can be used to prevent aliasing artifacts, but will increase memory usage and computation time.
+
+**Sampling interpolation type (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
 
 
 ## SINOGRAM PROPERTIES
@@ -142,11 +154,17 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Scatter correction (scatter_correction)** = If set to true, scatter correction will be performed during sinogram formation or image reconstruction. In all cases, the user will be prompted for the scatter correction data. The input data (mat-file) must include a variable named SinScatter (sinogram data), scattered_coincidences (raw data) or be the only variable in the file. In the first two cases, the data can be scatter data created by OMEGA from a different MC scatter correction simulation.
 
+**Scatter variance reduction (scatter_variance_reduction)** = If true, performs variance reduction to scatter data before corrections.
+
 **Normalize scatter (normalize_scatter)** = If set to true, performs normalization correction to the scatter correction data before the reconstruction phase. This phase is ignored if the corrections are applied directly to the measured data in which case it will be subtracted before the normalization correction.
 
 **Scatter smoothing (scatter_smoothing)** = If true, performs smoothing to the scatter data before corrections. The smoothing is a fixed 8x8 moving mean smoothing. The window size can be adjusted in the original function `randoms_smoothing`. 
 
+**Subtract scatter data (subtract_scatter)** = If true, then the scatter data are subtracted from the sinogram/raw data or the forward projection, depending on whether the corrections are applied before reconstruction or during it. If false, the scatter data is instead multiplied with the sinogram/raw data or the system matrix elements. The multiplication case can be considered as the scatter data included in the system matrix itself as a diagonal matrix, where the input scatter data is placed on the diagonal.
+
 **Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one machine. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
+
+**CT UMAP attenuation (CT_attenuation)** = INVEON ONLY! If set to true, uses the Inveon AW UMAP-files for the attenuation.
 
 **Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
 
@@ -156,24 +174,26 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Phantom radius (normalization_phantom_radius)** = If the source phantom is cylinder that is smaller than the FOV, input the radius of the cylinder here (in cm). For an object encompassing the entire FOV, use an empty array `[]` or `inf`.
 
+**Attenuation (phantom_attenuation)** = Specify the attenuation coefficient of the phantom material used for normalization measurements. If no attenuation is needed then use an empty array `[]`. If the phantom radius is `inf`, this value is ignored.
+
 **Scatter correction (normalization_scatter_correction)** = If a phantom, that is smaller than the FOV, is used, compute the scatter correction for the data. Requires the above cylinder radius and only supports sinogram data. For GATE data it is recommended to use trues in the normalization correction in order to skip this phase.
 
 **Apply normalization (normalization_correction)** = Once the normalization correction coefficients have been separately computed, turning this to true will enable them in the sinogram formation or in the reconstruction phase.
 
 **Apply user normalization (use_user_normalization)** = If this is true, then the user will be prompted for the normalization correction data. This file can be either a mat-file with one variable (the normalization coefficients, such that normalized_data = un_normalized_data * normalization) or an Inveon PET .nrm-file. In the latter case, the file needs to be exactly as output by the Siemens software.
 
-**Arc correction (arc_correction)** = Applies arc correction to the input sinogram data. For the interpolation method, see below.
+**Arc correction (arc_correction)** = Applies arc correction to the input sinogram data. For the interpolation method, see below. Works only when used without precomputation phase.
 
 **Arc correction interpolation (arc_interpolation)** = Method used in the arc correction interpolation. All methods supported either by `scatteredInterpolant` or `griddata` are available. By default `scatteredInterpolant` is used, but if the method is not supported by it `gridddata` is used. `griddata` is also used if `scatteredInterpolant` is not found.
 
-**Apply corrections during reconstruction (corrections_during_reconstruction)** = If set to true, then the corrections are applied during the reconstruction phase. I.e. uncorrected sinogram/raw data is automatically loaded and used in the reconstruction process. The corrections data is also automatically loaded (assuming it has been previously created). Smoothing and/or variance reduction needs to be performed beforehand.
+**Apply corrections during reconstruction (corrections_during_reconstruction)** = If set to true, then the corrections are applied during the reconstruction phase. I.e. uncorrected sinogram/raw data is automatically loaded and used in the reconstruction process. The corrections data is also automatically loaded (assuming it has been previously created). Smoothing and/or variance reduction are performed beforehand. This corresponds to the ordinary Poisson case.
 
 
 ## DYNAMIC IMAGING PROPERTIES
 
 **Total time (tot_time)** = The total time of the experiment (seconds). If you have a static experiment, use inf to load all the data regardless of the total time.
 
-**Number of time step (partitions)** = How many time steps are in the dynamic case.
+**Number of time step (partitions)** = How many time steps are in the dynamic case. Currently all time steps have equal length. Use 1 for static case.
 
 **Start time (start)** = The start time for the data load (seconds). Any measurements before this time will be ignored and will not be loaded.
 
@@ -196,7 +216,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Use raw data (use_raw_data)** = Set this to true if you want to use raw list-mode data. I.e. data that has not been compressed at all. This step requires its own precompute phase if `options.precompute_lor = true`. The raw data in OMEGA is formatted such that the saved measurement data is a vector formed from a lower triangular matrix. This lower triangular matrix is extracted from a matrix of size `total_number_of_detectors x total_number_of_detectors`. The matrix contains all the possible line of response combinations, e.g. between detector 1 and detector 3. Since the LOR between detectors 1 and 3 is the same as the LOR between detectors 3 and 1, the upper triangular part is added to the lower triangular part before the lower triangular part is extracted. The raw date is always saved in cell format, regardless of the number of time steps. Non-cell data should work, but cell data is recommended.
 
-**How many pixels a LOR traverses (precompute_lor)** = When true, this option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. For implementation 1 this allows for more efficient memory management, while with other methods the computational speed is enhanced (more for raw data). This step is recommended if you use implementation 1. Improved Siddon's algorithm with more than 1 rays is not supported when this is true.
+**How many pixels a LOR traverses (precompute_lor)** = When true, this option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. For implementation 1 this allows for more efficient memory management, while with other methods the computational speed is enhanced (more for raw data). This step is HIGHLY recommended if you use implementation 1. Improved Siddon’s algorithm with more than 1 ray is not supported when this is true.
 
 **Precompute everything (precompute_all)** = This option causes the prepass phase to compute all mat-files even if they were not selected. E.g. if you use sinogram data, also all precomputations for raw list-mode data are done.
 
@@ -207,41 +227,55 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 ### IMPLEMENTATIONS
 
-In OMEGA the different ways to compute the different algorithms and projections is referred to as implementations.
+In OMEGA the different ways to compute the different algorithms and projections are referred to as implementations.
 
-**Implementation (reconstruction_method)** = This option determines how the reconstructions and the system matrix are computed. In all cases the system matrix is done through a mex-file (implementation 1 does have fallback non-mex system matrix formation method, but that is very slow). 
+**Implementation** = This option determines how the reconstructions and the system matrix are computed. In all cases the system matrix is done through a mex-file (implementation 1 does have fallback non-mex system matrix formation method, but that is very slow). 
 
-If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Implementation 1 also supports all algorithms available. 
+If set to 1, then all the reconstructions will be done purely in MATLAB using nothing but MATLAB commands. Implementation 1 also supports all algorithms available. The system matrix is formed as an actual matrix in a mex-file and then output to MATLAB (when `precompute_lor = true`) or as sparse matrix indices (`precompute_lor = false`) which are used to form the sparse matrix itself. The latter option is NOT parallel and uses also more memory.
 
-Implementation 2 is an OpenCL/ArrayFire reconstruction, and everything is done in a mex-file. This is a matrix-free method. In Implementation 2 both the system matrix creation and reconstruction are performed on the selected device. Supports all the same algorithms as implementation 1 except non-local means prior (there is preliminary beta support). AD-MRP prior also behaves differently.
+Implementation 2 is an OpenCL/ArrayFire reconstruction, and everything is done in a mex-file. This is a matrix-free method. In Implementation 2 both the system matrix creation and reconstruction are performed on the selected device. Supports all the same algorithms as implementation 1. AD-MRP prior behaves differently from implementation 1.
 
-Implementation 3 uses pure OpenCL, i.e. not requiring ArrayFire libraries. This is a matrix-free method. Implementation 3, however, only supports OSEM and MLEM, but does support multi-device computation. The multi-device computation consists using of multiple GPUs (from the same manufacturer) or using GPU + CPU combination (from the same manufacturer). 
+Implementation 3 uses pure OpenCL, i.e. doe not require ArrayFire libraries. This is a matrix-free method. Implementation 3, however, only supports OSEM and MLEM. Unlike implementation 2, implementation 3 does support multi-device computation. The multi-device computation consists using of multiple GPUs (from the same manufacturer) or using GPU + CPU combination (from the same manufacturer).
 
-If set to 4, then all the computations are done parallel on the CPU by using OpenMP (if supported by the compiler). This is a matrix-free method. This implementation does not require OpenCL and should work on all CPUs. All CPUs/cores are used automatically. Supported algorithms are MLEM, OSEM, RAMLA, ROSEM, OSL-MLEM, OSL-OSEM, BSREM and ROSEM-MAP. All priors are supported. Only one MLEM-based algorithm and one OS-based algorithm are supported (with one prior) at a time. E.g. you can have MLEM and OSL-OSEM with NLM, but not OSEM and OSL-OSEM.
+If set to 4, then all the computations are done parallel on the CPU by using OpenMP (if supported by the compiler). This is a matrix-free method. This implementation does not require OpenCL and should work on all CPUs. All CPUs/cores are used automatically. All algorithms except MRAMLA and MBSREM are supported. All priors are supported. Only one MLEM-based algorithm and one OS-based algorithm are supported (with one prior) at a time. E.g. you can have MLEM and OSL-OSEM with NLM, but not OSEM and OSL-OSEM.
 
 In Implementations 2 and 3, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to Implementations 1 and 4 that use double precision numbers. 
 
 On which implementation to select, see Recommendations. 
 
-**Device (use_device)** = This determines the device used in implementation 2 and the platform in 4. For implementation 2 the devices mean the actual devices available that are either CPUs, GPUs or accelerators, with GPUs usually being first in the list (0 should use always use your GPU if you have one). Use `ArrayFire_OpenCL_device_info()` to determine the devices you have and their respective number. For implementation 4, the platforms are divided by manufacturer. Same manufacturer can have multiple platforms, however, if you have multiple OpenCL runtimes installed. Use `OpenCL_device_info()` to see the available platforms and the devices included in each of them. In implementation 4, by default, all the devices associated with certain platform are used except devices that have less than 2 GB of memory. Single device can also be selected with the `options.cpu_to_gpu_factor` (see below).
+**Device (use_device)** = This determines the device used in implementation 2 and the platform in 3. For implementation 2 the devices mean the actual devices available that are either CPUs, GPUs or accelerators, with GPUs usually being first in the list (0 should use always use your GPU if you have one). Use ArrayFire_OpenCL_device_info() to determine the devices you have and their respective number. For implementation 3, the platforms are divided by manufacturer. Same manufacturer can have multiple platforms, however, if you have multiple OpenCL runtimes installed. Use OpenCL_device_info() to see the available platforms and the devices included in each of them. In implementation 3, by default, all the devices associated with certain platform are used except devices that have less than 2 GB of memory. Single device can also be selected with the options.cpu_to_gpu_factor (see below).
 
-**64 bit atomics (use_64bit_atomics)** = If true, then the 64 bit atomic functions are used. This affects ONLY implementations 2 and 3. If your device does not support 64-bit atomics, the result will be equivalent to setting this to false. Intel hardware usually do not support 64-bit atomics, but AMD or Nvidia GPUs should. Setting this to false will cause slower computations if the 64-bit atomics are supported but can be slightly more reliable and accurate.
+**64 bit atomics (use_64bit_atomics)** = If true, then 64-bit atomic functions are used. This affects ONLY implementations 2 and 3. If your device does not support 64-bit atomics, the result will be equivalent to setting this to false (with slightly slower overall computations due to extra compilation). Intel hardware usually do not support 64-bit atomics, but AMD or Nvidia GPUs should. Setting this to false will cause slower computations if the 64-bit atomics are supported but can be slightly more reliable and accurate. This is recommended when using GPUs and OpenCL.
 
-**Force build (force_build)** = If true, forces the building of the OpenCL binaries. Affects only implementation 2. By default, OMEGA precompiles OpenCL binaries for each device on the first run but setting this to true will cause the binaries to be rewritten to be built even if they had been previously built. Necessary when hardware changes occur, or new OMEGA versions are installed and recommended after driver updates.
+**Use CUDA** = If true, uses CUDA code for implementation 2 instead of OpenCL. This affects implementation 2 ONLY. Running install_mex will automatically try to compile the CUDA code, but the CUDA kernels themselves are compiled at runtime (with `nvrtc`). Currently this is recommended only when using the improved Siddon as the projector. Orthogonal or volume-based ray tracer will most likely be slower than when using OpenCL code.
 
-**CPU to GPU factor (cpu_to_gpu_factor)** = Affects only implementation 3. This variable has dual purpose. The first purpose is in heterogeneous computing by delegating more LORs to the GPU part. E.g. if this is set to 2, then the GPU will have 2x more LORs compared to the CPU. Another use is obtained by setting this to 0, when it will use only a single device from the platform. GPUs are prioritized with the GPU having the most memory taken.
+**CPU to GPU factor (cpu_to_gpu_factor)** = Affects only implementation 3. This variable has dual purpose. The first purpose is in heterogeneous computing by delegating more LORs to the GPU part. E.g. if this is set to 2, then the GPU will have 2x more LORs compared to the CPU. Another use is obtained by setting this to 0, when it will use only a single device from the platform. GPUs are prioritized with the GPU having the most memory chosen as the used device.
 
 ### PROJECTOR
 
-**Projector used (projector_type)** = Two different projectors are available for all implementations. These are the improved Siddon's algorithm (1) and orthogonal distance-based ray tracer (2). Implementation 1, when `options.precompute_lor = false` also has the original Siddon's ray tracer (0).
+**Projector used (projector_type)** = Three different projectors are available for all implementations. These are the improved Siddon’s algorithm (1), orthogonal distance-based ray tracer (2) and volume-of-intersection based ray tracer (3). Implementation 1, when options.precompute_lor = false also has the original Siddon’s ray tracer (0). Orthogonal ray tracer allows for both 2.5D or 3D modes (see below).
 
-**Strip width (tube_width_xy)** = Affects only orthogonal distance-based ray tracer. This is the maximum distance from the ray to a voxel center allowed in the projector in 2D (x- and y-directions). I.e. the width of the strip of response.
+**Use PSF** = Setting this to true will apply point spread function to the reconstruction. This is equivalent to applying an image blurring matrix to the system matrix computation.
+
+**FWHM of the PSF (FWHM)** = This specifies the full width at half maximum (FWHM) of the Gaussian blurring used in PSF. Separate values are available for all three different dimensions (x, y and z).
+
+**Use deblurring in PSF (use_deblurring)** = This performs convolution deblurring to the PSF reconstruction AFTER the image reconstruction has fully completed. This is performed for all iterations. The number of iterations for the deblurring is the same as the number of subsets times the number of iterations.
+
+**Strip width (tube_width_xy)** = Affects only orthogonal distance-based ray tracer. This is the maximum distance from the ray to a voxel center allowed in the projector in 2D (x- and y-directions). I.e. the width of the strip of response. If the below value is zero, then this value is used and the orthogonal ray tracer will be run in 2.5D mode. If the below value is non-zero then this value is ignored.
 
 **Tube width (tube_width_z)** = Affects only orthogonal distance-based ray tracer. This is the maximum distance from the ray to a voxel center allowed in the projector in 3D (x-, y- and z-directions). I.e. the width and height of the tube of response. Only square tubes are allowed; if this is non-zero, any value in `tube_width_xy` is ignored.
 
 **Accuracy factor (accuracy_factor)** = Affects only orthogonal distance-based ray tracer in 3D mode. This value determines the minimum distance in voxels where the distance is computed. Higher values allow for more accurate estimates while also taking longer to compute. The default value (5) should be good in most cases, though more accurate image sizes might benefit from higher value.
 
-**Number of rays (n_rays)** = Affects only improved Siddon's algorithm when `options.precompute_lor = false` and using any implementation other than 1 (i.e. works with implementations 2, 3 and 4). Allowed values range from 1 to 5, though it is recommended to use either 1 or 5. When using 5 rays, the pattern follows that of number five in six-sided dice.
+**Tube radius** = Affects only volume-of-intersection based ray tracer. This is the radius of the tube of response, which is a cylinder in this case.
+
+**Voxel radius** = Affects only volume-of-intersection based ray tracer. Relative voxel radius of the spherical voxels used in the projector 3. If 1, then the spherical voxel will be just large enough to completely contain the original voxel. Lower values cause smaller voxels while larger values give larges ones.
+
+**Number of transaxial rays (n_rays_transaxial)** = Affects only improved Siddon’s algorithm when `options.precompute_lor = false` and using any implementation other than 1 (i.e. works with implementations 2, 3 and 4). This is the number of rays used in the improved Siddon in the transaxial dimension. Any number of rays can be used. The total number of rays is `n_rays_axial * n_rays_transaxial`.
+
+**Number of axial rays (n_rays_axial)** = Affects only improved Siddon’s algorithm when `options.precompute_lor = false` and using any implementation other than 1 (i.e. works with implementations 2, 3 and 4). This is the number of rays used in the improved Siddon in the axial dimension. Any number of rays can be used. The total number of rays is `n_rays_axial * n_rays_transaxial`.
+
+**Accelerate reconstruction (apply_acceleration)** = Affects only orthogonal distance-based and volume ray tracers with implementations 2 and 3. If set to true, intermediate values are stored in memory. This accelerates the computations by about 30%, but will lead to increased memory cost on GPUs. Can also cause `CL_OUT_OF_HOST_MEMORY` errors.
 
 
 ### RECONSTRUCTION SETTINGS
@@ -276,7 +310,7 @@ On which implementation to select, see Recommendations.
 
 **Use Shuffle (use_Shuffle)** = Whether the MATLAB file exchange code https://se.mathworks.com/matlabcentral/fileexchange/27076-shuffle[Shuffle] is used. Applies only to `subset_type = 3`. Speeds up the pre-process a bit and also uses less memory.
 
-**Use FSparse (use_fsparse)** = Whether https://github.com/stefanengblom/stenglib[FSparse] is used. Only used if precompute_lor is set to false.
+**Use FSparse (use_fsparse)** = Whether https://github.com/stefanengblom/stenglib[FSparse] is used. Only used if precompute_lor is set to false. Suggested only for MATLAB 2019b and earlier.
 
 **MRP-type prior without normalization (med_no_norm)** = Normally MPR-type priors (MRP, FMH, L-filter, AD and weighted mean) are of the form (&lambda; - M~b~)/M~b~. If this is set to true, then the denominator (normalization) is removed (i.e. (&lambda; - M~b~)/1).
 
@@ -366,9 +400,7 @@ Regularization parameters for all MAP-methods can be adjusted.
 
 `options.NiterTGV` number of iterations for the TGV smoothing part.
 
-**NLM properties** = Non-local means is only supported by implementation 1 at the moment.
-
-Regularization parameters for all MAP-methods can be adjusted. 
+**NLM properties** = Regularization parameters for all MAP-methods can be adjusted. 
 
 `options.sigma` is the filtering parameter (see parameter h in https://github.com/villekf/OMEGA/wiki/Function-help#references[[11]] or &sigma; in https://github.com/villekf/OMEGA/wiki/Function-help#references[[12]], eq. 6).
 
@@ -382,9 +414,18 @@ If you wish to use non-local total variation, set `options.NLTV = true`. This ov
 
 NLM can also be used like MRP (and MRP-AD) where the median filtered image is replaced with NLM replaced image. This is achieved by setting `options.NLM_MRP = true`. This is computed without normalization ((&lambda; - M~NLM~)/1). All other NLM options apply.
 
+### LOAD SCATTER DATA
+
+In this section, the user will be prompted to load the scatter correction data if `options.scatter_correction = true`.
+
+### CUSTOM DETECTOR COORDINATES
+
+Here you can input custom detector coordinates. These enable the use of non-cylindrical devices or continuous detectors (e.g. CPET in GATE). Transaxial coordinates are specified as `options.x` and `options.y` while axial are `options.z` (or alternatively `options.z_det`). Simply save your custom coordinates to the specified `x`, `y` and `z` variables in the `options` struct. For sinogram data, the `x` and `y` sizes should be `[sinogram_elements 2]` and `z` `[number_of_sinograms 2]`. For raw data `[detectors_per_ring 1]` and `[number_of_rings 1]`, respectively. 
+It is also possible to use pure event-by-event list-mode reconstruction with custom coordinates. In this case each event should have its own detector coordinates and as such each coordinate should be of size `[total_events 2]`. Currently only implementation 4 supports event-by-event reconstruction and it is also ONLY supported with custom detectors.
+
 ## Load measurement data
 
-This function is for non-GATE data ONLY (`main_nongate.m`).
+This function is for non-GATE data ONLY (`main_PET.m`).
 
 The function `loadMeasurementData` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
 
@@ -417,7 +458,7 @@ NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/mas
 
 # form_sinograms.m
 
-This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 312 to 365 form the Michelograms. Separate sinograms are created for prompts, trues, scatter, randoms and delayed coincidences. If any corrections are done (and `options.corrections_during_reconstruction = false`) then also the raw, uncorrected, sinogram is saved. `SinM` contains the corrected sinogram, `raw_SinM` the uncorrected sinogram, `SinTrues` the sinogram of trues, `SinScatter` the scatter sinogram, `SinRandoms` the randoms sinogram and `SinDelayed` the sinogram of delayed coincidences. The sinograms are saved in the current working folder. Scatter, randoms and normalization correction can be done here.
+This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 435 to 487 form the Michelograms. Separate sinograms are created for prompts, trues, scatter, randoms and delayed coincidences. If any corrections are done (and `options.corrections_during_reconstruction = false`) then also the raw, uncorrected, sinogram is saved. `SinM` contains the corrected sinogram, `raw_SinM` the uncorrected sinogram, `SinTrues` the sinogram of trues, `SinScatter` the scatter sinogram, `SinRandoms` the randoms sinogram and `SinDelayed` the sinogram of delayed coincidences. The sinograms are saved in the current working folder. Scatter, randoms and normalization correction can be done here.
 
 For Inveon data, if `options.use_machine = 2`, the sinogram created by the IAW is loaded (user will be prompted for the location of the file). Scatter correction (using custom data or IAW created) and normalization correction (custom or IAW data) are supported. The user will be prompted for the scatter data always if `options.scatter_correction = true` and normalization data if `options.normalization_correction = true` and `options.use_user_normalization = true`. If normalization data was created with OMEGA, and `options.use_user_normalization = false` the data will be automatically loaded. Randoms correction is not performed as it has already been done.
 
@@ -430,24 +471,24 @@ The main reconstruction file. Handles all the reconstruction implementations for
 
 # forward_backward_projections_example.m
 
-This file is very similar to the `gate_main.m`. However, it lacks the possibility for data load (has to be done with one of the other files). Included blocks are MACHINE PROPERTIES, IMAGE PROPERTIES, SINOGRAM PROPERTIES, CORRECTIONS, DYNAMIC IMAGING PROPERTIES, MIC PROPERTIES and RECONSTRUCTION PROPERTIES. The last one lacks any reconstruction algorithm related settings. The example shows how to compute OSEM estimates by using the forward and backward projections.
+This file is very similar to the `gate_main.m` and `main_PET.m`. However, it lacks the possibility for data load (has to be done with one of the other files). Included blocks are MACHINE PROPERTIES, IMAGE PROPERTIES, RAW DATA PROPERTIES, SINOGRAM PROPERTIES, CORRECTIONS, DYNAMIC IMAGING PROPERTIES, MIC PROPERTIES and RECONSTRUCTION PROPERTIES. The last one lacks any reconstruction algorithm related settings. The example shows how to compute OSEM estimates by using the forward and backward projections.
 
 Forward projection is essentially _y_ = _Ax_, where _y_ are the measurements (e.g. sinogram), _A_ the system matrix and _x_ the current estimate. Backprojection is then essentially _x_ = _A^T^z_, where _z_ is user input vector. In the case of MLEM, _z_ would be _z_ = _y_/(_Ax_).
 
 # custom_prior_test_main.m
 
-This file can be used to test a custom gradient-based prior with any of the MAP algorithms in OMEGA. This file is similar to `gate_main.m` except that input data needs to be already in sinogram or raw list-mode format. `load_custom_data` prompts the user to select a mat-file with the measurement data. In raw data case, the function looks for `true_coincidences` variable (if `options.reconstruct_trues = true`), otherwise `coincidences`. Sinogram case is similar, with `SinTrues` for trues and `SinM` otherwise. As an example, an MRP reconstruction is done. Only implementations 1 and 2 are supported and implementation 2 does not support any other priors when using a custom prior. Implementation 1 has no restrictions. Both cases allow the use of multiple (or all) MAP methods. `visualize_pet.m` supports custom priors as well.
+This file can be used to test a custom gradient-based prior with any of the MAP algorithms in OMEGA. This file is similar to `gate_main.m` except that input data needs to be already in sinogram or raw list-mode format. `load_custom_data` prompts the user to select a mat-file with the measurement data. In raw data case, the function looks for `true_coincidences` variable (if `options.reconstruct_trues = true`), otherwise `coincidences`. Sinogram case is similar, with `SinTrues` for trues and `SinM` otherwise. As an example, an MRP reconstruction is done. Only implementations 1 and 2 are supported. Both cases allow the use of multiple (or all) MAP methods. `visualize_pet.m` supports custom priors as well.
 
 `custom_prior_prepass` needs to be run before the reconstructions.
 
 
 # Randoms_variance_reduction.m
 
-Performs randoms variance reduction.
+Performs randoms/scatter variance reduction with the fan-sum algorithm.
 
 # randoms_smoothing.m
 
-Performs randoms smoothing. Currently fixed (symmetric) 8x8 moving mean smoothing.
+Performs randoms/scatter smoothing. Currently fixed (symmetric) 7x7 moving mean smoothing.
 
 # normalization_coefficients.m
 
@@ -455,7 +496,7 @@ Computes the normalization coefficients. First the axial block profile and geome
 
 Detector efficiency is computed with fan-sum algorithm in sinogram format. Raw list-mode data also supports SPC (single-plane Casey) algorithm. 
 
-Scatter correction is possible for cylinder sources.
+Scatter correction and attenuation correction are possible for cylinder sources.
 
 Transaxial geometric correction can be unreliable when using sources that do not cover the entire FOV/sinogram FOV. Currently transaxial geometric correction is hardcoded to have an upper bound of 1. It is recommended to visualize the corresponding matrix or the normalization matrix.
 
@@ -476,11 +517,11 @@ Computes the raw (non-sinogram) detector coordinates.
 
 ## sinogram_coordinates_2D.m
 
-Compute the x- and y-coordinates of the sinogram bins
+Compute the x- and y-coordinates (transaxial) of the sinogram bins
 
 ## sinogram_coordinates_3D.m
 
-Compute the z-coordinates of the sinogram slices.
+Compute the z-coordinates (axial) of the sinogram slices.
 
 # set_up_corrections.m
 
@@ -488,7 +529,7 @@ Loads up the correction data (attenuation, normalization, scatter and randoms).
 
 # form_subset_indices.m
 
-Adjusts the data such that it is ordered as the selected subset type requires.
+Adjusts the data such that it is ordered as the selected subset type requires. Furthermore, removes unnecessary LORs from the measurement data when `precomputed_lor = true`.
 
 # OMEGA_error_check.m
 
@@ -496,13 +537,13 @@ This function checks for any potential errors in the input data or combinations 
 
 # attenuation_correction_factors.m
 
-This function computes the attenuation image for the Siemens Inveon by using the atn-file created by the IAW.
+This function computes the attenuation image for the Siemens Inveon by using either the atn-file created by the IAW or the CT UMAP obtained from the Siemens Inveon CT. The latter requires `options.use_CT = true`.
 
 
 
 # observation_matrix_formation.m
 
-This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. Implementation 1 only. Hasn't been extensively tested.
+This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. Implementation 1 only. Hasn't been extensively tested. All selected corrections are applied to the system matrix.
 
 
 # algorithms_char.m
@@ -512,14 +553,12 @@ Outputs a string vector containing the abbreviated names of each of the algorith
 
 # padding.m
 
-Padds the input image (2D or 3D) symmetrically with its mirror image. Similar to MATLAB's https://se.mathworks.com/help/images/ref/padarray.html[`paddarray`] with `'symmetric'`, but doesn't require image processing toolbox.
+Padds the input image (2D or 3D) symmetrically with its mirror image or alternatively with zeros. Similar to MATLAB's https://se.mathworks.com/help/images/ref/padarray.html[`paddarray`] with `'symmetric'` or without any additional input, but doesn't require image processing toolbox.
 
 
 # Various algorithm functions
 
-All the algorithms for implementation 1 are also available as separate functions and can be found from the bottom of nongate_main-file. These functions require the system matrix computed by the above `observation_matrix_formation.m`. These are only computed if `options.single_reconstructions = true` in `main_nongate.m`.
-
-Non-local means is currently experimental.
+All the algorithms for implementation 1 are also available as separate functions and can be found from the bottom of main_PET-file. These functions require the system matrix computed by the above `observation_matrix_formation.m`. These are only computed if `options.single_reconstructions = true` in `main_PET.m`.
 
 
 # visualize_pet.m
@@ -541,7 +580,7 @@ DICOM support requires image processing toolbox on MATLAB and dicom package on O
 
 DICOM conversion currently does not support time-series data and also produces one image for each slice.
 
-The OMEGA created `pz` cell matrices can be used as input. All non-empty cells are saved in a separate file. Saving a NIfTI format image would in this case work with `saveImage(pz,'nifti')`. Analyze support is enabled with `analyze`, DICOM support with `dicom`, Interfile with `interfile` and raw with `raw`. Only one data type can be saved at a time.
+The OMEGA created `pz` cell matrices can be used as input. All non-empty cells are saved in a separate file. Saving a NIfTI format image would in this case work with `saveImage(pz,'nifti')`. Analyze support is enabled with `analyze`, DICOM support with `dicom`, Interfile with `interfile`, MetaImage with `metaimage` and raw with `raw`. Only one data type can be saved at a time.
 
 Single 3D, 4D or 5D image can be used as input as well. 4D images are expected to be the same is in OMEGA, where the 4th dimension is the number of iterations (last iteration is always used). 5th dimension is considered as time in the non-cell case. The images need to be in the XxYxZ(xN~iter~xT) format. When using a single image, either the output filename or `options` struct has to be input. Saving voxel size in the output images requires `options` to be input in the non-cell case.
 
@@ -555,9 +594,9 @@ Same as above, but for sinogram format data. You can use either a XxYxZ(xT) size
 
 Similar as `loadMeasurementData.m` mentioned earlier. Though in this case you input the file format type you wish to import and after running the function you will be prompted for the file. E.g. `output = importData('interfile');' will prompt you to selected an Interfile file (.img, .hdr, .h33 or .i33 file). In case an image file is input, the header file will be automatically loaded (assuming they have the same name).
 
-The same file formats are accepted as previously (NIfTI, Analyze, DICOM, Interfile, MetaImage and raw binary). In the case of raw binary data, the user needs to specify the data type (e.g. `'single'`), size of each dimension (up to five) and optionally the number of bytes to skip (i.e. possible header). The number of bytes to skip can be computed automatically if there are no header bytes also at the end of the file. If the header is at the end of the file, use negative number.
+The same file formats are accepted as previously (NIfTI, Analyze, DICOM, Interfile, MetaImage and raw binary). In the case of raw binary data, the user needs to specify the data type (e.g. `'single'`), size of each dimension (up to five) and optionally the number of bytes to skip (i.e. possible header). The number of bytes to skip can be computed automatically if there are no header bytes also at the end of the file and the input dimensions match the entire measurement data on file. If the header is at the end of the file, use negative number.
 
-The output matrix is of the same size and type as the input data. Orientation might differ from the original data.
+The output matrix is of the same size and type as the input data. Orientation might differ from the original data. To use the data with OMEGA, it is important to have the correct orientation.
 
 ## attenuationCT_to_511.m
 
@@ -569,7 +608,12 @@ Experimental file that automatically loads CT DICOM images and converts them to 
 
 ## siddon_atten.m
 
-The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want some specific variables or just study the code, this might be useful. Includes attenuation correction.
+The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want some specific variables or just study the code, this might be useful. Includes ONLY attenuation correction.
+
+
+## improved_siddon_atten.m
+
+The improved Siddon's algorithm written purely in MATLAB. Otherwise same as above.
 
 
 ## plotMichelogram.m
@@ -580,10 +624,6 @@ This code can be used to plot a Michelogram for the specified ring count, span a
 ## visualizeRawData.m
 
 This function can be used to visualize the raw data that is saved by `load_data.m`. Inputs are the raw data vector and the total number of detectors (i.e. `options.detectors`). E.g. `visualizeRawData(options.coincidences{1}, options.detectors)`.
-
-## improved_siddon_atten.m
-
-The improved Siddon's algorithm written purely in MATLAB. Otherwise same as above.
 
 
 ## Siddon_algorithm.cpp:
