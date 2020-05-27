@@ -4,11 +4,13 @@ Welcome to the OMEGA wiki! This wiki is under construction and will get more doc
 
 ## Installation
 
-To install OMEGA, extract the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. Finally run install_mex. When using git clone, the process is the same. Installation on Octave is identical to that of MATLAB.
+To install OMEGA, extract the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. Finally run `install_mex`. When using git clone, the process is the same. Installation on Octave is identical to that of MATLAB.
+
+Whether installed as a package or as a collection of individual files, the `install_mex` function needs to be run first. This will automatically attempt to build all required mex-files. Some of them might fail to build (e.g. ROOT will always fail on Windows). You can view the build logs with `install_mex(1)`. If OpenCL headers/ROOT/ArrayFire are in non-standard locations and not on path, you can specify their paths with `install_mex(0, OpenCL_include_path, OpenCL_lib_path, AF_PATH, ROOT_PATH)`.  `OpenCL_include_path` should be the folder where `cl.h` is located, `OpenCL_lib_path` the folder where `OpenCL.lib/libOpenCL.so` (Windows/Linux) is located, `AF_PATH` the path to ArrayFire installation location and `ROOT_PATH` to ROOT installation location.
 
 ## Examples
 
-GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For non-GATE users, the file you should start with is [`main_nongate.m`](https://github.com/villekf/OMEGA/blob/master/main_nongate.m). For computing the forward and/or backward projections use [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). For custom (gradient-based) priors, use [`custom_prior_test_main.m`](https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m). A more simplified main-file for GATE data (simple OSEM reconstruction) is available in [`gate_main_simple.m`](https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m). Inveon users should use [`Inveon_PET_main.m`](https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m).
+GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For other PET data, the file you should start with is [`main_PET.m`](https://github.com/villekf/OMEGA/blob/master/main_PET.m). For computing the forward and/or backward projections use [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). For custom (gradient-based) priors, use [`custom_prior_test_main.m`](https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m). A more simplified main-file for GATE data (simple OSEM reconstruction) is available in [`gate_main_simple.m`](https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m). Inveon users should use [`Inveon_PET_main.m`](https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m) while Biograph mCT data can be used with [`Biograph_mCT_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m) and Biograph Vision with [`Biograph_Vision_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m).
 
 A GATE example with GATE macros is available in [exampleGATE](https://github.com/villekf/OMEGA/tree/master/exampleGATE)-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default, ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from https://opengate.readthedocs.io/en/latest/defining_a_system_scanner_ct_pet_spect_optical.html#cylindricalpet
 
@@ -18,7 +20,7 @@ When using GATE data, all the output files of the specified format will be read 
 
 Example MAT-files for non-GATE situation (created from GATE data) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3522199.svg)](https://doi.org/10.5281/zenodo.3522199). These files are based on the above GATE-example. Raw data obtained from the GATE macros mentioned above (not normalization) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3526859.svg)](https://doi.org/10.5281/zenodo.3526859)
 
-Example Inveon data is available from: . The `Inveon_PET_main.m` file can be used automatically for this data.
+Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056). The `Inveon_PET_main.m` file can be used automatically for this data.
 
 # Help
 
