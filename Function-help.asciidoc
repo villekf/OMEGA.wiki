@@ -3,7 +3,7 @@
 
 Below is an explanation on what the various main-files and major functions do and what do the different parameters mean.
 
-# gate_main.m and main_PET.m
+# https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m] and https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties.
 
@@ -416,7 +416,7 @@ NLM can also be used like MRP (and MRP-AD) where the median filtered image is re
 
 ### LOAD SCATTER DATA
 
-In this section, the user will be prompted to load the scatter correction data if `options.scatter_correction = true`.
+In this section, the user will be prompted to load the scatter correction data if `options.scatter_correction = true`. The function used is `https://github.com/villekf/OMEGA/blob/master/source/loadScatterData.m[loadScatterData]`.
 
 ### CUSTOM DETECTOR COORDINATES
 
@@ -427,7 +427,7 @@ It is also possible to use pure event-by-event list-mode reconstruction with cus
 
 This function is for non-GATE data ONLY (`main_PET.m`).
 
-The function `loadMeasurementData` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+The function `https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[loadMeasurementData]` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
 
 The data is saved in the `options` structure, either in `SinM` (sinogram data) or `coincidences` (raw list-mode data).
 
@@ -439,14 +439,14 @@ DICOM data currently supports only 2D slices.
 
 The user should also always check that the output measurement data looks correct (e.g. `imagesc(options.SinM(:,:,30))`). 
 
-# precompute_data.m
+# https://github.com/villekf/OMEGA/blob/master/source/precompute_data.m[precompute_data.m]
 
 These files computes how many voxels each LOR traverses. Different versions are available for double precision or single precision (OpenCL) and sinogram or raw data.
 
 **lor_pixel_count_prepass** = computes the number of voxels each LOR traverses. This is needed when `options.precompute_lor = true`, however, if the file is not found the function is automatically called. Different image and sinogram sizes need their own files. Precomputing these variables gives faster reconstruction, especially with raw data. All data files are saved in `mat-files` folder
 
 
-# load_data.m
+# https://github.com/villekf/OMEGA/blob/master/source/load_data.m[load_data.m]
 
 This file loads either the ASCII, LMF, ROOT or Inveon list-mode data into MATLAB/Octave. First goes through all the files and then saves them in the raw data format. Source images are saved if the corresponding values were set to true. Trues, scatter, randoms and delayed coincidences are saved if they were selected. The output data is in cell format, where each cell represent each time step. Static measurements have only one cell. The output order is coincidences, delayed coincidences, true coincidences, scattered coincidences and random coincidences, with 0 to 5 outputs possible.
 
@@ -456,20 +456,20 @@ NOTE: Using ROOT data, as mentioned in https://github.com/villekf/OMEGA/blob/mas
 
 
 
-# form_sinograms.m
+# https://github.com/villekf/OMEGA/blob/master/source/form_sinograms.m[form_sinograms.m]
 
 This file creates the sinograms. First the Michelogram is created and later the final sinograms. Lines 435 to 487 form the Michelograms. Separate sinograms are created for prompts, trues, scatter, randoms and delayed coincidences. If any corrections are done (and `options.corrections_during_reconstruction = false`) then also the raw, uncorrected, sinogram is saved. `SinM` contains the corrected sinogram, `raw_SinM` the uncorrected sinogram, `SinTrues` the sinogram of trues, `SinScatter` the scatter sinogram, `SinRandoms` the randoms sinogram and `SinDelayed` the sinogram of delayed coincidences. The sinograms are saved in the current working folder. Scatter, randoms and normalization correction can be done here.
 
 For Inveon data, if `options.use_machine = 2`, the sinogram created by the IAW is loaded (user will be prompted for the location of the file). Scatter correction (using custom data or IAW created) and normalization correction (custom or IAW data) are supported. The user will be prompted for the scatter data always if `options.scatter_correction = true` and normalization data if `options.normalization_correction = true` and `options.use_user_normalization = true`. If normalization data was created with OMEGA, and `options.use_user_normalization = false` the data will be automatically loaded. Randoms correction is not performed as it has already been done.
 
+Can alternatively be used to simply update the current sinogram with new corrections. This is achieved by inputting `true` after `options`, e.g. `form_sinograms(options, true)`.
 
-
-# reconstruction_main.m
+# https://github.com/villekf/OMEGA/blob/master/source/reconstructions_main.m[reconstruction_main.m]
 
 The main reconstruction file. Handles all the reconstruction implementations for all types of data. Outputs the reconstructed estimates in a cell-matrix with each cell being one of the algorithms used. If an algorithm/prior is not selected, the corresponding cell is empty. The last cell contains information that was input (e.g. sinogram size, regularization values, etc.). If you wish to know what algorithms the cell matrix contains, you can use `algorithms_char` function for that (e.g. `alg = algorithms_char(); alg(~cellfun(@isempty,pz))`).
 
 
-# forward_backward_projections_example.m
+# https://github.com/villekf/OMEGA/blob/master/source/forward_backward_projections.cpp[forward_backward_projections_example.m]
 
 This file is very similar to the `gate_main.m` and `main_PET.m`. However, it lacks the possibility for data load (has to be done with one of the other files). Included blocks are MACHINE PROPERTIES, IMAGE PROPERTIES, RAW DATA PROPERTIES, SINOGRAM PROPERTIES, CORRECTIONS, DYNAMIC IMAGING PROPERTIES, MIC PROPERTIES and RECONSTRUCTION PROPERTIES. The last one lacks any reconstruction algorithm related settings. The example shows how to compute OSEM estimates by using the forward and backward projections.
 
@@ -483,22 +483,22 @@ The forward projection is computed with `https://github.com/villekf/OMEGA/blob/m
 
 The backprojection is computed with `https://github.com/villekf/OMEGA/blob/master/source/backproject.m[backproject.m]`.
 
-# custom_prior_test_main.m
+# https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m[custom_prior_test_main.m]
 
 This file can be used to test a custom gradient-based prior with any of the MAP algorithms in OMEGA. This file is similar to `gate_main.m` except that input data needs to be already in sinogram or raw list-mode format. `load_custom_data` prompts the user to select a mat-file with the measurement data. In raw data case, the function looks for `true_coincidences` variable (if `options.reconstruct_trues = true`), otherwise `coincidences`. Sinogram case is similar, with `SinTrues` for trues and `SinM` otherwise. As an example, an MRP reconstruction is done. Only implementations 1 and 2 are supported. Both cases allow the use of multiple (or all) MAP methods. `visualize_pet.m` supports custom priors as well.
 
 `custom_prior_prepass` needs to be run before the reconstructions.
 
 
-# Randoms_variance_reduction.m
+# https://github.com/villekf/OMEGA/blob/master/source/Randoms_variance_reduction.m[Randoms_variance_reduction.m]
 
 Performs randoms/scatter variance reduction with the fan-sum algorithm.
 
-# randoms_smoothing.m
+# https://github.com/villekf/OMEGA/blob/master/source/randoms_smoothing.m[randoms_smoothing.m]
 
 Performs randoms/scatter smoothing. Currently fixed (symmetric) 7x7 moving mean smoothing.
 
-# normalization_coefficients.m
+# https://github.com/villekf/OMEGA/blob/master/source/normalization_coefficients.m[normalization_coefficients.m]
 
 Computes the normalization coefficients. First the axial block profile and geometric factors are computed. Second is the transaxial block profile, third the crystal/detector efficiency and lastly the transaxial geometric factors (crystal interference included). Outputs the corrected data, the normalization coefficient matrix/vector and all the individual coefficients. The coefficients are different depending on whether sinogram or raw list-mode data is used.
 
@@ -510,56 +510,64 @@ Transaxial geometric correction can be unreliable when using sources that do not
 
 Normalization with raw data should be used with slight caution as it may not work as well as the sinogram format.
 
-# index_maker.m
+# https://github.com/villekf/OMEGA/blob/master/source/index_maker.m[index_maker.m]
 
 Computes the indices of the current subset type.
 
 
-# get_coordinates.m
+# https://github.com/villekf/OMEGA/blob/master/source/get_coordinates.m[get_coordinates.m]
 
 Outputs the coordinates for the current method. Raw list-mode uses raw detector coordinates, sinogram data the sinogram coordinates.
 
-## detector_coordinates.m
+## https://github.com/villekf/OMEGA/blob/master/source/detector_coordinates.m[detector_coordinates.m]
 
 Computes the raw (non-sinogram) detector coordinates.
 
-## sinogram_coordinates_2D.m
+## https://github.com/villekf/OMEGA/blob/master/source/sinogram_coordinates_2D.m[sinogram_coordinates_2D.m]
 
-Compute the x- and y-coordinates (transaxial) of the sinogram bins
+Compute the x- and y-coordinates (transaxial) of the sinogram bins.
 
-## sinogram_coordinates_3D.m
+## https://github.com/villekf/OMEGA/blob/master/source/sinogram_coordinates_3D.m[sinogram_coordinates_3D.m]
 
 Compute the z-coordinates (axial) of the sinogram slices.
 
-# set_up_corrections.m
+## https://github.com/villekf/OMEGA/blob/master/source/detector_coordinates_multiray.m[detector_coordinates_multiray.m]
+
+Computes the raw (non-sinogram) detector coordinates for the multi-ray case.
+
+## https://github.com/villekf/OMEGA/blob/master/source/sinogram_coordinates_2D_multiray.m[sinogram_coordinates_2D_multiray.m]
+
+Compute the x- and y-coordinates (transaxial) of the sinogram bins for the multi-ray case.
+
+# https://github.com/villekf/OMEGA/blob/master/source/set_up_corrections.m[set_up_corrections.m]
 
 Loads up the correction data (attenuation, normalization, scatter and randoms).
 
-# form_subset_indices.m
+# https://github.com/villekf/OMEGA/blob/master/source/form_subset_indices.m[form_subset_indices.m]
 
 Adjusts the data such that it is ordered as the selected subset type requires. Furthermore, removes unnecessary LORs from the measurement data when `precomputed_lor = true`.
 
-# OMEGA_error_check.m
+# https://github.com/villekf/OMEGA/blob/master/source/OMEGA_error_check.m[OMEGA_error_check.m]
 
 This function checks for any potential errors in the input data or combinations that are not supported.
 
-# attenuation_correction_factors.m
+# https://github.com/villekf/OMEGA/blob/master/source/attenuation_correction_factors.m[attenuation_correction_factors.m]
 
 This function computes the attenuation image for the Siemens Inveon by using either the atn-file created by the IAW or the CT UMAP obtained from the Siemens Inveon CT. The latter requires `options.use_CT = true`.
 
 
 
-# observation_matrix_formation.m
+# https://github.com/villekf/OMEGA/blob/master/source/observation_matrix_formation.m[observation_matrix_formation.m]
 
 This function outputs the system/observation matrix. Optionally in subset format. This matrix can then be used anywhere. Implementation 1 only. Hasn't been extensively tested. All selected corrections are applied to the system matrix.
 
 
-# algorithms_char.m
+# https://github.com/villekf/OMEGA/blob/master/source/algorithms_char.m[algorithms_char.m]
 
 Outputs a string vector containing the abbreviated names of each of the algorithms output by the `reconstructions_main.m`. This function is used in `visualize_pet.m` to show the algorithms (and their numbers) contained in the output cell matrix. As such, you can use this function to output the names of the algorithms in the output cell matrix (e.g. `alg = algorithms_char(); alg(~cellfun(@isempty,pz))`).
 
 
-# padding.m
+# https://github.com/villekf/OMEGA/blob/master/source/padding.m[padding.m]
 
 Padds the input image (2D or 3D) symmetrically with its mirror image or alternatively with zeros. Similar to MATLAB's https://se.mathworks.com/help/images/ref/padarray.html[`paddarray`] with `'symmetric'` or without any additional input, but doesn't require image processing toolbox.
 
@@ -569,7 +577,7 @@ Padds the input image (2D or 3D) symmetrically with its mirror image or alternat
 All the algorithms for implementation 1 are also available as separate functions and can be found from the bottom of main_PET-file. These functions require the system matrix computed by the above `observation_matrix_formation.m`. These are only computed if `options.single_reconstructions = true` in `main_PET.m`.
 
 
-# visualize_pet.m
+# https://github.com/villekf/OMEGA/blob/master/visualize_pet.m[visualize_pet.m]
 
 This file contains some optional visualization options. You can plot a single reconstruction. Iterations from a single 
 reconstruction. A group of different algorithms. The "true" image and a single reconstruction. The "true" image and 
@@ -577,25 +585,25 @@ several different reconstruction algorithms. 3D volume of one reconstruction by 
 
 In case the selected algorithm does not exist in the cell matrix (i.e. the cell is empty), you will see a list of algorithms and their numbers that the cell matrix does contain.
 
-# gaussianKernel.m
+# https://github.com/villekf/OMEGA/blob/master/source/gaussianKernel.m[gaussianKernel.m]
 
 Computes a 3D Gaussian kernel for the specified input standard deviation. Usage: `gaussK = gaussianKernel(x, y, z, sigma)` where e.g. `x = -3 : 3`.
 
-# PSFKernel.m
+# https://github.com/villekf/OMEGA/blob/master/source/PSFKernel.m[PSFKernel.m]
 
 Computes a 3D Gaussian kernel specifically designed for PSF computations. Usage: `[gaussK, options] = PSFKernel(options)`. 
 
-# deblur.m
+# https://github.com/villekf/OMEGA/blob/master/source/deblur.m[deblur.m]
 
 Computes the deblurring phase of the PSF reconstruction. Usage `vec = deblur(vec, options, iter, subsets, gaussK, Nx, Ny, Nz)`.
 
-# computeConvolution.m
+# https://github.com/villekf/OMEGA/blob/master/source/computeConvolution.m[computeConvolution.m]
 
 Computes the PSF blurring by using convolution. Usage: `vec = computeConvolution(vec, options, Nx, Ny, Nz, gaussK)`.
 
 # Additional files that are included, but not used
 
-## saveImage.m
+## https://github.com/villekf/OMEGA/blob/master/source/saveImage.m[saveImage.m]
 
 This function allows you to save the reconstructed images created by OMEGA to a specified medical imaging format. Currently supported are NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage and raw binary data without header. 
 
@@ -609,11 +617,11 @@ Single 3D, 4D or 5D image can be used as input as well. 4D images are expected t
 
 All file types use the same variable type as the input data (i.e. single (f32) precision when using the cell-matrix created by OpenCL methods) except DICOM which always uses double.
 
-## saveSinogram.m
+## https://github.com/villekf/OMEGA/blob/master/source/saveSinogram.m[saveSinogram.m]
 
 Same as above, but for sinogram format data. You can use either a XxYxZ(xT) sized sinogram or a cell matrix (where the cells are the time steps). I.e. simply inputting the output sinogram data created by `form_sinograms`.
 
-## importData.m
+## https://github.com/villekf/OMEGA/blob/master/source/importData.m[importData.m]
 
 Similar as `loadMeasurementData.m` mentioned earlier. Though in this case you input the file format type you wish to import and after running the function you will be prompted for the file. E.g. `output = importData('interfile');' will prompt you to selected an Interfile file (.img, .hdr, .h33 or .i33 file). In case an image file is input, the header file will be automatically loaded (assuming they have the same name).
 
@@ -621,35 +629,43 @@ The same file formats are accepted as previously (NIfTI, Analyze, DICOM, Interfi
 
 The output matrix is of the same size and type as the input data. Orientation might differ from the original data. To use the data with OMEGA, it is important to have the correct orientation.
 
-## attenuationCT_to_511.m
+## https://github.com/villekf/OMEGA/blob/master/source/saveInterfile.m[saveInterfile.m]
+
+Saves the input image with the specified filename, variable type and properties as an Interfile image.
+
+## https://github.com/villekf/OMEGA/blob/master/source/saveMetaImage.m[saveMetaImage.m]
+
+Saves the input image with the specified filename, variable type and properties as a MetaImage image.
+
+## https://github.com/villekf/OMEGA/blob/master/source/attenuationCT_to_511.m[attenuationCT_to_511.m]
 
 Convert CT/HU values to 511 keV attenuation coefficients (i.e. convert CT images to PET attenuation images). Uses trilinear interpolation. Supports any kVp, though kVp values other than 80, 100, 120 or 140 are interpolated. This is based on [https://github.com/villekf/OMEGA/wiki/Function-help#references[12]].
 
-## create_atten_matrix_CT.m
+## https://github.com/villekf/OMEGA/blob/master/source/create_atten_matrix_CT.m[create_atten_matrix_CT.m]
 
 Experimental file that automatically loads CT DICOM images and converts them to 511 keV attenuation coefficients. Tested only with one PET/CT machine.
 
-## siddon_atten.m
+## https://github.com/villekf/OMEGA/blob/master/source/siddon_atten.m[siddon_atten.m]
 
 The regular Siddon's algorithm written purely in MATLAB. Slow, but if you want some specific variables or just study the code, this might be useful. Includes ONLY attenuation correction.
 
 
-## improved_siddon_atten.m
+## https://github.com/villekf/OMEGA/blob/master/source/improved_siddon_atten.m[improved_siddon_atten.m]
 
 The improved Siddon's algorithm written purely in MATLAB. Otherwise same as above.
 
 
-## plotMichelogram.m
+## https://github.com/villekf/OMEGA/blob/master/source/plotMichelogram.m[plotMichelogram.m]
 
 This code can be used to plot a Michelogram for the specified ring count, span amount and ring difference. Not all ring, span and ring difference combinations work.
 
 
-## visualizeRawData.m
+## https://github.com/villekf/OMEGA/blob/master/source/visualizeRawData.m[visualizeRawData.m]
 
 This function can be used to visualize the raw data that is saved by `load_data.m`. Inputs are the raw data vector and the total number of detectors (i.e. `options.detectors`). E.g. `visualizeRawData(options.coincidences{1}, options.detectors)`.
 
 
-## Siddon_algorithm.cpp:
+## https://github.com/villekf/OMEGA/blob/master/source/Siddon_algorithm.cpp[Siddon_algorithm.cpp]
 
 C++ mex code implementing the regular Siddon's algorithm.
 
