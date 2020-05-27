@@ -18,7 +18,7 @@ This page describes the contents of the open Siemens Inveon PET data. The data c
 
 When using the Inveon data in OMEGA, one should use `Inveon_PET_main.m` file. All the geometry and sinogram values have been adjusted just as the defaults are. This file includes support for GATE data, so when using the list-mode or sinogram data all the GATE specific sections can be ignored. 
 
-Inveon data format is chosen in the second block/section below MACHINE PROPERTIES (INVEON DATA). Here you can specify whether to use GATE data (`options.use_machine = 0`), the list-mode (.lst) data (`options.use_machine = 1`, default) or sinogram data (`options.use_machine = 2`). For the list-mode case, the user will be prompted for the location of the list-mode data file when `load_data` is run. For the sinogram case, the prompt will be during sinogram formation (`form_sinograms`). Using GATE data works just as with any other GATE data.
+Inveon data format is chosen in the second block/section below MACHINE PROPERTIES (INVEON DATA). Here you can specify whether to use GATE data (`options.use_machine = 0`), the list-mode (.lst) data (`options.use_machine = 1`, default) or sinogram (.scn) data (`options.use_machine = 2`). For the list-mode case, the user will be prompted for the location of the list-mode data file when `load_data` is run. For the sinogram case, the prompt will be during sinogram formation (`form_sinograms`). Using GATE data works just as with any other GATE data.
 
 When using any corrections, same rules and features apply as with any data.
 
@@ -28,16 +28,20 @@ When using scatter correction, you can use the provided scn-files when prompted 
 
 In static cases, the dynamic sinograms are summed together. However, if dynamic reconstruction are performed, then the number of time steps need to be same as in the sinograms (28) or less. Raw list-mode data is NOT affected by this; it can have any number of time steps.
 
-Normalization is included if `options.normalization_correction = true` and `options.use_user_normalization = true`. The user will then be prompted for the normalization file (.nrm) either during sinogram creation (if `options.corrections_during_reconstruction = false`) or after image reconstruction is initiated.
+Normalization is included if `options.normalization_correction = true` and `options.use_user_normalization = true`. The user will then be prompted for the normalization file (.nrm) either during sinogram creation (if `options.corrections_during_reconstruction = false`) or right before image reconstruction is initiated.
 
 For attenuation correction, first `options.attenuation_correction` must be set to `true` and secondly the section containing the function (or the function itself) `attenuation_correction_factors` needs to be run. The user will then be prompted to select the provided .atn-file. The function will then save a mat-file containing the attenuation images reconstructed from the attenuation sinogram. The output is the path to this mat-file which is needed during the image reconstruction phase. By default, no additional actions are needed from the user. For future use, it is recommended to modify `options.attenuation_datafile` path after `options.attenuation_correction` to the path of the saved attenuation datafile. Filename itself is enough if the file is in MATLAB search path.
+
+If you are using your own Inveon data and have access to Inveon CT, you can also use the created UMAP-images as the attenuation correction. This can be enabled by setting `options.use_CT = true` and running the aforementioned `attenuation_correction_factors`.
 
 == Remarks on reconstruction
 
 The recommended (and default) resolution for the final image is 128x128x159. Arc correction is recommended as it decreases aliasing artifacts. Arc correction uses parallel computing toolbox (`parfor`) if it is available.
 
-Using higher resolution (256x256x159) causes aliasing artifacts with all projectors though orthogonal distance-based ray tracer in _3D_ mode only has some artifacts on higher iterations. Using other projectors is possible if the sampling rate (`options.sampling`) is increased. Using a sampling rate of 4x should remove aliasing artifacts even with 1 ray Siddon. Arc correction may not be required when using increased sampling rate.
+Using higher resolution (256x256x159) causes aliasing artifacts with improved Siddon ray tracer, but works fine with orthogonal and volume-based ray tracers. Alternatively, improved Siddon with PSF also removes the aliasing artifacts (when FWHM is sufficiently large). Using improved Siddon without PSF is possible if the sampling rate (`options.sampling`) is increased. Using a sampling rate of 4x should remove aliasing artifacts even with 1 ray Siddon. Arc correction may not be required when using increased sampling rate or when using PSF or any of the other projectors.
 
 Another solution to prevent aliasing artifacts should be the use of regularization, but this is untested.
 
-It is not recommended to use 3D orthogonal projector on CPU with 256x256x159 resolution.
+It is not recommended to use implementation 1 when using 256x256x159 resolution or if using any other projector except improved Siddon.
+
+In all cases, the volume based ray tracer should produce best results, but is also very slow. Improved Siddon with PSF is the most cost-effective method.
