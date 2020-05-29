@@ -186,7 +186,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Arc correction interpolation (arc_interpolation)** = Method used in the arc correction interpolation. All methods supported either by `scatteredInterpolant` or `griddata` are available. By default `scatteredInterpolant` is used, but if the method is not supported by it `gridddata` is used. `griddata` is also used if `scatteredInterpolant` is not found.
 
-**Apply corrections during reconstruction (corrections_during_reconstruction)** = If set to true, then the corrections are applied during the reconstruction phase. I.e. uncorrected sinogram/raw data is automatically loaded and used in the reconstruction process. The corrections data is also automatically loaded (assuming it has been previously created). Smoothing and/or variance reduction are performed beforehand. This corresponds to the ordinary Poisson case.
+**Apply corrections during reconstruction (corrections_during_reconstruction)** = If set to true, then the corrections are applied during the reconstruction phase. I.e. uncorrected sinogram/raw data is automatically loaded and used in the reconstruction process. The corrections data is also automatically loaded (assuming it has been previously created). Smoothing and/or variance reduction are performed beforehand. This corresponds to the ordinary Poisson case. If set to false, then all corrections are applied to the measurement data (sinogram or raw data) before any reconstructions. All negative values are changed to zero, which can cause bias in the reconstruction.
 
 
 ## DYNAMIC IMAGING PROPERTIES
