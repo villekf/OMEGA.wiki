@@ -14,6 +14,10 @@ This page explains the general workings of the toolbox, i.e. how the toolbox act
 
 This page contains a simple tutorial and an advanced example. 
 
+[Function help](https://github.com/villekf/OMEGA/wiki/Function-help)
+
+This article explains what each variable in the main-files (e.g. [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m)) does and also explains what each function in OMEGA actually does. Additional help can be obtained from MATLAB/Octave itself by typing `help function_name`, e.g. `help plotMichelogram`.
+
 [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 
 This page explains how you can obtain the scatter, randoms and/or trues data from the GATE input.
