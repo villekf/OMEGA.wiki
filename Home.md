@@ -1,39 +1,55 @@
 Welcome to the OMEGA wiki! This wiki is under construction and will get more documentation as the time goes on.
 
-# Getting Started
+# Help contents
 
-## Installation
+[Getting started](https://github.com/villekf/OMEGA/wiki/Getting-started)
 
-To install OMEGA, extract the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. Finally run `install_mex`. When using git clone, the process is the same. Installation on Octave is identical to that of MATLAB.
+Basic information on the toolbox. You should read this first.
 
-Whether installed as a package or as a collection of individual files, the `install_mex` function needs to be run first. This will automatically attempt to build all required mex-files. Some of them might fail to build (e.g. ROOT will always fail on Windows). You can view the build logs with `install_mex(1)`. If OpenCL headers/ROOT/ArrayFire are in non-standard locations and not on path, you can specify their paths with `install_mex(0, OpenCL_include_path, OpenCL_lib_path, AF_PATH, ROOT_PATH)`.  `OpenCL_include_path` should be the folder where `cl.h` is located, `OpenCL_lib_path` the folder where `OpenCL.lib/libOpenCL.so` (Windows/Linux) is located, `AF_PATH` the path to ArrayFire installation location and `ROOT_PATH` to ROOT installation location.
+[Toolbox overview](https://github.com/villekf/OMEGA/wiki/Toolbox-overview)
 
-## Examples
+This page explains the general workings of the toolbox, i.e. how the toolbox actually works. It also explains some of the technical aspects of the toolbox.
 
-GATE users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For other PET data, the file you should start with is [`main_PET.m`](https://github.com/villekf/OMEGA/blob/master/main_PET.m). For computing the forward and/or backward projections use [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). For custom (gradient-based) priors, use [`custom_prior_test_main.m`](https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m). A more simplified main-file for GATE data (simple OSEM reconstruction) is available in [`gate_main_simple.m`](https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m). Inveon users should use [`Inveon_PET_main.m`](https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m) while Biograph mCT data can be used with [`Biograph_mCT_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m) and Biograph Vision with [`Biograph_Vision_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m).
+[Tutorials](https://github.com/villekf/OMEGA/wiki/Tutorial)
 
-A GATE example with GATE macros is available in [exampleGATE](https://github.com/villekf/OMEGA/tree/master/exampleGATE)-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default, ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from https://opengate.readthedocs.io/en/latest/defining_a_system_scanner_ct_pet_spect_optical.html#cylindricalpet
+This page contains a simple tutorial and an advanced example. 
 
-exampleGATE also contains macros for normalization.
+[Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 
-When using GATE data, all the output files of the specified format will be read in the specified folder. E.g. if you select ASCII data, all .dat-files with Coincidences in the file name will be loaded from the specified folder, with LMF all .ccs files and with ROOT all .root files.
+This page explains how you can obtain the scatter, randoms and/or trues data from the GATE input.
 
-Example MAT-files for non-GATE situation (created from GATE data) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3522199.svg)](https://doi.org/10.5281/zenodo.3522199). These files are based on the above GATE-example. Raw data obtained from the GATE macros mentioned above (not normalization) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3526859.svg)](https://doi.org/10.5281/zenodo.3526859)
+[Useful information](https://github.com/villekf/OMEGA/wiki/Useful-information)
 
-Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056). The `Inveon_PET_main.m` file can be used automatically for this data.
+This page contains information that should be useful when starting to use the toolbox. It contains recommendations on choosing the right projector and implementation as well as general tips and things to take into consideration when using OMEGA.
 
-# Help
+[Extracting the system matrix](https://github.com/villekf/OMEGA/wiki/Extracting-the-system-matrix)
 
-For a short tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/Tutorial)
+If you want to obtain a system matrix for your PET system, this page explains how that can be achieved. The system matrix is the matrix _A_ in the equation _y_ = _Ax_, where _y_ are the measurements and _x_ the reconstructed image.
 
-For help on using the individual main-fies or the various functions see [Function help](https://github.com/villekf/OMEGA/wiki/Function-help)
+[Computing the forward and/or backward projections](https://github.com/villekf/OMEGA/wiki/Computing-the-forward-and-or-backward-projections)
 
-If you want to extract GATE scatter, randoms and/or trues data to MATLAB see [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
+This page explains how you can compute the matrix-vector operations _y_ = _Ax_ and _x_ = _A^Tz_, i.e. forward and backprojections (_T_ is the transpose operator). Any input vectors _x_ and _z_ can be used, while the system matrix _A_ is computed by OMEGA. Contrary to the above system matrix extraction, this can be performed completely matrix free.
 
-For recommendations and things to watch out, see [Useful information](https://github.com/villekf/OMEGA/wiki/Useful-information)
+[Using custom gradient-based priors](https://github.com/villekf/OMEGA/wiki/Using-custom-gradient-based-priors)
 
-## Contact
+Here you can find tutorial on how to implement your own gradient-based priors with any or all of the OMEGA MAP-algorithms. Any gradient-based priors implemented in MATLAB/Octave can be input into OMEGA and also computed matrix free.
 
-If you prefer using e-mail for contact, use the following address:
+[Using non-cylindrical scanners](https://github.com/villekf/OMEGA/wiki/Using-non-cylindrical-scanners)
 
-![Contact](https://github.com/villekf/OMEGA/blob/master/doc/contact.png)
+This short article explains how to use non-cylindrical scanners or scanners that do not have discrete detectors (e.g. continuous detectors).
+
+[Using Inveon data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-PET-data)
+
+This page explains the contents of the open PET data [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056), how to reconstruct it, and also some recommendations on how to reconstruct it for best results.
+
+[Using Biograph data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-data)
+
+Here you can find short instructions on how to extract measurement data from the Biograph mCT or Vision list-mode data.
+
+[Contributing code to OMEGA](https://github.com/villekf/OMEGA/wiki/Contributing-code-to-OMEGA)
+
+This page explains how you can contribute your own code to OMEGA.
+
+[Contact](https://github.com/villekf/OMEGA/wiki/Getting-started#contact)
+
+Contact information.
