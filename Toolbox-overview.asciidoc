@@ -10,3 +10,9 @@ For the user, only the top layer is exposed. This is achieved in the form of scr
 In the main-files most parameters are set either with numerical values (e.g. `blocks_per_ring`, `span`, `tube_radius`) or as a true/false selection, where true means that the feature is included and false that it is omitted (e.g. `randoms_correction`, `scatter_smoothing`, `osem`). The main-files are divided into "sections" with specific labels (MACHINE PROPERTIES, IMAGE PROPERTIES, SINOGRAM PROPERTIES, etc.) that control different aspects. Many of these sections are completely optional, e.g. CORRECTIONS section can be omitted if the user does not wish to use any corrections. The only compulsory ones are MACHINE PROPERTIES and either SINOGRAM or RAW DATA PROPERTIES. For reconstruction it is also advisable to inspect the RECONSTRUCTION PROPERTIES section, but the default values should always output a working OSEM estimate. By default all non-compulsory options are set as false (with the exception of the Inveon main-file which has several corrections enabled by default).
 
 There are also several functions that work very independently without the need for the main-files. These include file import and export functions, visualization functions and many reconstruction algorithm functions. For help on many of these functions, you should use `help function_name` or alternatively `doc function_name`. E.g. `help saveImage`.
+
+# Technical aspects
+
+This section explains how, exactly, does each component of OMEGA software work.
+
+## Precomputation phase
