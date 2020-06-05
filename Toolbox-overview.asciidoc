@@ -85,4 +85,11 @@ Randoms correction is applied as randoms subtraction from the delayed coincidenc
 
 When the function is used to modify the applied corrections (e.g. `form_sinograms(options, true)`), the sinogram creation step is skipped and the uncorrected sinogram is loaded. By default, `form_sinograms` assumes that the sinogram needs to be created, i.e. the boolean value after `options` needs to be true in order to perform only corrections. Any sinogram, no matter where created, can be corrected like this. However, the data needs to saved as `raw_SinM` in a mat-file with the same name as the current machine properties (e.g. `[options.machine$$_$$name '$$_$$' options.name '$$_$$sinograms_combined_static$$_$$' num2str(options.Ndist) 'x' num2str(options.Nang) 'x' num2str(options.TotSinos) '$$_$$span' num2str(options.span) '.mat']` for static data and `[options.machine$$_$$name '$$_$$' options.name '$$_$$sinograms$$_$$combined$$_$$' num2str(options.partitions) 'timepoints$$_$$for$$_$$total$$_$$of$$_$$ ' num2str(options.tot$$_$$time) 's$$_$$' num2str(options.Ndist) 'x' num2str(options.Nang) 'x' num2str(options.TotSinos) '$$_$$span' num2str(options.span) '.mat']` for dynamic).
 
-In the bottom of the m-file, there is a separate section for loading Inveon Acquisition Workplace created sinograms. These sinograms automatically have randoms corrections applied. All other corrections can be applied just as with raw data.
+In the bottom of the m-file, there is a separate section for loading Inveon Acquisition Workplace created sinograms. These sinograms automatically have randoms corrections applied. All other corrections can be applied just as with raw data. Dynamic data is also supported, but the number of time steps have to be equal to the original data.
+
+The output of `form_sinograms` can consist of the uncorrected sinogram, corrected sinogram, corrected delayed sinogram, uncorrected delayed sinogram as well as sinograms of trues, scatter and randoms. The first input is either the corrected sinogram (if corrections were applied) or the uncorrected sinogram (no corrections).
+
+## Attenuation correction
+
+This section applies only to Inveon, mCT and Vision.
+
