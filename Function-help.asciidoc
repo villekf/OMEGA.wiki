@@ -241,7 +241,7 @@ If set to 4, then all the computations are done parallel on the CPU by using Ope
 
 In Implementations 2 and 3, the system matrix is created by using single precision numbers, meaning that it can be slightly inaccurate when compared to Implementations 1 and 4 that use double precision numbers. 
 
-On which implementation to select, see Recommendations. 
+On which implementation to select, see https://github.com/villekf/OMEGA/wiki/Useful-information#selecting-the-correct-implementation[Recommendations]. 
 
 **Device (use_device)** = This determines the device used in implementation 2 and the platform in 3. For implementation 2 the devices mean the actual devices available that are either CPUs, GPUs or accelerators, with GPUs usually being first in the list (0 should use always use your GPU if you have one). Use ArrayFire_OpenCL_device_info() to determine the devices you have and their respective number. For implementation 3, the platforms are divided by manufacturer. Same manufacturer can have multiple platforms, however, if you have multiple OpenCL runtimes installed. Use OpenCL_device_info() to see the available platforms and the devices included in each of them. In implementation 3, by default, all the devices associated with certain platform are used except devices that have less than 2 GB of memory. Single device can also be selected with the options.cpu_to_gpu_factor (see below).
 
@@ -253,7 +253,7 @@ On which implementation to select, see Recommendations.
 
 ### PROJECTOR
 
-**Projector used (projector_type)** = Three different projectors are available for all implementations. These are the improved Siddon’s algorithm (1), orthogonal distance-based ray tracer (2) and volume-of-intersection based ray tracer (3). Implementation 1, when options.precompute_lor = false also has the original Siddon’s ray tracer (0). Orthogonal ray tracer allows for both 2.5D or 3D modes (see below).
+**Projector used (projector_type)** = Three different projectors are available for all implementations. These are the improved Siddon’s algorithm (1), orthogonal distance-based ray tracer (2) and volume-of-intersection based ray tracer (3). Implementation 1, when options.precompute_lor = false also has the original Siddon’s ray tracer (0). Orthogonal ray tracer allows for both 2.5D or 3D modes (see below). For some help on choosing the projector see https://github.com/villekf/OMEGA/wiki/Useful-information#selecting-the-projector[Recommendations].
 
 **Use PSF** = Setting this to true will apply point spread function to the reconstruction. This is equivalent to applying an image blurring matrix to the system matrix computation.
 
