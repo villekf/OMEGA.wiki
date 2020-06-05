@@ -414,14 +414,20 @@ If you wish to use non-local total variation, set `options.NLTV = true`. This ov
 
 NLM can also be used like MRP (and MRP-AD) where the median filtered image is replaced with NLM replaced image. This is achieved by setting `options.NLM_MRP = true`. This is computed without normalization ((&lambda; - M~NLM~)/1). All other NLM options apply.
 
-### LOAD SCATTER DATA
+## LOAD SCATTER DATA
 
 In this section, the user will be prompted to load the scatter correction data if `options.scatter_correction = true`. The function used is `https://github.com/villekf/OMEGA/blob/master/source/loadScatterData.m[loadScatterData]`.
 
-### CUSTOM DETECTOR COORDINATES
+## CUSTOM DETECTOR COORDINATES
 
 Here you can input custom detector coordinates. These enable the use of non-cylindrical devices or continuous detectors (e.g. CPET in GATE). Transaxial coordinates are specified as `options.x` and `options.y` while axial are `options.z` (or alternatively `options.z_det`). Simply save your custom coordinates to the specified `x`, `y` and `z` variables in the `options` struct. For sinogram data, the `x` and `y` sizes should be `[sinogram_elements 2]` and `z` `[number_of_sinograms 2]`. For raw data `[detectors_per_ring 1]` and `[number_of_rings 1]`, respectively. 
 It is also possible to use pure event-by-event list-mode reconstruction with custom coordinates. In this case each event should have its own detector coordinates and as such each coordinate should be of size `[total_events 2]`. Currently only implementation 4 supports event-by-event reconstruction and it is also ONLY supported with custom detectors.
+
+## DEPTH OF INTERACTION
+
+This section is commented by default, but can be used to specify a depth of interaction value (millimeters). By default this is set to 0, i.e. it is assumed that all the interactions occur at the surface of the detector crystals. What this value changes is the depth of where the interactions are assumed to occur, i.e. it only changes the detector coordinates such that the transaxial coordinates are "deeper" in the crystal. Having too large values can cause issues with the reconstruction.
+
+This value does not affect custom detector coordinates.
 
 ## Load measurement data
 
