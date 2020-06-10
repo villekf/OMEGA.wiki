@@ -28,6 +28,10 @@ This page explains how you can obtain the scatter, randoms and/or trues data fro
 
 This page contains information that should be useful when starting to use the toolbox. It contains recommendations on choosing the right projector and implementation as well as general tips and things to take into consideration when using OMEGA.
 
+[Visualization](https://github.com/villekf/OMEGA/wiki/Visualization)
+
+This page contains tips and information on how to visualize the reconstructed data.
+
 [Extracting the system matrix](https://github.com/villekf/OMEGA/wiki/Extracting-the-system-matrix)
 
 If you want to obtain a system matrix for your PET system, this page explains how that can be achieved. The system matrix is the matrix _A_ in the equation _y_ = _Ax_, where _y_ are the measurements and _x_ the reconstructed image.
