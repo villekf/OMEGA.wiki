@@ -1,0 +1,7 @@
+When using GATE data (LMF, ASCII or ROOT) the only requirements are that any of the options that you have selected are actually present. For example, if you wish to obtain the original source image you need to select all the source coordinates in the coincidence mask. 
+
+Data produced through clusters, e.g. files with name1.dat/root, name2.dat/root, etc. do not need to be combined. Neither is there any need to adjust the time slice, i.e. it can be the same as the total duration as time step/slices can be adjusted freely as long as the time tag is included in the coincidence mask. Having a different time slice will cause all the data to be combined in the case of static reconstruction. ALL files present in the folder specified by `options.fpath` will be loaded and included. Different simulations should thus be in different folders.
+
+Coincidences are loaded from files including string "Coincidences" (ASCII) or from tree named Coincidences (ROOT). Delays are loaded similarly ("delay" and delay tree).
+
+ASCII or ROOT formats are recommended. If you wish to easily view the GATE data in matrix form, ASCII is the recommended format. If you wish to use ROOT format, you can control the data saved with the coincidence mask just as with ASCII or binary (unsupported) data (undocumented in GATE), this also means that the coincidence mask of ASCII affects ROOT data as well.
