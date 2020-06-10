@@ -591,6 +591,8 @@ several different reconstruction algorithms. 3D volume of one reconstruction by 
 
 In case the selected algorithm does not exist in the cell matrix (i.e. the cell is empty), you will see a list of algorithms and their numbers that the cell matrix does contain.
 
+For more information on visualization see https://github.com/villekf/OMEGA/wiki/Visualization[here].
+
 # https://github.com/villekf/OMEGA/blob/master/source/gaussianKernel.m[gaussianKernel.m]
 
 Computes a 3D Gaussian kernel for the specified input standard deviation. Usage: `gaussK = gaussianKernel(x, y, z, sigma)` where e.g. `x = -3 : 3`.
