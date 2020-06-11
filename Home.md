@@ -32,6 +32,10 @@ This page contains information that should be useful when starting to use the to
 
 This page contains tips and information on how to visualize the reconstructed data.
 
+[Using GATE data](https://github.com/villekf/OMEGA/wiki/Using-GATE-data)
+
+Contains details on what to take into account when simulating GATE data to be used in OMEGA.
+
 [Extracting the system matrix](https://github.com/villekf/OMEGA/wiki/Extracting-the-system-matrix)
 
 If you want to obtain a system matrix for your PET system, this page explains how that can be achieved. The system matrix is the matrix _A_ in the equation _y_ = _Ax_, where _y_ are the measurements and _x_ the reconstructed image.
