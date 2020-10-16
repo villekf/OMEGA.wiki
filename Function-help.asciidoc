@@ -11,11 +11,15 @@ This file contains all the device, sinogram, GATE output data and reconstruction
 
 The first section contains the device parameters and is included in both files. These include (name in parenthesis is the MATLAB variable name):
 
-**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each ring. If you have cylindrical PET geometry, then this should be the number of R-sectors/modules per ring. For ECAT it is the number of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
+**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each (transaxial) ring. If you have cylindrical PET geometry, then this should be the number of R-sectors/modules per ring. For ECAT it is the number of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
 
-**Linear multiply (linear_multip)** = The repeater number in GATE. See the example on how this compares with the GATE macros (# R E P E A T M O D U L E). For non-GATE it is the number of blocks in axial direction.
+**Linear multiply (linear_multip)** = The axial repeat number in GATE. See the example on how this compares with the GATE macros (# R E P E A T M O D U L E). For non-GATE it is the number of blocks in axial direction.
 
-**Crystals per block (cryst_per_block)** = The number of crystals on the side of each block. In the example the crystals are in 8x8 grids meaning this value is 8. Blocks need to contain square crystal grids.
+**Transaxial multiplier (transaxial_multip)** = Transaxial repeater repeat number in GATE. For non-GATE data this is the number of times above blocks per ring needs to be multiplied to get the total number of blocks per ring. This value should be unnecessary when you use measured (non-GATE) data.
+
+**Crystals per block, transaxial direction (cryst_per_block)** = The number of crystals on the transaxial side of each block. In the example the crystals are in 8x8 grids meaning this value is 8.
+
+**Crystals per block, axial direction (cryst_per_block_axial)** = The number of crystals on the axial side of each block. In the example the crystals are in 8x8 grids meaning this value is 8. Using 20x10 blocks would mean this value would be 10.
 
 **Crystal pitch x/y-direction (cr_p)** = Crystal pitch in the x- and y-directions. I.e. the distance between the centers of adjacent crystals.
 
@@ -52,7 +56,7 @@ These apply only to ``gate_main.m``.
 
 **Store scatter (store_scatter)** = If this is set to true, then the scattered coincidences are extracted separately from the GATE data. In order to obtain scatter data with ASCII or LMF format data, you need to enable scatter counts in the output. See the example macro ``https://github.com/villekf/OMEGA/blob/master/exampleGATE/benchPET.mac#L46[benchPET.mac]``. Initially the scatter data are obtained in the raw data format, but they can be transformed into sinogram format. The user can specify which scatter components to include, see below. This data is not used for scatter correction.
 
-**Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default, all four are enabled. This variable only works if ``options.store_scatter = true``.
+**Scatter components (scatter_components)** = A vector for each of the FOUR available scatter components. GATE supports the following different scatter components: Compton scattering in the phantom, Compton scattering in the detector crystal, Rayleigh scattering in the phantom and Rayleigh scattering in the detector crystal. Each component can be enabled by setting the corresponding vector value to 1. E.g. If you would want both Compton and Rayleigh scattering in the phantom (but not in the detector crystal) set this as ``options.scatter_components = [1 0 1 0];``. By default, all four are enabled. This variable only works if ``options.store_scatter = true``. The number of scattered events can be controlled by the input number, e.g. if above is changed to ``options.scatter_components = [3 0 2 0];`` then only Compton scattered events in the phantom that have scattered AT LEAST 3 times are included as well as Rayleigh scattered events in the phantom that have scattered 2 times. Furthermore, nowadays this variable can also be used to adjust the events stored in trues. Compton scattered events in the phantom are always excluded from trues (as well as randoms), but setting e.g. ``options.scatter_components = [0 0 0 0];`` will include all other scattered events in trues except for the Compton scattered events in the phantom, while e.g. ``options.scatter_components = [1 1 1 1];`` would exclude all scattered events from the trues.
 
 **Reconstruct scatter (reconstruct_scatter)** = As with trues, when set to true then the scattered coincidences are used in the image reconstruction automatically. Requires an existing scatter data file (sinogram or raw data). Trues take precedence over scatter, i.e. if both this and trues are set to true, then only trues are reconstructed. 
 
@@ -111,6 +115,18 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 **Increasing raw data sampling (sampling_raw)** = Interpolates additional rows and columns to the raw data. If this is set to two, it will double the size of the raw data in each dimension. Has to be 1 or divisible by 2. Can be used to prevent aliasing artifacts, but will increase memory usage and computation time.
 
 **Sampling interpolation type (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
+
+## RAW DATA PROPERTIES
+
+**Use raw data (use_raw_data)** = Set this to true if you want to use raw data, i.e. data that has not been compressed at all. This step requires its own precompute phase if `options.precompute_lor = true`. The raw data in OMEGA is formatted such that the saved measurement data is a vector formed from a lower triangular matrix. This lower triangular matrix is extracted from a matrix of size `total_number_of_detectors x total_number_of_detectors`. The matrix contains all the possible line of response combinations, e.g. between detector 1 and detector 3. Since the LOR between detectors 1 and 3 is the same as the LOR between detectors 3 and 1, the upper triangular part is added to the lower triangular part before the lower triangular part is extracted. The raw date is always saved in cell format, regardless of the number of time steps. Non-cell data should work, but cell data is recommended. TOF data is currently not supported with raw data.
+
+**Store raw data (store_raw_data)** = If this is set to false, then raw data is not separately stored during data import (e.g. using GATE or Biograph list-mode data).
+
+**Ring difference (ring_difference_raw)** = Maximum ring difference when using raw data.
+
+**Increasing data sampling (sampling_raw)** = Increases the sampling rate of raw data. Setting this value to higher than 1 interpolates additional rows and columns to the raw data, e.g. with sampling of 2 the sizes of both dimensions are doubled. Interpolation method can be controlled with the below parameter. Has to be 1 or divisible with 2.
+
+** Sampling interpolation method (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
 
 
 ## SINOGRAM PROPERTIES
@@ -213,8 +229,6 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 **Precompute the observation/system matrix (precompute_obs_matrix)** = Experimental feature. Setting to true computes the entire system matrix on one go and will most likely require a significant amount of memory (most likely over 100 GB). Supports only MLEM reconstruction. If set to false, then the system matrix is calculated on-the-fly (recommended).
 
 **Only reconstructions (only_reconstruction)** = Setting to true skips all other steps except the reconstruction phase. Precompute step is also skipped even if set to true. All necessary data is loaded from the previously computed mat-files. This step also overwrites ´only_sinos`.
-
-**Use raw data (use_raw_data)** = Set this to true if you want to use raw list-mode data. I.e. data that has not been compressed at all. This step requires its own precompute phase if `options.precompute_lor = true`. The raw data in OMEGA is formatted such that the saved measurement data is a vector formed from a lower triangular matrix. This lower triangular matrix is extracted from a matrix of size `total_number_of_detectors x total_number_of_detectors`. The matrix contains all the possible line of response combinations, e.g. between detector 1 and detector 3. Since the LOR between detectors 1 and 3 is the same as the LOR between detectors 3 and 1, the upper triangular part is added to the lower triangular part before the lower triangular part is extracted. The raw date is always saved in cell format, regardless of the number of time steps. Non-cell data should work, but cell data is recommended.
 
 **How many pixels a LOR traverses (precompute_lor)** = When true, this option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. For implementation 1 this allows for more efficient memory management, while with other methods the computational speed is enhanced (more for raw data). This step is HIGHLY recommended if you use implementation 1. Improved Siddon’s algorithm with more than 1 ray is not supported when this is true.
 
