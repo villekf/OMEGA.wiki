@@ -28,11 +28,11 @@ Implementation 3 is recommended if you have multiple GPUs and want to compute OS
 
 Implementation 4 is recommended when implementation 2 is not available and you need more than OSEM and/or MLEM, or, alternatively, if you are not interested or capable of installing the required OpenCL/ArrayFire files.
 
-Implementation 1 should only be used if none of the above cases are valid. This could be if you want to use some of the other algorithms (e.g. MBSREM), but can't use implementation 2, or if you want to compute the system matrix. Note, however, that there are memory considerations when using implementation 1 (see below memory issues).
+Implementation 1 should only be used if none of the above cases are valid. This could be if you want to use some of the other algorithms (e.g. MBSREM), but can't use implementation 2, or if you want to compute the system matrix. Note, however, that there are memory considerations when using implementation 1 (see below memory issues). Implementation 1 is also the only implementation that currently does NOT support TOF data.
 
 ## Selecting the projector
 
-For best quality, the recommended projector is the volume of intersection ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative with 2.5D mode being even faster.
+For best quality, the recommended projector is the volume of intersection ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative with 2.5D mode being (usually) faster.
 
 If you want a compromise between speed and quality, then point spread function (PSF) reconstruction (i.e. `options.use_psf = true`) with improved Siddon is recommended. Improved Siddon with PSF is several times faster than orthogonal or volume-based ray tracers.
 
