@@ -2,7 +2,15 @@ This page details how you can extract only the system matrix (or a subset of it)
 
 = Extracting the system matrix
 
-When extracting the system matrix, it is recommended to use `https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]` and follow its general workflow. This means that you should input the necessary parameters to the initial section (machine properties, sinogram/raw data properties, etc.). It is also recommended to set `options.only_system_matrix = true`. Precompute step should be computed if you have set `options.precompute_lor = true`. The reconstruction step (`reconstructions_main`) should be ignored.
+Currently there are two ways to extract the system matrix. A class based method using similar methods as when computing the forward/backward projections or a function-based method that has been included since the first release. Currently the class based method is recommended.
+
+== Class based example
+
+This is based on [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). The initial part shows how to compute the forward and backward projections, but "System matrix (OSEM) example" shows how to extract the system matrix (or a subset of it) by using the same class. First you need to build the class object with `forwardBackwardProject(options)` and then you can obtain the system matrix simply with `formMatrix(A)` or a subset of it with `formMatrix(A, osa_iter)`. Note that if you are using precomputed data (`options.precompute_lor = true`) then this is the TRANSPOSE of the system matrix.
+
+== Function based example
+
+When extracting the system matrix with the function based method, it is recommended to use `https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]` and follow its general workflow. This means that you should input the necessary parameters to the initial section (machine properties, sinogram/raw data properties, etc.). It is also recommended to set `options.only_system_matrix = true`. Precompute step should be computed if you have set `options.precompute_lor = true`. The reconstruction step (`reconstructions_main`) should be ignored.
 
 After the reconstruction step, there is a specific section for the system matrix creation and (optionally) to separately compute any selected algorithms. It is important to run the `custom_prior_prepass` phase before the system matrix is created.
 
