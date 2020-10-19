@@ -6,7 +6,7 @@ Currently there are two ways to extract the system matrix. A class based method 
 
 == Class based example
 
-This is based on [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). The initial part shows how to compute the forward and backward projections, but "System matrix (OSEM) example" shows how to extract the system matrix (or a subset of it) by using the same class. First you need to build the class object with `forwardBackwardProject(options)` and then you can obtain the system matrix simply with `formMatrix(A)` or a subset of it with `formMatrix(A, osa_iter)`. Note that if you are using precomputed data (`options.precompute_lor = true`) then this is the TRANSPOSE of the system matrix.
+This is based on https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m[`forward_backward_projections_example.m`]. The initial part shows how to compute the forward and backward projections, but "System matrix (OSEM) example" shows how to extract the system matrix (or a subset of it) by using the same class. First you need to build the class object with `forwardBackwardProject(options)` and then you can obtain the system matrix simply with `formMatrix(A)` or a subset of it with `formMatrix(A, osa_iter)`. Note that if you are using precomputed data (`options.precompute_lor = true`) then this is the TRANSPOSE of the system matrix.
 
 == Function based example
 
