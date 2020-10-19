@@ -107,7 +107,19 @@ The output of `form_sinograms` can consist of the uncorrected sinogram, correcte
 
 This section applies only to Inveon, mCT and Vision.
 
+*Inveon*
+
+For Inveon two different attenuation correction types are available. The first is based on the blank and transmission scans while the other is CT-based. Both are controlled by https://github.com/villekf/OMEGA/blob/master/source/attenuation_correction_factors.m[attenuation_correction_factors.m]. For the blank and transmission case the .atn-file provided by the Inveon Acquisition workplace is needed. This is reconstructed into an attenuation image by the aforementioned function. All the reconstruction parameters have been pre-set. Implementation 4 with PSF is always used for the reconstruction. In the CT-case the umap-file contains ready-made attenuation images that are simply loaded and rotated. It is assumed that the bed is always at the lower part of the image. For the .atn-case the attenuation values are also scaled with https://github.com/villekf/OMEGA/blob/master/source/attenuation122_to_511.m[attenuation122_to_511.m].
+
+The scaling scales the 122 keV attenuation coefficients (blank and transmission scan) to 511 keV. First the tabulated values for various tissues and elements for both 122 and 511 keV cases are computed. The input values are then scaled such that the peak is at the soft tissue level (ignore air). Air is given small values. The values are interpolated to densities and then interpolated again by using these densities to 511 keV attenuation coefficients.
+
+*mCT and Vision*
+
+mCT and Vision attenuation correction uses CT-based attenuation correction. The attenuation images for PET are computed with https://github.com/villekf/OMEGA/blob/master/source/create_atten_matrix_CT.m[create_atten_matrix_CT.m] and https://github.com/villekf/OMEGA/blob/master/source/attenuationCT_to_511.m[attenuationCT_to_511.m]. The CT images are first scaled to 511 keV by using trilinear interpolation.
+
 ## Normalization correction
+
+Normalization coefficients are computed by https://github.com/villekf/OMEGA/blob/master/source/normalization_coefficients.m[normalization_coefficients.m].
 
 ## Image reconstruction
 
