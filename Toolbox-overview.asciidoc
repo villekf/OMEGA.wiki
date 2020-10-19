@@ -178,3 +178,11 @@ atomically added to the current _&Delta;_.
 If the sensitivity image is saved, the subsequent iterations will be much faster as any LORs with zero counts will be completely ignored (the additions would be zero). Implementation 4 uses OpenMP atomic operations for 32-bit ﬂoats to compute the additions. For implementations 2 and 3 there are two diﬀerent atomic version available. As there is no inherent support for atomic addition for 32-bit ﬂoats in OpenCL, a similar
 method as in https://streamhpc.com/blog/2016-02-09/atomic-operations-for-floats-in-opencl-improved/[GROMACS] has been implemented. However, since this is relatively slow another approximate version is also provided that uses 64-bit signed integers instead of ﬂoating point numbers. In this case, the ﬂoating point values are converted to 64-bit signed integers, which causes some loss of precision due to rounding, before atomically added. This provides some speed-up compared to the 32-bit ﬂoat version, but cannot be used on some hardware. If the user has selected this
 option, the support is determined during compile time and the ﬂoat version is used if the hardware does not support 64-bit atomics. The output sensitivity image and _&Delta;_ are then converted back to 32-bit ﬂoats before they are used in the reconstruction algorithms.
+
+### TOF coefficients
+
+TOF coefficients are computed exactly the same for all implementations. Though for implementation 4 the intermediate results are saved regardless of user selection. TOF coefficients are computed only if TOF data is selected. For implementations 2 and 3 they are included in the kernel compilation only if TOF data has been selected. With implementation 4 they are simply behind regular conditional expressions.
+
+For TOF data the variance of the data and the bin center locations are precomputed. The variance is determined from the https://en.wikipedia.org/wiki/Full_width_at_half_maximum[FWHM]. Bin centers are determined from the input bin width, bin number and bin offset.
+
+In the kernel itself, the first step is to compute 
