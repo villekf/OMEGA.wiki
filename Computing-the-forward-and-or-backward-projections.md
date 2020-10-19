@@ -1,4 +1,4 @@
-This page details on how to separately compute the forward and/or backward projections when using OMEGA.
+This page details on how to separately compute the forward (_Ax_) and/or backward projections (_A_^T _y_) when using OMEGA.
 
 # Computing the forward and/or backward projections
 
