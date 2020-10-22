@@ -8,6 +8,10 @@ The same documentation can be found in HTML format in the doc-folder and can be 
 
 Basic information on the toolbox. You should read this first.
 
+[Installation help](https://github.com/villekf/OMEGA/wiki/Installation-help)
+
+If you are having trouble installing some of the specific features, see this page for more detailed information.
+
 [Toolbox overview](https://github.com/villekf/OMEGA/wiki/Toolbox-overview)
 
 This page explains the general workings of the toolbox, i.e. how the toolbox actually works. It also explains some of the technical aspects of the toolbox.
