@@ -1,0 +1,52 @@
+:toc:
+:stem:
+
+# Installation help
+
+## Windows
+
+This section specifies the necessary installation information when using OMEGA on Windows.
+
+### MATLAB
+
+Simply download and install MATLAB for Windows. Any version from 2009b and up should work, but the latest version is always recommended. If you are using an older version, however, you should use 64-bit version as 32-bit version is not supported.
+
+Image processing toolbox and parallel computing toolbox are used for some specific features, but neither are required. (Slower) fallback alternatives are used if these toolboxes are not found.
+
+### Octave
+
+Simply download the https://www.gnu.org/software/octave/download.html#ms-windows[binary installer for Octave] and install the software (Windows-64, though the large data version should work as well). io and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
+
+`pkg install -forge io`
+
+`pkg install -forge statistics`
+
+after which you need to load the statistics package
+
+`pkg load statistics`
+
+### OpenCL
+
+If you have a Nvidia GPU, then https://developer.nvidia.com/cuda-downloads[CUDA toolkit] is recommended. Both Development and Runtime libraries are required, especially if CUDA support is desired.
+
+If you have Intel GPU/CPU, you should use the https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html[Intel OpenCL SDK]. When using a CPU you might need to install the https://software.intel.com/content/www/us/en/develop/articles/opencl-drivers.html[runtimes] as well. 
+
+If you are using AMD GPUs, it is recommended to download and install https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK]. Additionally, you should install official https://www.amd.com/en/support[drivers].
+
+For AMD CPUs you should first install the install https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK] and then either the Intel CPU runtimes from above or build https://github.com/pocl/pocl/blob/master/README.Windows[POCL] on Windows. If you are using a newer version of Visual Studio, you need to do some modification to the POCL Windows script (https://github.com/pocl/pocl/blob/master/windows/setup_and_build_win64.sh[setup_and_build_win64.sh]). For Visual Studio 2019 you need to change the following sections on lines 29 and 38 `"Visual Studio 12 Win64"` to `"Visual Studio 16" -A x64`. For older Visual Studios, simply replace the number 12 with the version you are using (see e.g. https://en.wikipedia.org/wiki/Microsoft_Visual_Studio#History[Wikipedia]).
+
+### ArrayFire
+
+On Windows simply download the Windows binary from https://arrayfire.com/download/[ArrayFire] and install it.
+
+The above, however, only works when using MATLAB. If you wish to use ArrayFire on Octave, you need to download the ArrayFire https://github.com/arrayfire/arrayfire/archive/master.zip[source] and manually build it with http://mingw-w64.org/[MinGW-w64]. That, however, is rather difficult as the CMake files assume Visual Studio and you have to manually edit them accordingly.
+
+### OMEGA
+
+Download either a release version from https://github.com/villekf/OMEGA/releases[releases], clone the current master with e.g. https://desktop.github.com/[GitHub desktop] or download an archive of the https://github.com/villekf/OMEGA/archive/master.zip[master-branch]. If you downloaded either a release or master branch archive, you need to extract the contents to the folder of your choosing. 
+
+Regardless of the method used to download OMEGA, you need to add the source and mat-files folders to the MATLAB/Octave path. In MATLAB you can do this by simply right clicking the folders and selecting "Add to path --> Selected folders" by selecting the OMEGA folder itself and selecting "Add to path --> Selected folders and subfolders". Alternatively, if you are using for example Octave, you can add the paths with `addpath('C:\path\to\OMEGA\source')` and `addpath('C:\path\to\OMEGA\mat-files')` or simply with `addpath(genpath('C:\path\to\OMEGA\'))`. On MATLAB you can also add these folders to the list of folders in "Set path".
+
+## Linux
+
+## Mac
