@@ -5,7 +5,7 @@ Below is an explanation on what the various main-files and major functions do an
 
 # https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m] and https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]
 
-This file contains all the device, sinogram, GATE output data and reconstruction properties.
+This file contains all the device, sinogram, GATE output data and reconstruction properties. This also corresponds to the named main-files (e.g. `Inveon_PET_main.m`) with the exception that they allow also list-mode data to be loaded.
 
 ## MACHINE PROPERTIES
 
@@ -110,7 +110,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 ## RAW DATA PROPERTIES
 
-**Maximum ring difference (ring_difference_raw)** = The maximum distance (in rings) from which LORs are included, when using raw list-mode data.
+**Maximum ring difference (ring_difference_raw)** = The maximum distance (in rings) from which LORs are included, when using raw data.
 
 **Increasing raw data sampling (sampling_raw)** = Interpolates additional rows and columns to the raw data. If this is set to two, it will double the size of the raw data in each dimension. Has to be 1 or divisible by 2. Can be used to prevent aliasing artifacts, but will increase memory usage and computation time.
 
@@ -184,7 +184,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Attenuation datafile (attenuation_datafile)** = Name of the data file containing the (scaled) attenuation images. Use full path if it is not on MATLAB/Octave path. This is required if the attenuation correction is applied. One exception is if you are using Inveon data and have an atn-file, you can then leave this one blank and will be asked separately to input the atn-data.
 
-**Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported normalization correction components are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw list-mode data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors. Computation of the normalization coefficients follows the book [https://github.com/villekf/OMEGA/wiki/Function-help#references[1]]. Fan-sum algorithm, used in computing the detector efficiencies, can be found from [https://github.com/villekf/OMEGA/wiki/Function-help#references[2]].
+**Compute normalization coefficients (compute_normalization)** = If true and the main-file is run, then the input data will be used to compute the normalization coefficients. Currently supported normalization correction components are axial geometric correction (axial block profile and geometric factors), detector efficiency (fan-sum algorithm for both sinogram and raw data or SPC for raw data), transaxial block profile correction and transaxial geometric correction. Supports both raw data or sinogram data. Transaxial geometric correction is not recommended for objects that do not cover the entire FOV (or rather do not irradiate the entire FOV region). The corresponding function will output the corrected measurement data, the normalization matrix (multiplying this with the original measurement data gives the same corrected data) and each individual correction factors. Computation of the normalization coefficients follows the book [https://github.com/villekf/OMEGA/wiki/Function-help#references[1]]. Fan-sum algorithm, used in computing the detector efficiencies, can be found from [https://github.com/villekf/OMEGA/wiki/Function-help#references[2]].
 
 **Normalization options (normalization_options)** = A vector representing all the four possible normalization correction steps that can be performed (see above). 1 means that the method is included, 0 that it is excluded. E.g. the default setting `[1 1 1 0]` computes axial geometric, detector efficiency and transaxial block profile corrections, but not transaxial geometric correction.
 
@@ -248,7 +248,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **How many pixels a LOR traverses (precompute_lor)** = When true, this option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. For implementation 1 this allows for more efficient memory management, while with other methods the computational speed is enhanced (more for raw data). This step is HIGHLY recommended if you use implementation 1. Improved Siddon’s algorithm with more than 1 ray is not supported when this is true.
 
-**Precompute everything (precompute_all)** = This option causes the prepass phase to compute all mat-files even if they were not selected. E.g. if you use sinogram data, also all precomputations for raw list-mode data are done.
+**Precompute everything (precompute_all)** = This option causes the prepass phase to compute all mat-files even if they were not selected. E.g. if you use sinogram data, also all precomputations for raw data are done.
 
 **Status messages (verbose)** = If this is set to true, then you will receive occasional status messages and also elapsed time of functions.
 
@@ -294,8 +294,6 @@ On which implementation to select, see https://github.com/villekf/OMEGA/wiki/Use
 **Strip width (tube_width_xy)** = Affects only orthogonal distance-based ray tracer. This is the maximum distance from the ray to a voxel center allowed in the projector in 2D (x- and y-directions). I.e. the width of the strip of response. If the below value is zero, then this value is used and the orthogonal ray tracer will be run in 2.5D mode. If the below value is non-zero then this value is ignored.
 
 **Tube width (tube_width_z)** = Affects only orthogonal distance-based ray tracer. This is the maximum distance from the ray to a voxel center allowed in the projector in 3D (x-, y- and z-directions). I.e. the width and height of the tube of response. Only square tubes are allowed; if this is non-zero, any value in `tube_width_xy` is ignored.
-
-**Accuracy factor (accuracy_factor)** = Affects only orthogonal distance-based ray tracer in 3D mode. This value determines the minimum distance in voxels where the distance is computed. Higher values allow for more accurate estimates while also taking longer to compute. The default value (5) should be good in most cases, though more accurate image sizes might benefit from higher value.
 
 **Tube radius** = Affects only volume-of-intersection based ray tracer. This is the radius of the tube of response, which is a cylinder in this case.
 
@@ -465,11 +463,11 @@ This function is for non-GATE data ONLY (`main_PET.m`).
 
 The function `https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[loadMeasurementData]` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
 
-The data is saved in the `options` structure, either in `SinM` (sinogram data) or `coincidences` (raw list-mode data).
+The data is saved in the `options` structure, either in `SinM` (sinogram data) or `coincidences` (raw data).
 
 Raw data can be of any type, but if raw data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the raw data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. If the header is at the end of the file, using a negative value will ignore the last __n__ bytes. The data is saved in the `options` structure. 
 
-Raw list-mode data can only be used with MATLAB-data.
+Raw data can only be used with MATLAB-data.
 
 DICOM data currently supports only 2D slices.
 
@@ -536,9 +534,9 @@ Performs randoms/scatter smoothing. Currently fixed (symmetric) 7x7 moving mean 
 
 # https://github.com/villekf/OMEGA/blob/master/source/normalization_coefficients.m[normalization_coefficients.m]
 
-Computes the normalization coefficients. First the axial block profile and geometric factors are computed. Second is the transaxial block profile, third the crystal/detector efficiency and lastly the transaxial geometric factors (crystal interference included). Outputs the corrected data, the normalization coefficient matrix/vector and all the individual coefficients. The coefficients are different depending on whether sinogram or raw list-mode data is used.
+Computes the normalization coefficients. First the axial block profile and geometric factors are computed. Second is the transaxial block profile, third the crystal/detector efficiency and lastly the transaxial geometric factors (crystal interference included). Outputs the corrected data, the normalization coefficient matrix/vector and all the individual coefficients. The coefficients are different depending on whether sinogram or raw data is used.
 
-Detector efficiency is computed with fan-sum algorithm in sinogram format. Raw list-mode data also supports SPC (single-plane Casey) algorithm. 
+Detector efficiency is computed with fan-sum algorithm in sinogram format. Raw data also supports SPC (single-plane Casey) algorithm. 
 
 Scatter correction and attenuation correction are possible for cylinder sources.
 
