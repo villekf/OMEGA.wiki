@@ -27,6 +27,10 @@ after which you need to load the statistics package
 
 ### C++ Compiler
 
+You need a C++11 compiler to compile the necessary MEX-files on MATLAB. For a list of supported compilers for each version of MATLAB, see https://www.mathworks.com/support/requirements/previous-releases.html[here]. On Octave the built-in compiler is sufficient.
+
+On MATLAB, however, https://visualstudio.microsoft.com/downloads/[Visual Studio] is highly recommended. Depending on your MATLAB version, you might need an https://visualstudio.microsoft.com/vs/older-downloads/[older version]. To configure the C&#43;&#43; MEX-compiler you can use the command `mex -setup C++` which will show the currently selected compiler, list all available compilers and show the necessary commands to switch the compiler. 
+
 ### OpenCL
 
 If you have a Nvidia GPU, then https://developer.nvidia.com/cuda-downloads[CUDA toolkit] is recommended. Both Development and Runtime libraries are required, especially if CUDA support is desired.
@@ -51,4 +55,56 @@ Regardless of the method used to download OMEGA, you need to add the source and 
 
 ## Linux
 
+### MATLAB
+
+Simply download and install MATLAB for Linux. Any version from 2009b and up should work, but the latest version is always recommended. If you are using an older version, however, you should use 64-bit version as 32-bit version is not supported.
+
+Image processing toolbox and parallel computing toolbox are used for some specific features. However, (slower) fallback alternatives are used if these toolboxes are not found in most cases. The only function that requires image processing toolbox is the anisotropic diffusion MRP prior when using either implementation 1 or 4. Due to this, it does not work on Octave. A warning is produced if AD-MRP prior is used without the toolbox.
+
+### Octave
+
+There are several different ways to install Octave on Linux systems. For instructions on how to install Octave on variety of Linux distributions see the https://wiki.octave.org/Category:Installation[Octave wiki]. You also need to install the Octave development files (e.g. `liboctave-dev` on Debian/Ubuntu). Alternatively, you can use https://wiki.octave.org/Octave_for_GNU/Linux#Distribution_independent[distribution independent] methods or just https://wiki.octave.org/Building[build from source].
+
+io and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
+
+`pkg install -forge io`
+
+`pkg install -forge statistics`
+
+after which you need to load the statistics package
+
+`pkg load statistics`
+
+### C++ Compiler
+
+A C++ compiler should already be included, but GCC/G++ is recommended. Any version 4.7 or up should be sufficient.
+
+### OpenCL
+
+If you are using any GPU on Linux, it should be sufficient to simply download the OpenCL libraries and headers
+
+Debian/Ubuntu: `sudo apt-get install ocl-icd-opencl-dev opencl-headers ocl-icd-libopencl1`
+
+as well as the official drivers.
+
+Alternatively, if you have a Nvidia GPU, then https://developer.nvidia.com/cuda-downloads[CUDA toolkit] can be used. Both Development and Runtime libraries are required, especially if CUDA support is desired.
+
+If you have Intel GPU/CPU, you can use the https://software.intel.com/content/www/us/en/develop/tools/opencl-sdk.html[Intel OpenCL SDK]. When using a CPU you might need to install the https://software.intel.com/content/www/us/en/develop/articles/opencl-drivers.html[runtimes] as well. The runtimes, however, might not anymore support your current OS version.
+
+Alternatively, and especially when using AMD CPUs, http://portablecl.org/docs/html/install.html[POCL] is recommended. Note that if you use the default installation path, you need to move `/usr/local/etc/OpenCL/vendors/pocl.icd` to `/etc/OpenCL/vendors/`.
+
+A useful, but not necessary, package is https://github.com/Oblomov/clinfo[clinfo] that should be available as a package (e.g. `sudo apt-get install clinfo`). clinfo displays all the available OpenCL platforms, the devices available and various other features. A short list of OpenCL platforms and devices can be obtained in OMEGA with the `OpenCL_device_info()` function.
+
+### ArrayFire
+
+Simply download the Linux binary from https://arrayfire.com/download/[ArrayFire] and install it. Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-Linux[build from source]. Note, however, that if you are using the official binary that you should install it to the default location in `/opt` and secondly that you should rename all the `libforge` files in `/opt/arrayfire/lib64` to something else (e.g. `libforge.so.old`). Alternatively, you can use a "http://arrayfire.s3.amazonaws.com/3.6.2/ArrayFire-no-gl-v3.6.2_Linux_x86_64.sh[no-GL]" version, but it is an older version that should, nevertheless, work. If you are building ArrayFire from source, it is recommended to disable Forge (set `AF_BUILD_FORGE` to `OFF`).
+
+### OMEGA
+
+Download either a release version from https://github.com/villekf/OMEGA/releases[releases], clone the current master with e.g. https://desktop.github.com/[GitHub desktop] or download an archive of the https://github.com/villekf/OMEGA/archive/master.zip[master-branch]. If you downloaded either a release or master branch archive, you need to extract the contents to the folder of your choosing. 
+
+Regardless of the method used to download OMEGA, you need to add the source and mat-files folders to the MATLAB/Octave path. In MATLAB you can do this by simply right clicking the folders and selecting "Add to path --> Selected folders" by selecting the OMEGA folder itself and selecting "Add to path --> Selected folders and subfolders". Alternatively, if you are using for example Octave, you can add the paths with `addpath('/path/to/OMEGA/source')` and `addpath('/path/to/OMEGA/mat-files')` or simply with `addpath(genpath('/path/to/OMEGA/'))`. On MATLAB you can also add these folders to the list of folders in "Set path".
+
 ## Mac
+
+NOTE: Mac build of OMEGA hasn't been tested so far.
