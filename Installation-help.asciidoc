@@ -77,7 +77,7 @@ after which you need to load the statistics package
 
 ### C++ Compiler
 
-A C++ compiler should already be included, but GCC/G++ is recommended. Any version 4.7 or up should be sufficient.
+A C++ compiler should already be included, but GCC/G&#43;&#43; is recommended. Any version 4.7 or up should be sufficient.
 
 ### OpenCL
 
