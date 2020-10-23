@@ -110,14 +110,6 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 ## RAW DATA PROPERTIES
 
-**Maximum ring difference (ring_difference_raw)** = The maximum distance (in rings) from which LORs are included, when using raw data.
-
-**Increasing raw data sampling (sampling_raw)** = Interpolates additional rows and columns to the raw data. If this is set to two, it will double the size of the raw data in each dimension. Has to be 1 or divisible by 2. Can be used to prevent aliasing artifacts, but will increase memory usage and computation time.
-
-**Sampling interpolation type (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
-
-## RAW DATA PROPERTIES
-
 **Use raw data (use_raw_data)** = Set this to true if you want to use raw data, i.e. data that has not been compressed at all. This step requires its own precompute phase if `options.precompute_lor = true`. The raw data in OMEGA is formatted such that the saved measurement data is a vector formed from a lower triangular matrix. This lower triangular matrix is extracted from a matrix of size `total_number_of_detectors x total_number_of_detectors`. The matrix contains all the possible line of response combinations, e.g. between detector 1 and detector 3. Since the LOR between detectors 1 and 3 is the same as the LOR between detectors 3 and 1, the upper triangular part is added to the lower triangular part before the lower triangular part is extracted. The raw date is always saved in cell format, regardless of the number of time steps. Non-cell data should work, but cell data is recommended. TOF data is currently not supported with raw data.
 
 **Store raw data (store_raw_data)** = If this is set to false, then raw data is not separately stored during data import (e.g. using GATE or Biograph list-mode data).
@@ -126,7 +118,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Increasing data sampling (sampling_raw)** = Increases the sampling rate of raw data. Setting this value to higher than 1 interpolates additional rows and columns to the raw data, e.g. with sampling of 2 the sizes of both dimensions are doubled. Interpolation method can be controlled with the below parameter. Has to be 1 or divisible with 2.
 
-** Sampling interpolation method (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
+**Sampling interpolation method (sampling_interpolation_method_raw)** = Specifies the interpolation method used for increased sampling. All methods supported by `interp2` are available.
 
 
 ## SINOGRAM PROPERTIES
