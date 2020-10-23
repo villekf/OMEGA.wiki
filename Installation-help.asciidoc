@@ -11,7 +11,7 @@ This section specifies the necessary installation information when using OMEGA o
 
 Simply download and install MATLAB for Windows. Any version from 2009b and up should work, but the latest version is always recommended. If you are using an older version, however, you should use 64-bit version as 32-bit version is not supported.
 
-Image processing toolbox and parallel computing toolbox are used for some specific features, but neither are required. (Slower) fallback alternatives are used if these toolboxes are not found.
+Image processing toolbox and parallel computing toolbox are used for some specific features. However, (slower) fallback alternatives are used if these toolboxes are not found in most cases. The only function that requires image processing toolbox is the anisotropic diffusion MRP prior when using either implementation 1 or 4. Due to this, it does not work on Octave. A warning is produced if AD-MRP prior is used without the toolbox.
 
 ### Octave
 
@@ -25,6 +25,8 @@ after which you need to load the statistics package
 
 `pkg load statistics`
 
+### C++ Compiler
+
 ### OpenCL
 
 If you have a Nvidia GPU, then https://developer.nvidia.com/cuda-downloads[CUDA toolkit] is recommended. Both Development and Runtime libraries are required, especially if CUDA support is desired.
@@ -33,7 +35,7 @@ If you have Intel GPU/CPU, you should use the https://software.intel.com/content
 
 If you are using AMD GPUs, it is recommended to download and install https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK]. Additionally, you should install official https://www.amd.com/en/support[drivers].
 
-For AMD CPUs you should first install the install https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK] and then either the Intel CPU runtimes from above or build https://github.com/pocl/pocl/blob/master/README.Windows[POCL] on Windows. If you are using a newer version of Visual Studio, you need to do some modification to the POCL Windows script (https://github.com/pocl/pocl/blob/master/windows/setup_and_build_win64.sh[setup_and_build_win64.sh]). For Visual Studio 2019 you need to change the following sections on lines 29 and 38 `"Visual Studio 12 Win64"` to `"Visual Studio 16" -A x64`. For older Visual Studios, simply replace the number 12 with the version you are using (see e.g. https://en.wikipedia.org/wiki/Microsoft_Visual_Studio#History[Wikipedia]).
+For AMD CPUs you should first install the https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK] and then either the Intel CPU runtimes from above or build https://github.com/pocl/pocl/blob/master/README.Windows[POCL] on Windows. If you are using a newer version of Visual Studio, you need to do some modification to the POCL Windows script (https://github.com/pocl/pocl/blob/master/windows/setup_and_build_win64.sh[setup_and_build_win64.sh]). For Visual Studio 2019 you need to change the following sections on lines 29 and 38 `"Visual Studio 12 Win64"` to `"Visual Studio 16" -A x64`. For older Visual Studios, simply replace the number 12 with the version you are using (see e.g. https://en.wikipedia.org/wiki/Microsoft_Visual_Studio#History[Wikipedia]).
 
 ### ArrayFire
 
