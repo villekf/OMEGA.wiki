@@ -8,6 +8,8 @@ The mex-files used to load the list-mode data are provided as a closed-source re
 
 When using list-mode or sinogram data, you will be prompted for the location of the files. For list-mode data, the data can be either .ptd or .l files. For sinograms, either .ptd or .s. Furthermore, the location of the mex-file needs to be on MATLAB path in order to use list-mode data. Sinogram data is not affected.
 
+TOF data is supported with both machines, but only with the default mashed values. For mCT that is 13 bins and for Vision 33 bins. TOF is enabled by default in the main-files. Note that if you are using GATE data, then the TOF data will be different from the actual measured one since there is no mashing performed for the GATE TOF data and thus no TOF offset is needed. If you are using GATE data, change the TOF offset value to zero.
+
 # Sinogram gap filling
 
 mCT and Vision both include pseudo detectors by default and mCT also pseudo rings. While these are not compulsory in OMEGA (you can reconstruct the data successfully even without pseudo detectors and/or rings) you can still use them as they are used by the machine itself (mCT uses both, Vision only detectors). Since these detectors do not actually collect any counts they will cause gaps in the sinogram. How these gaps are filled depends on your mashing factor and whether normalization is applied. 
