@@ -66,4 +66,4 @@ As already mentioned above, using implementation 1 with `options.precompute_lor 
 
 Using the precomputed system matrix (i.e. `options.precompute_obs_matrix = true`) (implementation 1 only) can take over 100GB of memory on normal PET machines. Due to this, it has not been tested and is not recommended for 3D reconstruction.
 
-Errors in MEX-files with implementations 2 and 3 will currently create memory leaks. Closing MATLAB/Octave will clear the allocated memory from the device. It is also possible that errors will cause these methods to become unusable until the software is restarted.
+Errors in MEX-files with implementation 2 might create memory leaks. Closing MATLAB/Octave will clear the allocated memory from the device. It is also possible that errors will cause implementation 2 to become unusable until the software is restarted.
