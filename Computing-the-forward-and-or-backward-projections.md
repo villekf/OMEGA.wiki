@@ -6,7 +6,7 @@ When you are manually computing the forward and/or backward projections, it is r
 
 The initial part works very much like [`main_PET.m`](https://github.com/villekf/OMEGA/blob/master/main_PET.m), however, there are no adjustments for the reconstruction algorithms. You still need to input the necessary information (machine properties, sinogram/raw data properties, corrections, etc.) before proceeding. For `options.precompute_lor = true` you also need to perform the precomputation phase if it hasn't been performed before. 
 
-For the reconstruction, implementations 1 and 3 are supported with 3 recommended.
+For the reconstruction, implementations 1, 3 and 4 are supported with 3 recommended.
 
 After the initial setup phase, there are two different ways to actually compute `Ax` and `A^Ty`. The first, recommended, method is by using a MATLAB/Octave class that is demonstrated in the initial examples in [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m#L821), the second method is the old one using functions.
 
