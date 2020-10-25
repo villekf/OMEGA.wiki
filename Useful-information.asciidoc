@@ -50,9 +50,9 @@ Large machines can require quite significant amount of memory when loading the G
 
 ## Dynamic imaging
 
-Dynamic imaging can be very memory intensive if you have a large amount of time steps. Furthermore, dynamic data load and sinogram formation can take over an hour depending on the amount of time steps, the machine used and the computer the computations are performed on.
+Dynamic imaging can be very memory intensive if you have a large amount of time steps. Furthermore, dynamic data load can take significant amount of time depending on the amount of time steps, the machine used, whether raw data is used, and the computer the computations are performed on.
 
-Saving the dynamic examination sinogram data might also fail in Octave due to the lack of support for v. 7.3 type of MAT-files.
+Saving the dynamic examination sinogram data might also fail in Octave due to the lack of support for v.7.3 type of MAT-files.
 
 ## Image reconstruction
 
