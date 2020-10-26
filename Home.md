@@ -26,7 +26,7 @@ This article explains what each variable in the main-files (e.g. [`gate_main.m`]
 
 [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 
-This page explains how you can obtain the scatter, randoms and/or trues data from the GATE input.
+This page explains how you can obtain the scatter, randoms and/or trues data from the [GATE](http://www.opengatecollaboration.org/) input.
 
 [Useful information](https://github.com/villekf/OMEGA/wiki/Useful-information)
 
