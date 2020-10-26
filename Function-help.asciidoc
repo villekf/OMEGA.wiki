@@ -501,6 +501,8 @@ This file is very similar to the `gate_main.m` and `main_PET.m`. However, it lac
 
 Forward projection is essentially _y_ = _Ax_, where _y_ are the measurements (e.g. sinogram), _A_ the system matrix and _x_ the current estimate. Backprojection is then essentially _x_ = _A^T^z_, where _z_ is user input vector. In the case of MLEM, _z_ would be _z_ = _y_/(_Ax_).
 
+See https://github.com/villekf/OMEGA/wiki/Computing-the-forward-and-or-backward-projections[Computing the forward and/or backward projections] for more information.
+
 ## Forward projection
 
 The forward projection is computed with `https://github.com/villekf/OMEGA/blob/master/source/forward_project.m[forward_project.m]`.
