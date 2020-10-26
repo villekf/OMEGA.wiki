@@ -705,6 +705,14 @@ C++ mex code implementing the regular Siddon's algorithm.
 C++ mex code for purely calculating the system matrix in OpenCL. Currently not included in the install_mex-file. Needs to be manually run from observation_matrix_formation_nongate.m though the current implementation is not that efficient 
 memory wise (on host). Currently also hardcoded to use CPU. This is pure OpenCL code (i.e. no ArrayFire additions). Currently no version available for raw data. These files have not been updated since their initial release and as such are not guaranteed to work.
 
+## Voxelized_phantom_handle.m
+
+This function can be used to convert a binary image, PNG, BMP or TIFF image into Interfile or MetaImage format that is usable in GATE. Essentially this function can be used to convert the input image into a voxelized phantom. For help, see the either the https://github.com/villekf/OMEGA/blob/master/source/Voxelized_phantom_handle.m[function] itself or `help Voxelized_phantom_handle.m`.
+
+## Voxelized_source_handle.m
+
+This function is essentially the same as the above one, but it is designed for voxelized sources. For help, see the either the https://github.com/villekf/OMEGA/blob/master/source/Voxelized_source_handle.m[function] itself or `help Voxelized_source_handle.m`.
+
 # References
 
 1. Peter E. Valk, Dale L. Bailey, David W. Townsend, and Michael N. Maisey. "Positron Emission Tomography: Basic Science and Clinical Practice," Chapter 5, New York,Springer-Verlag, 2004.
