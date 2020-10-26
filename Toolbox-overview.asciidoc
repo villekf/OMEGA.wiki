@@ -41,7 +41,7 @@ Data load is divided into three different sections: GATE data, list-mode data an
 
 #### GATE data
 
-For GATE data, the data import is separate for LMF, ASCII and ROOT. 
+For [GATE](http://www.opengatecollaboration.org/) data, the data import is separate for LMF, ASCII and ROOT. 
 
 In LMF, the data import is done in a C++ file (https://github.com/villekf/OMEGA/blob/master/source/gate_lmf_matlab.cpp[`gate_lmf_matlab.cpp`]) and each binary packet is read sequentially. In LMF, unlike other methods, the coincidences are formed manually from the singles. This is done by first checking if the time difference between the consecutive singles is within the coincidence window length. If yes, then the singles are assumed to be coincidences and all the specified values (e.g. detector number, whether the coincidence is true, random or scattered event, source coordinates) are saved. If not, then the first single is discarded and the latter single becomes the first single and compared with the next single, etc. For time steps, there is first a check on whether the current time is larger than the time of the next time step. If yes, then the current event index is stored. This index indicates where the time was large enough for the next time step to begin and is then used to separate the measurement data into the time bins. Of all the three data types, LMF is the most limited one as it does not support delayed coincidences or scattered events except for Compton scatter in phantom. Sinograms are created during the data load when using LMF data.
 
