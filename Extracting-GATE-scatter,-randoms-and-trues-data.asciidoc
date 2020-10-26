@@ -3,7 +3,7 @@
 
 == Introduction
 
-OMEGA allows the import of GATE scatter, randoms and trues data into MATLAB either in the raw data format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components (trues, scatter and randoms) are stored separately along with the actual coincidence (prompts) data. The import can be done either by using `gate_main_m`, `gate_main_simple.m`, or any machine specific main-file. `gate_main_simple.m` supports only OSEM reconstruction. If you need only the data import, `gate_main_simple.m` is recommended for better readability.
+OMEGA allows the import of http://www.opengatecollaboration.org/[GATE] scatter, randoms and trues data into MATLAB either in the raw data format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components (trues, scatter and randoms) are stored separately along with the actual coincidence (prompts) data. The import can be done either by using `gate_main_m`, `gate_main_simple.m`, or any machine specific main-file. `gate_main_simple.m` supports only OSEM reconstruction. If you need only the data import, `gate_main_simple.m` is recommended for better readability.
 
 Randoms are supported by all three formats (ASCII, LMF and ROOT). LMF only supports Compton scattering in the phantom, while ASCII and ROOT support also Compton scattering in the detector, Rayleigh scattering in the phantom and Rayleigh scattering in the detector. You can select any one of these in the main-files (`options.scatter_components`).
 
