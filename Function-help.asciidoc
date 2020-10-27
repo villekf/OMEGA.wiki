@@ -453,13 +453,13 @@ This value does not affect custom detector coordinates.
 
 This function is for non-GATE data ONLY (`main_PET.m`).
 
-The function `https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[loadMeasurementData]` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and raw data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+The function `https://github.com/villekf/OMEGA/blob/master/source/loadMeasurementData.m[loadMeasurementData]` allows you to load measurement data in different formats. Curently supported are MATLAB-data, NIfTI, Analyze 7.5, DICOM, Interfile, MetaImage, and binary data. Analyze requires https://se.mathworks.com/matlabcentral/fileexchange/8797-tools-for-nifti-and-analyze-image[Tools for NIfTI and ANALYZE image] from MathWorks file exchange, NIfTI either image processing toolbox or Tools for NIfTI and ANALYZE image and DICOM support requires image processing toolbox on MATLAB and dicom package on Octave (untested on Octave). 
+
+Binary data can be of any type, but if binary data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the binary data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. If the header is at the end of the file, using a negative value will ignore the last __n__ bytes.
 
 The data is saved in the `options` structure, either in `SinM` (sinogram data) or `coincidences` (raw data).
 
-Raw data can be of any type, but if raw data other than int32 is used, then it has to be specified. E.g. `options = loadMeasurementData(options,'uint16')` loads 16-bit unsigned integer data. If the raw data has a header of __n__ bytes, it can be skipped by specifying the number of bytes (e.g. `options = loadMeasurementData(options,'uint16', n)`. If the header is at the end of the file, using a negative value will ignore the last __n__ bytes. The data is saved in the `options` structure. 
-
-Raw data can only be used with MATLAB-data.
+Raw data can only be used with MATLAB-data (mat-file).
 
 DICOM data currently supports only 2D slices.
 
