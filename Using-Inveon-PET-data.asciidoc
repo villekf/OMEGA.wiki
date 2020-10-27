@@ -26,7 +26,7 @@ If `options.randoms_correction` is set to true, then the delayed coincidences wi
 
 When using scatter correction, you can use the provided scn-files when prompted for the scatter data. Scatter data will be prompted FIRST, if you have it enabled.
 
-In static cases, the dynamic sinograms are summed together. However, if dynamic reconstruction are performed, then the number of time steps need to be same as in the sinograms (28) or less. Raw list-mode data is NOT affected by this; it can have any number of time steps.
+If you are using the provided SINOGRAM (.scn) file instead of the list-mode file, in static cases the dynamic sinograms are summed together. However, if dynamic reconstruction is performed, then the number of time steps needs to be same as in the sinogram (28) or less. If you create your own sinogram or raw data from the list-mode file, you can specify any number of time steps.
 
 Normalization is included if `options.normalization_correction = true`. In order to use the provided .nrm-file then you should set `options.use_user_normalization = true`. The user will then be prompted for the normalization file (.nrm) either during sinogram creation (if `options.corrections_during_reconstruction = false`) or right before image reconstruction is initiated. If `options.use_user_normalization = false`, then OMEGA will attempt to find user-created normalization (.mat) file, i.e. normalization file created by OMEGA.
 
