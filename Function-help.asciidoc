@@ -545,7 +545,7 @@ Computes the indices of the current subset type.
 
 # https://github.com/villekf/OMEGA/blob/master/source/get_coordinates.m[get_coordinates.m]
 
-Outputs the coordinates for the current method. Raw list-mode uses raw detector coordinates, sinogram data the sinogram coordinates.
+Outputs the coordinates for the current method. Raw data uses raw detector coordinates, sinogram data the sinogram coordinates.
 
 ## https://github.com/villekf/OMEGA/blob/master/source/detector_coordinates.m[detector_coordinates.m]
 
