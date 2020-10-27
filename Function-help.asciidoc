@@ -236,7 +236,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Precompute the observation/system matrix (precompute_obs_matrix)** = Experimental feature. Setting to true computes the entire system matrix on one go and will most likely require a significant amount of memory (most likely over 100 GB). Supports only MLEM reconstruction. If set to false, then the system matrix is calculated on-the-fly (recommended).
 
-**Only reconstructions (only_reconstruction)** = Setting to true skips all other steps except the reconstruction phase. Precompute step is also skipped even if set to true. All necessary data is loaded from the previously computed mat-files. This step also overwrites ´only_sinos`.
+**Only reconstructions (only_reconstruction)** = Setting to true skips all other steps except the reconstruction phase. Precompute step is also skipped even if set to true. All necessary data is loaded from the previously computed mat-files. This step also overwrites `only_sinos`.
 
 **How many pixels a LOR traverses (precompute_lor)** = When true, this option changes the reconstruction process quite radically. First, it requires its own precompute phase. Secondly, it affects greatly on how the system matrix is formed. With this option set to true, the number of pixels each LOR traverses is determined beforehand. For implementation 1 this allows for more efficient memory management, while with other methods the computational speed is enhanced (more for raw data). This step is HIGHLY recommended if you use implementation 1. Improved Siddon’s algorithm with more than 1 ray is not supported when this is true.
 
