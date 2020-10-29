@@ -29,9 +29,11 @@ Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not
 
 ### C++ Compiler
 
-You need a C++11 compiler to compile the necessary MEX-files on MATLAB. For a list of supported compilers for each version of MATLAB, see https://www.mathworks.com/support/requirements/previous-releases.html[here]. On Octave the built-in compiler is sufficient.
+You need a C++11 compiler to compile the necessary MEX-files on MATLAB. For a list of supported compilers for each version of MATLAB, see https://www.mathworks.com/support/requirements/previous-releases.html[here]. On Octave the built-in compiler is sufficient (implementation 2 is not supported).
 
 On MATLAB, however, https://visualstudio.microsoft.com/downloads/[Visual Studio] is highly recommended. Depending on your MATLAB version, you might need an https://visualstudio.microsoft.com/vs/older-downloads/[older version]. To configure the C&#43;&#43; MEX-compiler you can use the command `mex -setup C++` which will show the currently selected compiler, list all available compilers and show the necessary commands to switch the compiler. 
+
+MATLAB allows the use of https://se.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler[MinGW++], but when using this compiler ArrayFire (implementation 2) will not work unless ArrayFire is built from the source with MinGW.
 
 ### OpenCL
 
