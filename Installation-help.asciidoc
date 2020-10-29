@@ -43,7 +43,9 @@ For AMD CPUs you should first install the https://github.com/GPUOpen-LibrariesAn
 
 ### ArrayFire
 
-On Windows simply download the Windows binary from https://arrayfire.com/download/[ArrayFire] and install it.
+You should install the https://www.microsoft.com/en-in/download/details.aspx?id=48145[Visual Studio 2015 (x64) runtime libraries] first.
+
+On Windows simply download the Windows binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Windows see http://arrayfire.org/docs/installing.htm#Windows[here].
 
 The above, however, only works when using MATLAB. If you wish to use ArrayFire on Octave, you need to download the ArrayFire https://github.com/arrayfire/arrayfire/archive/master.zip[source] and manually build it with http://mingw-w64.org/[MinGW-w64]. That, however, is rather difficult as the CMake files assume Visual Studio and you have to manually edit them accordingly.
 
@@ -99,7 +101,9 @@ A useful, but not necessary, package is https://github.com/Oblomov/clinfo[clinfo
 
 ### ArrayFire
 
-Simply download the Linux binary from https://arrayfire.com/download/[ArrayFire] and install it. Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-Linux[build from source]. Note, however, that if you are using the official binary that you should install it to the default location in `/opt` and secondly that you should rename all the `libforge` files in `/opt/arrayfire/lib64` to something else (e.g. `libforge.so.old`). Alternatively, you can use a "http://arrayfire.s3.amazonaws.com/3.6.2/ArrayFire-no-gl-v3.6.2_Linux_x86_64.sh[no-GL]" version, but it is an older version that should, nevertheless, work. If you are building ArrayFire from source, it is recommended to disable Forge (set `AF_BUILD_FORGE` to `OFF`).
+Simply download the Linux binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Linux see http://arrayfire.org/docs/installing.htm#Linux[here].
+
+Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-Linux[build from source]. Note, however, that if you are using the official binary that you should install it to the default location in `/opt` and secondly that you should rename all the `libforge` files in `/opt/arrayfire/lib64` to something else (e.g. `libforge.so.old`). Alternatively, you can use a "http://arrayfire.s3.amazonaws.com/3.6.2/ArrayFire-no-gl-v3.6.2_Linux_x86_64.sh[no-GL]" version, but it is an older version that should, nevertheless, work. If you are building ArrayFire from source, it is recommended to disable Forge (set `AF_BUILD_FORGE` to `OFF`).
 
 ### OMEGA
 
@@ -141,7 +145,9 @@ OpenCL should already be included with your Mac installation.
 
 ### ArrayFire
 
-Simply download the Mac binary from https://arrayfire.com/download/[ArrayFire] and install it. Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-OSX[build from source].
+Simply download the Mac binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Mac see http://arrayfire.org/docs/installing.htm#macOS[here].
+
+Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-OSX[build from source].
 
 ### OMEGA
 
