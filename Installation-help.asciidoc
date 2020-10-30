@@ -157,7 +157,7 @@ Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not
 
 ### C++ Compiler
 
-It is recommended to install and use Xcode from the Mac app store.
+You should install https://apps.apple.com/us/app/xcode/id497799835?mt=12[Xcode] from the app store.
 
 ### OpenCL
 
