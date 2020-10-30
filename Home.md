@@ -1,6 +1,6 @@
 Welcome to the OMEGA wiki! This wiki is under construction and will get more documentation as the time goes on.
 
-The same documentation can be found in HTML format in the doc-folder and can be viewed in MATLAB documentation under the "Supplemental software" label.
+The same documentation can be found in HTML format in the doc-folder and can be viewed in MATLAB documentation under the "Supplemental software" label. You can also manually view it by opening [contents.html](https://github.com/villekf/OMEGA/blob/master/doc/contents.html).
 
 # Help contents
 
