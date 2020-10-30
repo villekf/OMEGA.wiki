@@ -119,7 +119,7 @@ Download either a release version from https://github.com/villekf/OMEGA/releases
 
 Unless the MATLAB package was used, you need to add the source and mat-files folders to the MATLAB/Octave path (biograph-folder should be added if you intend to use mCT or Vision list-mode data files). In MATLAB you can do this by simply right clicking the folders and selecting "Add to path -> Selected folders" by selecting the OMEGA folder itself and selecting "Add to path -> Selected folders and subfolders". Alternatively, if you are using for example Octave, you can add the paths with `addpath('/path/to/OMEGA/source')` and `addpath('/path/to/OMEGA/mat-files')` or simply with `addpath(genpath('/path/to/OMEGA/'))`. On MATLAB you can also add these folders to the list of folders in "Set path".
 
-In case you have trouble compiling the mex-files, you can also try using the precompiled files on the [releases](https://github.com/villekf/OMEGA/releases) page (MATLAB only).
+In case you have trouble compiling the mex-files, you can also try using the precompiled files on the https://github.com/villekf/OMEGA/releases[releases] page (MATLAB only).
 
 If you are using MATLAB R2017b or EARLIER, you will most likely encounter problems when running the mex-files. You can try one of solutions presented https://www.mathworks.com/matlabcentral/answers/329796-issue-with-libstdc-so-6[here]. In short there are mainly two possibilities:
 
