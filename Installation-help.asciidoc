@@ -89,7 +89,7 @@ Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not
 
 ### C++ Compiler
 
-A C&#43;&#43; compiler should already be included, but GCC/G&#43;&#43; is recommended. Any version 4.7 or up should be sufficient. It is recommended to use the G&#43;&#43; version supported by your MATLAB version whenever possible, though newer versions should work almost all the time. The only exception is MATLAB R2017b and earlier using G++ 5.1 or newer, as that will most likely lead to errors. See https://github.com/villekf/OMEGA/wiki/Installation-help#omega-2[OMEGA section] for more details.
+A C&#43;&#43; compiler should already be included, but GCC/G&#43;&#43; is recommended. Any version 4.7 or up should be sufficient. It is recommended to use the G&#43;&#43; version supported by your MATLAB version whenever possible, though newer versions should work almost all the time. The only exception is MATLAB R2017b and earlier using G++ 5.1 or newer, as that will most likely lead to errors. See https://github.com/villekf/OMEGA/wiki/Installation-help#omega-1[OMEGA section] below for more details. List of supported compilers is available https://www.mathworks.com/support/requirements/previous-releases.html[here].
 
 Octave should be fine in all cases.
 
