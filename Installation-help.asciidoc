@@ -25,7 +25,7 @@ after which you need to load the statistics package
 
 `pkg load statistics`
 
-Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used without the toolbox.
+Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
 ### C++ Compiler
 
@@ -85,7 +85,7 @@ after which you need to load the statistics package
 
 `pkg load statistics`
 
-Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used without the toolbox.
+Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
 ### C++ Compiler
 
@@ -157,7 +157,7 @@ after which you need to load the statistics package
 
 `pkg load statistics`
 
-Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used without the toolbox.
+Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
 ### C++ Compiler
 
