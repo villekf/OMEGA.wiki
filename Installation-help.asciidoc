@@ -111,9 +111,9 @@ A useful, but not necessary, program is https://github.com/Oblomov/clinfo[clinfo
 
 ### ArrayFire
 
-Simply download the Linux binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Linux see http://arrayfire.org/docs/installing.htm#Linux[here].
+Simply download the Linux binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Linux see http://arrayfire.org/docs/installing.htm#Linux[here]. Note, however, that, if you are using the official binary, you should install it to the default location in `/opt` and secondly that you should rename, or simply delete if you are not using ArrayFire's graphic features (not used in OMEGA), all the `libforge` files in `/opt/arrayfire/lib64` to something else (e.g. `libforge.so.old`). Alternatively, you can use a "http://arrayfire.s3.amazonaws.com/3.6.2/ArrayFire-no-gl-v3.6.2_Linux_x86_64.sh[no-GL]" version, but it is an older version that should, nevertheless, work. Leaving the `libforge.so` files with their original names will most likely lead to crashes as of AF 3.7.2 and earlier (except the no-gl versions).
 
-Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-Linux[build from source]. Note, however, that if you are using the official binary that you should install it to the default location in `/opt` and secondly that you should rename all the `libforge` files in `/opt/arrayfire/lib64` to something else (e.g. `libforge.so.old`). Alternatively, you can use a "http://arrayfire.s3.amazonaws.com/3.6.2/ArrayFire-no-gl-v3.6.2_Linux_x86_64.sh[no-GL]" version, but it is an older version that should, nevertheless, work. If you are building ArrayFire from source, it is recommended to disable Forge (set `AF_BUILD_FORGE` to `OFF`).
+Alternatively, you can https://github.com/arrayfire/arrayfire/wiki/Build-Instructions-for-Linux[build from source]. If you are building ArrayFire from source, it is recommended to disable Forge (set `AF_BUILD_FORGE` to `OFF`), otherwise you might get unstable behavior.
 
 ### OMEGA
 
