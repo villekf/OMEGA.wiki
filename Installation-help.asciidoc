@@ -131,7 +131,7 @@ e.g. `sudo mv /path/to/MATLAB/sys/os/glnxa64/libstdc&#43;&#43;.so.6 /path/to/MAT
 
 ## Mac
 
-NOTE: Mac build of OMEGA hasn't been tested so far.
+NOTE: Mac build of OMEGA hasn't been tested so far. Compilation has been tested on MATLAB ONLY.
 
 ### MATLAB
 
@@ -157,11 +157,15 @@ Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not
 
 ### C++ Compiler
 
-You should install https://apps.apple.com/us/app/xcode/id497799835?mt=12[Xcode] from the app store.
+You should install https://apps.apple.com/us/app/xcode/id497799835?mt=12[Xcode] from the app store. Furthermore, if you wish to use implementations 1 and/or 4 with OpenMP (parallel computing) support, you might need to install OpenMP. This is most easily achieved with Homebrew:
+
+`brew install libomp`
+
+On MATLAB, you do not need to do any changes. On Octave, you need to make sure that both the library and header (`omp.h`) can be found on path. This might also be the case on MATLAB if the header is installed in non-standard location. If OpenMP support could NOT be applied, you should see a warning message(s) of the like `...built WITHOUT OpenMP (parallel) support.` 
 
 ### OpenCL
 
-OpenCL should already be included with your Mac installation.
+OpenCL should already be included with your Mac installation. If running OpenCL functions fails, make sure that `/System/Library/Frameworks/OpenCL.framework` is included in the library path.
 
 ### ArrayFire
 
