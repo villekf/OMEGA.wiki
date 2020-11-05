@@ -107,7 +107,7 @@ If you have Intel GPU/CPU, you can use the https://software.intel.com/content/ww
 
 Alternatively, and especially when using AMD CPUs, http://portablecl.org/docs/html/install.html[POCL] is recommended (http://portablecl.org/download.html[download]). Note that if you use the default installation path, you need to move `/usr/local/etc/OpenCL/vendors/pocl.icd` to `/etc/OpenCL/vendors/`.
 
-A useful, but not necessary, package is https://github.com/Oblomov/clinfo[clinfo] that should be available as a package (e.g. `sudo apt-get install clinfo`). clinfo displays all the available OpenCL platforms, the devices available and various other features. A short list of OpenCL platforms and devices can be obtained in OMEGA with the `OpenCL_device_info()` function.
+A useful, but not necessary, program is https://github.com/Oblomov/clinfo[clinfo] that should be available as a package (e.g. `sudo apt-get install clinfo`). clinfo displays all the available OpenCL platforms, the devices available and various other features. A short list of OpenCL platforms and devices can be obtained in OMEGA with the `OpenCL_device_info()` function.
 
 ### ArrayFire
 
