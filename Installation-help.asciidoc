@@ -63,6 +63,8 @@ In case you have trouble compiling the mex-files, you can also try using the pre
 
 ## Linux
 
+This section specifies the necessary installation information when using OMEGA on Linux distributions.
+
 ### MATLAB
 
 Simply download and install MATLAB for Linux. Any version from 2009b and up should work, but the latest version is always recommended. If you are using an older version, however, you should use 64-bit version as 32-bit version is not supported.
@@ -130,6 +132,8 @@ If you are using MATLAB R2017b or EARLIER, you will most likely encounter proble
 e.g. `sudo mv /path/to/MATLAB/sys/os/glnxa64/libstdc&#43;&#43;.so.6 /path/to/MATLAB/sys/os/glnxa64/libstdc++.so.6.old`
 
 ## Mac
+
+This section specifies the necessary installation information when using OMEGA on MacOS.
 
 NOTE: Mac build of OMEGA hasn't been tested so far. Compilation has been tested on MATLAB ONLY.
 
