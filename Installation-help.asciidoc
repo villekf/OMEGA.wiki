@@ -3,6 +3,13 @@
 
 # Installation help
 
+The general steps to install OMEGA are as follows:
+
+. Install a C++-compiler if one is not already installed
+. (Optional) Install OpenCL, ArrayFire, ROOT, drivers/runtimes, OpenMP and/or CUDA
+. Obtain OMEGA and add the necessary folders to the MATLAB/Octave path
+. Run `install_mex` in MATLAB or Octave
+
 ## Windows
 
 This section specifies the necessary installation information when using OMEGA on Windows.
