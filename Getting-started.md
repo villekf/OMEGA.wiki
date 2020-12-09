@@ -32,7 +32,7 @@ For recommendations and things to watch out, see [Useful information](https://gi
 
 ## Contact
 
-Currently it is recommended to ask questions in GitHub [https://github.com/villekf/OMEGA/discussions](discussions).
+Currently it is recommended to ask questions in GitHub [discussions](https://github.com/villekf/OMEGA/discussions).
 
 However, if you prefer using e-mail for contact, use the following address:
 
