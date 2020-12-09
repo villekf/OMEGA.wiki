@@ -32,6 +32,8 @@ For recommendations and things to watch out, see [Useful information](https://gi
 
 ## Contact
 
-If you prefer using e-mail for contact, use the following address:
+Currently it is recommended to ask questions in GitHub [https://github.com/villekf/OMEGA/discussions](discussions).
+
+However, if you prefer using e-mail for contact, use the following address:
 
 ![Contact](https://github.com/villekf/OMEGA/blob/master/doc/contact.png)
