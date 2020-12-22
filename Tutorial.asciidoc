@@ -2,7 +2,7 @@
 
 Two tutorials are presented, a simple one using `https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m[gate_main_simple.m]` and a more advanced one utilizing `https://github.com/villekf/OMEGA/blob/master/gate_main.m[gate_main.m]`. For non-GATE data (`main_PET.m`) the flow is similar except there are no GATE specific features. When using `https://github.com/villekf/OMEGA/blob/master/main_PET.m[main_PET.m]` or `https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m[Inveon_PET_main.m]`, `https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m[Biograph_mCT_main.m]`, `https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m[Biograph_Vision_main.m]` without GATE data, the user will be prompted for the input data.
 
-Both files are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L308[308/310] in `gate_main_simple.m`). However, if you use different device than the one in the example, you need to modify at least device/sinogram specific settings accordingly.
+Both files (`gate_main_simple.m` and `gate_main.m`) are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L308[308/310] in `gate_main_simple.m`). However, if you use different device than the one in the example, you need to modify at least device/sinogram specific settings accordingly.
 
 Ready-made simulated GATE data can be found from (both ASCII and ROOT format):
 
@@ -10,7 +10,7 @@ For reconstruction purposes, ready-made example raw data and sinograms can be fo
 
 # Basic example
 
-Below is an explanation on what the different parameters actually do in `gate_main_simple.m`. Once you have set all the necessary parameters (this is not necessary when using the demo data from above) simply run the file. The reconstructed images are found in `f_osem` matrix (`gate_main_simple.m` only).
+Below is an explanation on what the different parameters actually do in `gate_main_simple.m`. Once you have set all the necessary parameters (when using the demo data from above, simply modify the https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L308[input data path]) simply run the file. The reconstructed images are found in `f_osem` matrix (`gate_main_simple.m` only).
 
 ## Set up
 
@@ -130,7 +130,7 @@ If you want to export the reconstructed image, you can use https://github.com/vi
 
 # Advanced example
 
-This is based on `gate_main.m`. The process is identical to that of the simple version, except that the non-simple one gives more possibilities for user adjustments. Below is an explanation on what the different parameters present in all the other main-files except for the simple case. Once you have set all the necessary parameters (this is not necessary when using the demo data from above) simply run the file. The reconstructed images are found in `pz` cell matrix, where each cell represents each algorithm/prior. See `visualize_pet.m` for the order of the algorithms. The last cell element contains various variables that were set for the reconstruction (such as number of iterations, subsets, regularization parameters, etc.).
+This is based on `gate_main.m`. The process is identical to that of the simple version, except that the non-simple one gives more possibilities for user adjustments. Below is an explanation on what the different parameters present in all the other main-files except for the simple case. Once you have set all the necessary parameters (again for the demo data, simply modify the https://github.com/villekf/OMEGA/blob/master/gate_main.m#L704[input data path]) simply run the file. The reconstructed images are found in `pz` cell matrix, where each cell represents each algorithm/prior. See `visualize_pet.m` for the order of the algorithms. The last cell element contains various variables that were set for the reconstruction (such as number of iterations, subsets, regularization parameters, etc.).
 
 ## Set up
 
