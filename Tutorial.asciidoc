@@ -10,7 +10,7 @@ For reconstruction purposes, ready-made example raw data and sinograms can be fo
 
 # Basic example
 
-Below is an explanation on what the different parameters actually do. Once you have set all the necessary parameters (this is not necessary when using the demo data from above) simply run the file. The reconstructed images are found in `f_osem` matrix.
+Below is an explanation on what the different parameters actually do in `gate_main_simple.m`. Once you have set all the necessary parameters (this is not necessary when using the demo data from above) simply run the file. The reconstructed images are found in `f_osem` matrix (`gate_main_simple.m` only).
 
 ## Set up
 
