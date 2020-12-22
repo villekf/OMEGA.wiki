@@ -4,7 +4,7 @@ Two tutorials are presented, a simple one using `https://github.com/villekf/OMEG
 
 Both files (`gate_main_simple.m` and `gate_main.m`) are immediately ready to use, once the GATE data has been obtained. Only the path to search for the data needs to be changed (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L308[308/310] in `gate_main_simple.m` and line https://github.com/villekf/OMEGA/blob/master/gate_main.m#L704[704/706] in `gate_main.m`). However, if you use different device than the one in the example, you need to modify at least device/sinogram specific settings accordingly.
 
-Ready-made simulated GATE data can be found from (both ASCII and ROOT format):
+Ready-made simulated GATE data can be found from (both ASCII and ROOT format): https://doi.org/10.5281/zenodo.3526859
 
 For reconstruction purposes, ready-made example raw data and sinograms can be found from: https://doi.org/10.5281/zenodo.3522199[https://doi.org/10.5281/zenodo.3522199]
 
