@@ -1,8 +1,8 @@
+:toc:
+
 This page details on how to separately compute the forward (_Ax_) and/or backward projections (_A_^T _y_) when using OMEGA.
 
 # Computing the forward and/or backward projections
-
-:toc:
 
 When you are manually computing the forward and/or backward projections, it is recommended to use the https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m[`forward_backward_projections_example.m`] and modify it according to your specifications.
 
