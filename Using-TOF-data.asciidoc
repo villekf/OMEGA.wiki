@@ -34,3 +34,7 @@ When using GATE data, the actual temporal resolution will most likely differ fro
 Any PET data with TOF can be used. TOF is assumed to be the fourth dimension of the matrix (potential time steps are assumed to be the fifth dimension). All values except for `options.TOF_noise_FWHM` need to be filled.
 
 Biograph mCT and Vision allow for automatic extraction of TOF data. However, currently only the default number of bins (13 for mCT and 33 for Vision) are available.
+
+## TOF integration points
+
+By default, the trapezoidal integration uses 6 points. However, for small TOF FWHM values this might not be accurate enough for accurate reconstruction. For implementation 4 this can be modified by changing the value of `TRAPZ_BINS` in https://github.com/villekf/OMEGA/blob/master/source/projector_functions.h[projector_functions.h]. For implementation 2 (OpenCL), modify `TRAPZ_BINS` with the desired number of bins in https://github.com/villekf/OMEGA/blob/master/source/general_opencl_functions.h[general_opencl_functions.h]. For CUDA the file is https://github.com/villekf/OMEGA/blob/master/source/general_cuda_functions.cuh[general_cuda_functions.cuh]. Implementation 4 requires recompilation before the changes take effect (run `install_mex` again). Implementation 2 does not require anything else except re-running the reconstruction.
