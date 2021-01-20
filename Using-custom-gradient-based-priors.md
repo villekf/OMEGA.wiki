@@ -11,3 +11,7 @@ The [custom_prior_prepass](https://github.com/villekf/OMEGA/blob/master/source/c
 The last section contains the actual custom prior reconstruction phase. The provided example computes the MRP-reconstruction as a custom prior in the one-step-late OSEM algorithm. Though the custom prior can be used in OSL-MLEM, BSREM, MBSREM, ROSEM-MAP, RBI-MAP and OSL-COSEM as well. PSF reconstruction and deblurring can be applied as well.
 
 Your prior needs to be gradient-based and possible to compute without any need for the modification of forward and/or backward projections. It should be simply possible to include the gradient of the prior straight to the MAP-algorithms. The strength of the regularization parameter can be set after the properties for non-local means (look for `Custom prior properties`).
+
+## Issues
+
+Implementation 2 may not work optimally for all algorithms as testing has been limited so far. MBSREM/COSEM-OSL, for example, may not produce same results on implementation 2 as with implementation 1. Currently, implementation 1 is recommended for custom prior computations when using algorithm other than OSEM-OSL.
