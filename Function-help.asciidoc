@@ -7,11 +7,11 @@ Below is an explanation on what the various main-files and major functions do an
 
 This file contains all the device, sinogram, GATE output data and reconstruction properties. This also corresponds to the named main-files (e.g. `Inveon_PET_main.m`) with the exception that they allow also list-mode data to be loaded.
 
-## MACHINE PROPERTIES
+## SCANNER PROPERTIES
 
 The first section contains the device parameters and is included in both files. These include (name in parenthesis is the MATLAB variable name):
 
-**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your machine on each (transaxial) ring. If you have cylindrical PET geometry, then this should be the number of R-sectors/modules per ring. For ECAT it is the number of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
+**Blocks per ring (blocks_per_ring)** = This is the number of "blocks" in your scanner on each (transaxial) ring. If you have cylindrical PET geometry, then this should be the number of R-sectors/modules per ring. For ECAT it is the number of blocks/R-sectors. If you need more help, see the included example (# R E P E A T R S E C T O R).
 
 **Linear multiply (linear_multip)** = The axial repeat number in GATE. See the example on how this compares with the GATE macros (# R E P E A T M O D U L E). For non-GATE it is the number of blocks in axial direction.
 
@@ -25,7 +25,7 @@ The first section contains the device parameters and is included in both files. 
 
 **Crystal pitch z-direction (cr_pz)** = Same as above, but in z-direction.
 
-**Bore diameter (diameter)** = Diameter of the machine bore. I.e. distance between perpendicular crystals.
+**Bore diameter (diameter)** = Diameter of the scanner bore. I.e. distance between perpendicular crystals.
 
 **Transaxial field-of-view (FOVa_x)** = Transaxial field-of-view (x-direction), i.e. the reconstructed image location.
 
@@ -44,7 +44,7 @@ determined as in the example.
 
 **Total number of detectors (detectors)** = Can be automatically determined.
 
-**Machine name** = The name of your machine. Used for naming purposes.
+**Machine name** = The name of your scanner. Used for naming purposes.
 
 ## GATE SPECIFIC SETTINGS
 
@@ -137,7 +137,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Number of sinograms used in reconstruction (NSinos)** = Less sinograms can be used in the reconstruction process itself (e.g. only parallel LORs). This is an experimental feature. Only the N first sinograms can be used, e.g. you can't pick only 100 last sinograms, but you can pick the first 100.
 
-**Distance side (ndist_side)** = When Ndist value is even, then one extra view has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value. This varies from device to device. If you compare the sinogram produced by OMEGA to the machine generated one and see a slight shift, then this parameter is most likely incorrect.
+**Distance side (ndist_side)** = When Ndist value is even, then one extra view has to be taken either from the "negative" or "positive" side. With this you can specify whether this is from the "negative" (+1) or "positive" (-1). If you are unsure what value to use, use the default value. This varies from device to device. If you compare the sinogram produced by OMEGA to the scanner generated one and see a slight shift, then this parameter is most likely incorrect.
 
 **Increasing sinogram sampling (sampling)** = The first dimension of the sinogram (views) can be increased with this value. For example setting sampling to 2, would double the size of the first dimension. The extra values are interpolated (see below). This can be used to prevent aliasing artifacts. Value should be either 1 or divisible by two.
 
@@ -170,7 +170,7 @@ NOTE: Source coordinates obtained from LMF data can be unreliable.
 
 **Subtract scatter data (subtract_scatter)** = If true, then the scatter data are subtracted from the sinogram/raw data or the forward projection, depending on whether the corrections are applied before reconstruction or during it. If false, the scatter data is instead multiplied with the sinogram/raw data or the system matrix elements. The multiplication case can be considered as the scatter data included in the system matrix itself as a diagonal matrix, where the input scatter data is placed on the diagonal.
 
-**Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one machine. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
+**Attenuation correction (attenuation_correction)** = If true, performs attenuation correction during the reconstruction. You need attenuation images scaled to 511 keV for this. CT images can be scaled with the function `attenuationCT_to_511` provided with OMEGA. DICOM CT images might automatically scale with `create_atten_matrix_CT`, but currently it has been tested only with one scanner. `attenuation122_to_511` can be used to scale 122 keV blank/transmission data to 511 keV, i.e. GE-68 attenuation measurement.
 
 **CT UMAP attenuation (CT_attenuation)** = INVEON ONLY! If set to true, uses the Inveon AW UMAP-files for the attenuation.
 
@@ -497,7 +497,7 @@ The main reconstruction file. Handles all the reconstruction implementations for
 
 # https://github.com/villekf/OMEGA/blob/master/source/forward_backward_projections.cpp[forward_backward_projections_example.m]
 
-This file is very similar to the `gate_main.m` and `main_PET.m`. However, it lacks the possibility for data load (has to be done with one of the other files). Included blocks are MACHINE PROPERTIES, IMAGE PROPERTIES, RAW DATA PROPERTIES, SINOGRAM PROPERTIES, CORRECTIONS, DYNAMIC IMAGING PROPERTIES, MIC PROPERTIES and RECONSTRUCTION PROPERTIES. The last one lacks any reconstruction algorithm related settings. The example shows how to compute OSEM estimates by using the forward and backward projections.
+This file is very similar to the `gate_main.m` and `main_PET.m`. However, it lacks the possibility for data load (has to be done with one of the other files). Included blocks are SCANNER PROPERTIES, IMAGE PROPERTIES, RAW DATA PROPERTIES, SINOGRAM PROPERTIES, CORRECTIONS, DYNAMIC IMAGING PROPERTIES, MIC PROPERTIES and RECONSTRUCTION PROPERTIES. The last one lacks any reconstruction algorithm related settings. The example shows how to compute OSEM estimates by using the forward and backward projections.
 
 Forward projection is essentially _y_ = _Ax_, where _y_ are the measurements (e.g. sinogram), _A_ the system matrix and _x_ the current estimate. Backprojection is then essentially _x_ = _A^T^z_, where _z_ is user input vector. In the case of MLEM, _z_ would be _z_ = _y_/(_Ax_).
 
@@ -673,7 +673,7 @@ Convert CT/HU values to 511 keV attenuation coefficients (i.e. convert CT images
 
 ## https://github.com/villekf/OMEGA/blob/master/source/create_atten_matrix_CT.m[create_atten_matrix_CT.m]
 
-Experimental file that automatically loads CT DICOM images and converts them to 511 keV attenuation coefficients. Tested only with one PET/CT machine.
+Experimental file that automatically loads CT DICOM images and converts them to 511 keV attenuation coefficients. Tested only with one PET/CT scanner.
 
 ## https://github.com/villekf/OMEGA/blob/master/source/siddon_atten.m[siddon_atten.m]
 
