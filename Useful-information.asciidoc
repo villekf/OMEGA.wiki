@@ -50,11 +50,11 @@ For the number of iterations, subsets, subset type, regularization parameters, e
 
 ## Data load
 
-Large machines can require quite significant amount of memory when loading the GATE/list-mode data. For example, the Biograph mCT or Vision machines can use over 20 GB of memory. As such, it is recommended to have at least 24 GB of memory when loading data from larger machines, though with sufficient swap file size less should be sufficient though it can have significant impact on speed.
+Large scanners can require quite significant amount of memory when loading the GATE/list-mode data. For example, the Biograph mCT or Vision scanners can use over 20 GB of memory. As such, it is recommended to have at least 24 GB of memory when loading data from larger scanners, though with sufficient swap file size less should be sufficient though it can have significant impact on speed.
 
 ## Dynamic imaging
 
-Dynamic imaging can be very memory intensive if you have a large amount of time steps. Furthermore, dynamic data load can take significant amount of time depending on the amount of time steps, the machine used, whether raw data is used, and the computer the computations are performed on.
+Dynamic imaging can be very memory intensive if you have a large amount of time steps. Furthermore, dynamic data load can take significant amount of time depending on the amount of time steps, the scanner used, whether raw data is used, and the computer the computations are performed on.
 
 Saving the dynamic examination sinogram data might also fail in Octave due to the lack of support for v.7.3 type of MAT-files.
 
@@ -72,6 +72,6 @@ On large neighborhoods MRP, FMH and L-filter can use significant amounts of memo
 
 As already mentioned above, using implementation 1 with `options.precompute_lor = false` is simply NOT recommended. This is only supported in order to keep feature parity (and because it was the first version that was implemented).
 
-Using the precomputed system matrix (i.e. `options.precompute_obs_matrix = true`) (implementation 1 only) can take over 100GB of memory on normal PET machines. Due to this, it has not been tested and is not recommended for 3D reconstruction.
+Using the precomputed system matrix (i.e. `options.precompute_obs_matrix = true`) (implementation 1 only) can take over 100GB of memory on normal PET scanners. Due to this, it has not been tested and is not recommended for 3D reconstruction.
 
 Errors in MEX-files with implementation 2 might create memory leaks. Closing MATLAB/Octave will clear the allocated memory from the device. It is also possible that errors will cause implementation 2 to become unusable until the software is restarted.
