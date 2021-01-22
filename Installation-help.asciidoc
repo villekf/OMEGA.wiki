@@ -104,6 +104,8 @@ A C&#43;&#43; compiler should already be included, but GCC/G&#43;&#43; is recomm
 
 Octave should be fine in all cases.
 
+On Ubuntu, you can install g++ with e.g. `sudo apt install build-essential`.
+
 ### OpenCL
 
 If you are using any GPU on Linux, it should be sufficient to simply download the OpenCL libraries and headers
