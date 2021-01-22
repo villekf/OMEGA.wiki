@@ -14,13 +14,13 @@ Below is an explanation on what the different parameters actually do in `gate_ma
 
 ## Set up
 
-The most important part of OMEGA is the Machine properties section. This has already been filled for the example case, but here are detailed explanations as to where the values are derived from.
+The most important part of OMEGA is the Scanner properties section. This has already been filled for the example case, but here are detailed explanations as to where the values are derived from.
 
 **Blocks per ring**
 
 In the GATE macro `https://github.com/villekf/OMEGA/blob/master/exampleGATE/camera.mac#L64[camera.mac]` this is found from line 64. I.e. it is the ring/R-sector repeater. The R-sector in this case contains all the blocks/buckets in the axial direction and is repeated radially along the ring. Inside these R-sectors are the modules that are the individual blocks/buckets.
 
-For non-GATE data, this should be the number of blocks/buckets the machine has transaxially. This multiplied with the below crystals per block should equal the total number of detectors on one ring (transaxially).
+For non-GATE data, this should be the number of blocks/buckets the scanner has transaxially. This multiplied with the below crystals per block should equal the total number of detectors on one ring (transaxially).
 
 **Linear multiply**
 
@@ -62,7 +62,7 @@ Same as above, but for axial (z) direction. Has been selected to be slightly sma
 
 **Machine name**
 
-Simply the name for your machine. Used only to name the saved mat-files.
+Simply the name for your scanner. Used only to name the saved mat-files.
 
 ## Loading GATE data
 
@@ -106,7 +106,7 @@ On Windows, specify the folder for the GATE data on line https://github.com/vill
 
 ## Other options
 
-The name (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L301[301]) is used for naming purposes only. I.e. sinograms are saved for specific examination and machine.
+The name (line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L301[301]) is used for naming purposes only. I.e. sinograms are saved for specific examination and scanner.
 
 Only sinograms can be computed by setting line https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m#L316[316] to true and running the file. This loads the GATE data and then forms the sinograms, but does not continue to image reconstruction.
 
