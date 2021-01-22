@@ -148,7 +148,7 @@ If you are using MATLAB R2017b or EARLIER, you will most likely encounter proble
 3) Rename the libstdc&#43;&#43;.so.6 file that ships with MATLAB, located in `/path/to/MATLAB/sys/os/glnxa64/`
 e.g. `sudo mv /path/to/MATLAB/sys/os/glnxa64/libstdc&#43;&#43;.so.6 /path/to/MATLAB/sys/os/glnxa64/libstdc++.so.6.old`. 
 
-When importing ROOT data, you might run into errors (the crashes can be fixed by running MATLAB with `matlab -nojvm`, however, errors can still occur after this). These errors can be fixed by similar methods as above: 
+When importing ROOT data, you might run into errors (the crashes with R2018a and earlier can be fixed by running MATLAB with `matlab -nojvm`, however, errors can still occur after this). These errors can be fixed by similar methods as above: 
 
 1) Locate the ROOT version of libtbb.so.2 and create an alias in .bashrc for MATLAB to use this one, for example:
 `alias matlab='LD_PRELOAD=/opt/root/lib/libtbb.so.2 /path/to/MATLAB/bin/matlab -desktop'`. Or simply run MATLAB with the same `LD_PRELOAD`.
