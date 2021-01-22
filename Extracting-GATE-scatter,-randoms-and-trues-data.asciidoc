@@ -3,7 +3,7 @@
 
 == Introduction
 
-OMEGA allows the import of http://www.opengatecollaboration.org/[GATE] scatter, randoms and trues data into MATLAB either in the raw data format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components (trues, scatter and randoms) are stored separately along with the actual coincidence (prompts) data. The import can be done either by using `gate_main_m`, `gate_main_simple.m`, or any machine specific main-file. `gate_main_simple.m` supports only OSEM reconstruction. If you need only the data import, `gate_main_simple.m` is recommended for better readability.
+OMEGA allows the import of http://www.opengatecollaboration.org/[GATE] scatter, randoms and trues data into MATLAB either in the raw data format, as a sinogram or as a "true" image depicting the number of counts emanating from each coordinate (this is converted into same pixel resolution as the reconstructed image). All three components (trues, scatter and randoms) are stored separately along with the actual coincidence (prompts) data. The import can be done either by using `gate_main_m`, `gate_main_simple.m`, or any scanner specific main-file. `gate_main_simple.m` supports only OSEM reconstruction. If you need only the data import, `gate_main_simple.m` is recommended for better readability.
 
 Randoms are supported by all three formats (ASCII, LMF and ROOT). LMF only supports Compton scattering in the phantom, while ASCII and ROOT support also Compton scattering in the detector, Rayleigh scattering in the phantom and Rayleigh scattering in the detector. You can select any one of these in the main-files (`options.scatter_components`).
 
@@ -19,7 +19,7 @@ For scattered events, it is also possible to select only multiply scattered even
 
 == Usage
 
-First block (MACHINE PROPERTIES) needs to be filled with the parameters corresponding to the machine in question. Components computed from earlier elements (e.g. `det_per_ring`) do not need to be filled (only `gate_main.m`).
+First block (SCANNER PROPERTIES) needs to be filled with the parameters corresponding to the scanner in question. Components computed from earlier elements (e.g. `det_per_ring`) do not need to be filled (only `gate_main.m`).
 
 The second block (titled "GATE SPECIFIC SETTINGS") allows the user to specify which elements to extract by setting the appropriate options-value to true (or 1).
 
@@ -29,7 +29,7 @@ Setting `options.obtain_trues = true` causes automatic extraction of trues. You 
 
 Randoms can be obtained by putting `options.store_randoms = true`. The randoms obtained like this will not be used for randoms correction if it is selected. Both the actual randoms and delayed coincidences (if selected in GATE) can be extracted at the same time and in separate variables.
 
-The "true" image can be optionally stored as well by putting `options.source = true`. This will create a separate mat-file named `machine_name '_Ideal_image_coordinates_' name '_ASCII.mat'`, where `machine_name` is the name of the machine you've specified and `name` the name of the examination you've specified. The last elements of `C` contains the trues (e.g. `C{end}`), `RA` contains randoms and `SC` scatter. Randoms and scatter are stored as singles in the true images.
+The "true" image can be optionally stored as well by putting `options.source = true`. This will create a separate mat-file named `machine_name '_Ideal_image_coordinates_' name '_ASCII.mat'`, where `machine_name` is the name of the scanner you've specified and `name` the name of the examination you've specified. The last elements of `C` contains the trues (e.g. `C{end}`), `RA` contains randoms and `SC` scatter. Randoms and scatter are stored as singles in the true images.
 
 Only ONE of the below output data can be used at a time (e.g. you cannot extract both LMF and ASCII data at the same time).
 
