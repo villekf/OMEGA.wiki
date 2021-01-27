@@ -52,6 +52,10 @@ If you want to obtain a system matrix for your PET system, this page explains ho
 
 This page explains how you can compute the matrix-vector operations _y_ = _Ax_ and _x_ = _A^Tz_, i.e. forward and backprojections (_T_ is the transpose operator). Any input vectors _x_ and _z_ can be used, while the system matrix _A_ is computed by OMEGA. Contrary to the above system matrix extraction, this can be performed completely matrix free.
 
+[Custom detector coordinates and/or list mode reconstruction](https://github.com/villekf/OMEGA/wiki/Custom-detector-coordinates-and-or-list-mode-reconstruction)
+
+This document explains how to perform image reconstruction by using your own input detector coordinates, including detector coordinates obtained from list-mode data. 
+
 [Using custom gradient-based priors](https://github.com/villekf/OMEGA/wiki/Using-custom-gradient-based-priors)
 
 Here you can find tutorial on how to implement your own gradient-based priors with any or all of the OMEGA MAP-algorithms. Any gradient-based priors implemented in MATLAB/Octave can be input into OMEGA and also computed matrix free.
