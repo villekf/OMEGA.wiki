@@ -140,9 +140,11 @@ To build all the necessary mex-files, simply run `install_mex`.
 
 In case you have trouble compiling the mex-files, you can also try using the precompiled files on the https://github.com/villekf/OMEGA/releases[releases] page (MATLAB only).
 
-If you are using MATLAB R2017b or EARLIER, you will most likely encounter problems when running the mex-files. The same can also happen if you use the latest gcc/g++ with MATLAB 2020a or earlier. One alternative is to install the supported compiler of the MATLAB version in use (see https://www.mathworks.com/support/requirements/previous-releases.html[here]) and then re-run `install_mex` (the supported compiler is used if available). Alternatively, you can try one of solutions presented https://www.mathworks.com/matlabcentral/answers/329796-issue-with-libstdc-so-6[here]. In short there are mainly three possibilities:
+#### MATLAB troubleshooting
 
-1) Install the compiler that MATLAB supports. If you are using, for example, Ubuntu 20, you can install older g++ as outlined https://askubuntu.com/questions/1229774/how-to-use-an-older-version-of-gcc[here]. Note that you need to install g++ (e.g. `sudo apt install g++-6`). If you are using R2017b or earlier, see https://askubuntu.com/questions/1036108/install-gcc-4-9-at-ubuntu-18-04[here]. Then simply re-run `install_mex`.
+If you are using MATLAB R2017b or EARLIER, you will most likely encounter problems when running the mex-files. The same can also happen if you use the latest gcc/g++ with MATLAB 2020a or earlier. One alternative is to install the supported compiler of the MATLAB version in use (see https://www.mathworks.com/support/requirements/previous-releases.html[here]) and then re-run `install_mex` (the supported compiler is used if available). Alternatively, you can try one of solutions presented https://www.mathworks.com/matlabcentral/answers/329796-issue-with-libstdc-so-6[here] or try the precompiled mex-files from https://github.com/villekf/OMEGA/releases[releases]. In short there are mainly three possibilities:
+
+1) Install the compiler that MATLAB supports. If you are using, for example, Ubuntu 20, you can install older g&#43;&#43; as outlined https://askubuntu.com/questions/1229774/how-to-use-an-older-version-of-gcc[here]. Note that you need to install g&#43;&#43; (e.g. `sudo apt install g++-6`). If you are using R2017b or earlier, see https://askubuntu.com/questions/1036108/install-gcc-4-9-at-ubuntu-18-04[here]. Then simply re-run `install_mex`.
 
 2) Locate the system version of libstdc&#43;&#43;.so.6 and create an alias in .bashrc for MATLAB to use this one, for example:
 `alias matlab='LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc&#43;&#43;.so.6 /path/to/MATLAB/bin/matlab -desktop'`. Or simply run MATLAB with the same `LD_PRELOAD`.
@@ -150,13 +152,19 @@ If you are using MATLAB R2017b or EARLIER, you will most likely encounter proble
 3) Rename the libstdc&#43;&#43;.so.6 file that ships with MATLAB, located in `/path/to/MATLAB/sys/os/glnxa64/`
 e.g. `sudo mv /path/to/MATLAB/sys/os/glnxa64/libstdc&#43;&#43;.so.6 /path/to/MATLAB/sys/os/glnxa64/libstdc++.so.6.old`. 
 
-When importing ROOT data, you might run into errors (the crashes with R2018b and earlier can be fixed by running MATLAB with `matlab -nojvm`, however, errors can still occur after this). These errors can be fixed by similar methods as above: 
+#### ROOT support
+
+When importing ROOT data, you might run into errors (the crashes with R2018b and earlier can be fixed by running MATLAB with `matlab -nojvm`, however, errors can still occur after this). These occur if you are using ROOT 6.16 or later and are using MATLAB (Octave is unaffected). R2020b (and probably newer ones later) is unaffected. These errors can be fixed by similar methods as above with two additional possibilities: 
 
 1) Locate the ROOT version of libtbb.so.2 and create an alias in .bashrc for MATLAB to use this one, for example:
 `alias matlab='LD_PRELOAD=/opt/root/lib/libtbb.so.2 /path/to/MATLAB/bin/matlab -desktop'`. Or simply run MATLAB with the same `LD_PRELOAD`.
 
 2) Rename the libtbb.so.2 file that ships with MATLAB, located in `/path/to/MATLAB/bin/glnxa64/`
-e.g. `sudo mv /path/to/MATLAB/bin/glnxa64/libtbb.so.2 /path/to/MATLAB/bin/glnxa64/libtbb.so.2.old`. 
+e.g. `sudo mv /path/to/MATLAB/bin/glnxa64/libtbb.so.2 /path/to/MATLAB/bin/glnxa64/libtbb.so.2.old`. This is not recommended if the system is used by other users who use the same MATLAB.
+
+3) Install ROOT 6.14 or earlier.
+
+4) Use Octave for ROOT data import.
 
 ## Mac
 
