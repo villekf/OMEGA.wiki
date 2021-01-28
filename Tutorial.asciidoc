@@ -252,13 +252,19 @@ No inherent TAC or Patlak plotting is available (currently).
 
 For details on TOF, see https://github.com/villekf/OMEGA/wiki/Using-TOF-data[Using TOF data].
 
-## Other options
+## Other options (Misc properties)
 
-Setting the `precompute` option to true, enables precomputation when the `gate_main.m`, `Inveon_PET_main.m` or `main_nongate.m` is run. The precomputation phase includes the computation of the number of voxels that each LOR traverses. This allows for more efficient computation as LORs which are not inside the FOV can be ignored. This is especially true when using raw data. With sinogram data you may not get any benefit from precomputation, depending on the number of views. This is highly recommended when using implementation 1 as without precomputation it is NOT parallelized. With precomputation the memory for the system matrix can be preallocated and, as such, the matrix creation can be parallelized. 
+Setting the `precompute` option to true, enables precomputation when the `gate_main.m`, `Inveon_PET_main.m`, `Biograph_mCT_main.m`, `Biograph_Vision_main.m` or `main_PET.m` is run. The precomputation phase includes the computation of the number of voxels that each LOR traverses. This allows for more efficient computation as LORs which are not inside the FOV can be ignored. This is especially true when using raw data. With sinogram data you may not get any benefit from precomputation, depending on the number of views (precomputed data might actually be slower, especially on Octave). This is *highly* recommended when using implementation 1 as without precomputation it is NOT parallelized. With precomputation the memory for the system matrix can be preallocated and, as such, the matrix creation can be parallelized. To actually use the precomputed data, you need to set `options.precompute_lor = true`.
+
+You can load ONLY GATE/list-mode data by selecting `options.only_sinos = true`. In this case, running the main-file will load only the selected data type and will not perform any reconstructions. Normalization coefficients, however, are computed if they were selected (`options.compute_normalization`). Not applicable to `main_PET.m`.
+
+You can skip ONLY data load by setting `options.no_data_load = true`. All other steps, e.g. normalization coefficient calculations, are performed. Not applicable to `main_PET.m`.
 
 If implementation 1 is used, the entire system matrix (no subsets) can be computed by setting `precompute_obs_matrix`. This will most likely use significant amount of memory, however, as the matrix is output without any reduction to its size. This is the only way to compute MLEM with implementation 1.
 
+You can perform ONLY image reconstruction step by setting `options.only_reconstructions = true`. This, however, requires an earlier measurement data load by OMEGA. The sinogram/raw data file specified by `options.name` and and the type specified by `options.use_machine` are automatically loaded as long as the files exist. For example, you could do a first pass with `options.only_sinos = true` and load GATE/list-mode data. Then you can perform any number of reconstructions with the same data by setting `options.only_reconstructions = true` and skipping the data load phase completely. This simply uses the previously loaded data. You cannot, however, make modifications to the sinogram (and most likely scanner) properties without doing the data load again. Not applicable to `main_PET.m`.
 
+You can disable most of the status messages by setting `options.verbose = false`. They are enabled by default in all main-files.
 
 ## Reconstruction options
 
