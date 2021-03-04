@@ -2,9 +2,9 @@
 
 This page details on how to separately compute the forward (_Ax_) and/or backward projections (_A_^T _y_) when using OMEGA.
 
-# PET data
+# Computing the forward and/or backward projections
 
-## Computing the forward and/or backward projections
+## PET data
 
 When you are manually computing the forward and/or backward projections, it is recommended to use the https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m[`forward_backward_projections_example.m`] and modify it according to your specifications.
 
@@ -70,4 +70,4 @@ where `x`, `y` and `z` are the detector coordinates corresponding to every eleme
 
 When used like this, however, no corrections or PSF are supported. All these operations need to be done manually by the user. An example of this type of reconstruction is presented in https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main_listmode_example.m[`Inveon_PET_main_listmode_example.m`].
 
-# CT data
+## CT data
