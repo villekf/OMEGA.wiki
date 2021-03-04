@@ -26,7 +26,7 @@ Implementation 2 is the recommended method if it is supported and if single prec
 
 Implementation 3 is recommended if you have multiple GPUs and want to compute OSEM/MLEM reconstructions. For single GPU/device case it is recommended to use implementation 2 instead if possible. Implementation 3 is recommended over implementation 4, though the latter (4) uses double precision numbers while the former (3) uses single precision. If you are doing OSEM or MLEM only and want the simplest and fast method, then implementation 3 is recommended. Implementation 3 is also recommended if you can't use implementation 2 (e.g. using MinGW on Windows), but want to utilize GPU(s).
 
-NOTE: Implementation 3 can produce different results when compared to the other implementations when using PSF. This is mostly recognizable in the boundaries.
+NOTE: The device/platform numbers with implementations 2 and 3 can differ, i.e. device 0 on implementation 2 is probably a GPU, but with implementation 3 that might actually be the CPU. Use `ArrayFire_OpenCL_device_info()` to check the device numbers with implementation 2 and `OpenCL_device_info()` when using implementation 3.
 
 Implementation 4 is recommended when implementation 2 is not available and you need more than OSEM and/or MLEM, or, alternatively, if you are not interested or capable of installing the required OpenCL/ArrayFire files.
 
