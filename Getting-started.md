@@ -8,7 +8,9 @@ Whether installed as a package or as a collection of individual files, the `inst
 
 ## Examples
 
-[GATE](http://www.opengatecollaboration.org/) users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE data. For other PET data, the file you should start with is [`main_PET.m`](https://github.com/villekf/OMEGA/blob/master/main_PET.m). For computing the forward and/or backward projections use [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). For custom (gradient-based) priors, use [`custom_prior_test_main.m`](https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m). A more simplified main-file for GATE data (simple OSEM reconstruction) is available in [`gate_main_simple.m`](https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m). Inveon users should use [`Inveon_PET_main.m`](https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m) while Biograph mCT data can be used with [`Biograph_mCT_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m) and Biograph Vision with [`Biograph_Vision_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m).
+### PET data
+
+[GATE](http://www.opengatecollaboration.org/) users should use the [`gate_main.m`](https://github.com/villekf/OMEGA/blob/master/gate_main.m) file to reconstruct GATE PET data. For other PET data, the file you should start with is [`main_PET.m`](https://github.com/villekf/OMEGA/blob/master/main_PET.m). For computing the forward and/or backward projections use [`forward_backward_projections_example.m`](https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m). For custom (gradient-based) priors, use [`custom_prior_test_main.m`](https://github.com/villekf/OMEGA/blob/master/custom_prior_test_main.m). A more simplified main-file for GATE data (simple OSEM reconstruction) is available in [`gate_main_simple.m`](https://github.com/villekf/OMEGA/blob/master/gate_main_simple.m). Inveon users should use [`Inveon_PET_main.m`](https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main.m) while Biograph mCT data can be used with [`Biograph_mCT_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_mCT_main.m) and Biograph Vision with [`Biograph_Vision_main.m`](https://github.com/villekf/OMEGA/blob/master/Biograph_Vision_main.m).
 
 A GATE example with GATE macros is available in [exampleGATE](https://github.com/villekf/OMEGA/tree/master/exampleGATE)-folder. Simply run the GATE macros as a GATE simulation (GATE material database needs to be in the same folder) and then run the gate_main_example-file to reconstruct the data. By default, ASCII data is used in the reconstruction. This example is based on both benchPET and the cylindrical PET example found from https://opengate.readthedocs.io/en/latest/defining_a_system_scanner_ct_pet_spect_optical.html#cylindricalpet
 
@@ -20,13 +22,15 @@ Example MAT-files for non-GATE situation (created from GATE data) can be found f
 
 Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056). The `Inveon_PET_main.m` file can be used automatically for this data.
 
+### CT data
+
 # Help
 
-For a short tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/Tutorial)
+For a short PET tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/Tutorial). For CT imaging, see. 
 
 For help on using the individual main-files or the various functions see [Function help](https://github.com/villekf/OMEGA/wiki/Function-help)
 
-If you want to extract GATE scatter, randoms and/or trues data to MATLAB see [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
+If you want to extract GATE PET scatter, randoms and/or trues data to MATLAB see [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 
 For recommendations and things to watch out, see [Useful information](https://github.com/villekf/OMEGA/wiki/Useful-information)
 
