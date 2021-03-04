@@ -2,7 +2,9 @@
 
 This page details on how to separately compute the forward (_Ax_) and/or backward projections (_A_^T _y_) when using OMEGA.
 
-# Computing the forward and/or backward projections
+# PET data
+
+## Computing the forward and/or backward projections
 
 When you are manually computing the forward and/or backward projections, it is recommended to use the https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m[`forward_backward_projections_example.m`] and modify it according to your specifications.
 
@@ -12,7 +14,7 @@ For the reconstruction, implementations 1, 3 and 4 are supported with 3 recommen
 
 After the initial setup phase, there are two different ways to actually compute `Ax` and `A^Ty`. The first, recommended, method is by using a MATLAB/Octave class that is demonstrated in the initial examples in https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m#L821[`forward_backward_projections_example.m`], the second method is the old one using functions.
 
-## Class based examples
+### Class based examples
 
 First is a class-based exampled computing OSEM/MLEM estimates (line 821) with the use of the special forward and backward projection operators. The major steps needed for class based use is the creation of the class object with `forwardBackwardProject(options)` and the load of the measurement data. Sensitivity image can be obtained from the backprojection. PSF is applied automatically if selected.
 
@@ -44,7 +46,7 @@ NLM (`options = NLMPrepass(options);`).
 
 Furthermore, you can also obtain the (subset of the) system matrix from the same class object. This is demonstrated in the System matrix (OSEM) example between SA-WLS and ATP-WLS.
 
-## Function based examples
+### Function based examples
 
 This is the very last example script in https://github.com/villekf/OMEGA/blob/master/forward_backward_projections_example.m#L1137[`forward_backward_projections_example.m`]. It is no longer recommended to compute the forward and/or backward projections this way.
 
@@ -58,7 +60,7 @@ All selected corrections are applied to the forward and/or backward projections.
 
 The optional PSF deblurring phase can also be performed and an example of that is also included.
 
-## List-mode reconstruction/custom detectors
+### List-mode reconstruction/custom detectors
 
 There is also a "simplified" version of the forward/backward projection class. This simplified version accepts the detector coordinates for each coincidence as well as the FOV size and image size. The input structure is thus:
 
@@ -67,3 +69,5 @@ There is also a "simplified" version of the forward/backward projection class. T
 where `x`, `y` and `z` are the detector coordinates corresponding to every element of the input measurement data (vector or matrix), `Nx/y/z` are the image size in x/y/z-directions, `FOVtr` the FOV size in transaxial direction (length of one side of the square), `axial_fov` the size of the FOV in axial direction, `subsets` is an optional number of subsets (can be omitted), `implementation` the optional implementation that should be used (4 is default, can be omitted) and `platform` the device platform for implementation 3 (default is 0, can be omitted, ignored when implementation 4 is used). Implementations 3 and 4 are currently supported.
 
 When used like this, however, no corrections or PSF are supported. All these operations need to be done manually by the user. An example of this type of reconstruction is presented in https://github.com/villekf/OMEGA/blob/master/Inveon_PET_main_listmode_example.m[`Inveon_PET_main_listmode_example.m`].
+
+# CT data
