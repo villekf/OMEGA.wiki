@@ -6,13 +6,21 @@ This page lists some useful information such as recommendations and possible iss
 
 ## Importing GATE data
 
+### PET data
+
 On Unix systems, it is highly recommended to use ROOT data as it takes less disk space than ASCII or LMF but is also faster to load than ASCII and has more features than LMF. However, do take note of the crashing in MATLAB R2018b and earlier (see https://github.com/villekf/OMEGA/blob/master/README.md[README.md]). 
 
 On Windows systems ASCII is the recommended format. 
 
 LMF format is not recommended but can be used for normal coincidence imaging (i.e. no trues or scatter extraction).
 
+### CT data
+
+Currently only projection images are supported.
+
 ## Using corrections
+
+These apply to PET data only. CT data can use custom scatter correction data though same way as PET data.
 
 When using randoms correction (delayed coincidence window), variance reduction is recommended when performing the corrections during the image reconstruction. 
 
@@ -34,9 +42,11 @@ Implementation 1 should only be used if none of the above cases are valid. This 
 
 NOTE: Implementations 4 and 1 use double precision and, as such, are numerically more accurate than implementations 2 and 3. However, in most cases the differences should be small/insignificant.
 
+If you are computing the forward and/or backward projections (e.g. by using the class object), implementations 3 and 4 are available (PET also supports implementation 1, though that is not recommended). If you use implementation 2 when computing the forward and/or backward projections, it will behave as if implementation 3 is selected (make sure the platform/device number is set for implementation 3). No difference in features exist between the implementations in this mode, but, as before, implementation 4 is double precision while 3 is single.
+
 ## Selecting the projector
 
-For best quality, the recommended projector is the volume of intersection ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative with 2.5D mode being (usually) faster.
+For best quality, the recommended projector is the volume of intersection ray tracer, i.e. `options.projector_type = 3`. Default tube and voxel radius values are recommended. However, this is also the slowest method. Orthogonal distance-based ray tracer is slightly faster alternative with 2.5D mode being (usually) faster. Note that CT does not support orthogonal distance-based ray tracer.
 
 If you want a compromise between speed and quality, then point spread function (PSF) reconstruction (i.e. `options.use_psf = true`) with improved Siddon is recommended. Improved Siddon with PSF is several times faster than orthogonal or volume-based ray tracers.
 
@@ -44,11 +54,13 @@ For pure speed, improved Siddon without PSF is recommended. This, however, can l
 
 ## Image reconstruction parameters
 
-For the number of iterations, subsets, subset type, regularization parameters, etc. I can't give any recommendations. The optimal selections and values depend on the use case and as such it is best to either experiment or follow values in literature. 
+For the number of iterations, subsets, subset type, regularization parameters, etc. I can't give any recommendations. The optimal selections and values depend on the use case and as such it is best to either experiment or follow values in literature. For CT data, random subset sampling is recommended.
 
 # Memory and computational issues
 
 ## Data load
+
+### PET data
 
 Large scanners can require quite significant amount of memory when loading the GATE/list-mode data. For example, the Biograph mCT or Vision scanners can use over 20 GB of memory. As such, it is recommended to have at least 24 GB of memory when loading data from larger scanners, though with sufficient swap file size less should be sufficient though it can have significant impact on speed.
 
@@ -60,11 +72,13 @@ Saving the dynamic examination sinogram data might also fail in Octave due to th
 
 ## TOF
 
+Applies to PET data only.
+
 Using TOF data not only requires more memory, but also takes more disk space when saving the measurement data. While there is no upper limit to the number of TOF bins, it is recommended to keep the bin count in less than 100. Dynamic TOF sinograms require even more space and memory. However, dynamic sinograms do not need extra memory when using GPU as the subsequent time frames are saved in the system memory.
 
 ## Image reconstruction
 
-Implementation 1 is very memory intensive method since it is not a matrix-free method. This is especially true if `options.precompute_lor = false` (this is also the only case where the system matrix computations are NOT done in parallel). Some algorithms with implementation 1 can require much more memory. These include at least MBSREM/MRAMLA. Minimum of 16GB of memory is recommended if using these, but even that might be too little depending on the subset and image size.
+Implementation 1 is very memory intensive method since it is not a matrix-free method. This is especially true if `options.precompute_lor = false` (this is also the only case where the system matrix computations are NOT done in parallel). Some algorithms with implementation 1 can require much more memory. These include at least MBSREM/MRAMLA. Minimum of 16GB of memory is recommended if using these, but even that might be too little depending on the subset and image size. CT data automatically uses precomputed data and this can only be changed with manual editing of the code. 
 
 Due to above, only improved Siddon's algorithm is recommended as the projector. Especially 3D orthogonal distance-based or volume-based ray tracers can take significant amount of memory.
 
