@@ -16,7 +16,7 @@ If you are having trouble installing some of the specific features, see this pag
 
 This page explains the general workings of the toolbox, i.e. how the toolbox actually works. It also explains some of the technical aspects of the toolbox.
 
-[Tutorials](https://github.com/villekf/OMEGA/wiki/Tutorial)
+[PET Tutorials](https://github.com/villekf/OMEGA/wiki/PET-Tutorial)
 
 This page contains a simple tutorial and an advanced example. 
 
@@ -64,9 +64,13 @@ Here you can find tutorial on how to implement your own gradient-based priors wi
 
 This short article explains how to use non-cylindrical scanners or scanners that do not have discrete detectors (e.g. continuous detectors).
 
-[Using Inveon data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-PET-data)
+[Using Inveon PET data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-PET-data)
 
 This page explains the contents of the open PET data [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056), how to reconstruct it, and also some recommendations on how to reconstruct it for best results.
+
+[Using Inveon CT data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-CT-data)
+
+This page explains the contents of the open CT data and how to reconstruct it.
 
 [Using Biograph data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-data)
 
