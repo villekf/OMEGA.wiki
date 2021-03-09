@@ -2,7 +2,7 @@ This page details how you can extract only the system matrix (or a subset of it)
 
 = Extracting the system matrix
 
-Currently there are two ways to extract the system matrix. A class based method using similar methods as when computing the forward/backward projections or a function-based method that has been included since the first release. Currently the class based method is recommended.
+Currently there are two ways to extract the system matrix. A class based method using similar methods as when computing the forward/backward projections or a function-based method that has been included since the first release. Currently the class based method is recommended. For CT data, only the class based method is supported. For more information on extracting the system matrix in CT, see bottom of page https://github.com/villekf/OMEGA/wiki/Computing-the-forward-and-or-backward-projections[Computing the forward and/or backward projections].
 
 == Class based example
 
