@@ -84,4 +84,4 @@ In each of the three cases, the class object can simply be used as `A * x` to co
 
 ### Extracting the system matrix
 
-The class object can also be used to form the system matrix itself, either the entire system matrix or a subset. However, to form the system matrix, the class object has to created with implementation 1 (e.g. `options.implementation = 1`). The matrix itself is obtained with `B = formMatrix(A, subset_number)`, where `subset_number` can be omitted if the entire system matrix is required.
+The class object can also be used to form the system matrix itself, either the entire system matrix or a subset. However, to form the system matrix, the class object has to be created with implementation 1 (e.g. `options.implementation = 1`). The matrix itself is obtained with `B = formMatrix(A, subset_number)`, where `subset_number` can be omitted if the entire system matrix is required.
