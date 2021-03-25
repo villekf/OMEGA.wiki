@@ -22,15 +22,19 @@ Image processing toolbox and parallel computing toolbox are used for some specif
 
 ### Octave
 
-Simply download the https://www.gnu.org/software/octave/download.html#ms-windows[binary installer for Octave] and install the software (Windows-64, though the large data version should work as well). io and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
+Simply download the https://www.gnu.org/software/octave/download.html#ms-windows[binary installer for Octave] and install the software (Windows-64, though the large data version should work as well). io, image, and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
 
 `pkg install -forge io`
 
+`pkg install -forge image`
+
 `pkg install -forge statistics`
 
-after which you need to load the statistics package
+after which you need to load the statistics and image packages
 
 `pkg load statistics`
+
+`pkg load image`
 
 Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
@@ -86,15 +90,19 @@ Image processing toolbox and parallel computing toolbox are used for some specif
 
 There are several different ways to install Octave on Linux systems. For instructions on how to install Octave on variety of Linux distributions see the https://wiki.octave.org/Category:Installation[Octave wiki]. You also need to install the Octave development files (e.g. `liboctave-dev` on Debian/Ubuntu). Alternatively, you can use https://wiki.octave.org/Octave_for_GNU/Linux#Distribution_independent[distribution independent] methods or just https://wiki.octave.org/Building[build from source].
 
-io and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
+io, image and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
 
 `pkg install -forge io`
 
+`pkg install -forge image`
+
 `pkg install -forge statistics`
 
-after which you need to load the statistics package
+after which you need to load the statistics and image packages
 
 `pkg load statistics`
+
+`pkg load image`
 
 Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
@@ -182,15 +190,19 @@ Image processing toolbox and parallel computing toolbox are used for some specif
 
 To install Octave on Mac, see their https://wiki.octave.org/Octave_for_macOS[wiki] for instructions.
 
-io and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
+io, image and statistics packages are required for some features, but are easy to install with the following commands in the Octave user interface: 
 
 `pkg install -forge io`
 
+`pkg install -forge image`
+
 `pkg install -forge statistics`
 
-after which you need to load the statistics package
+after which you need to load the statistics and image packages
 
 `pkg load statistics`
+
+`pkg load image`
 
 Anisotropic diffusion MRP prior when using either implementation 1 or 4 does not work on Octave. A warning is produced if AD-MRP prior is used.
 
