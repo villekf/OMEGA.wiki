@@ -24,6 +24,8 @@ Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5
 
 ### CT data
 
+Several different example scripts for CT data are provided, for different kind of CT-machines. These include preclinical CT and µCT devices as well as GATE simulated (imageCT) data. When using CT data, the direction of rotation should be from top to bottom or from bottom to top. If you have data that is rotated from left to right/right to left, you should transpose (permute) it and adjust the `xSize` and `ySize` variables according to the final transposed dimensions.
+
 # Help
 
 For a short PET tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/Tutorial). For CT imaging, see. 
