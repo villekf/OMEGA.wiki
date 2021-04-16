@@ -82,7 +82,7 @@ Implementation 1 is very memory intensive method since it is not a matrix-free m
 
 Due to above, only improved Siddon's algorithm is recommended as the projector. Especially 3D orthogonal distance-based or volume-based ray tracers can take significant amount of memory.
 
-On large neighborhoods MRP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9. In the case of MRP, however, this applies only if you do not have image processing toolbox or use CUDA with implementation 2 (OpenCL is unaffected).
+On large neighborhoods MRP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9. In the case of MRP, however, this applies only if you do not have image processing toolbox and use implementation 1 or 4.
 
 As already mentioned above, using implementation 1 with `options.precompute_lor = false` is simply NOT recommended. This is only supported in order to keep feature parity (and because it was the first version that was implemented).
 
