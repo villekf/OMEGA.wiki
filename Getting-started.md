@@ -28,7 +28,7 @@ Several different example scripts for CT data are provided, for different kind o
 
 # Help
 
-For a short PET tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/Tutorial). For CT imaging, see. 
+For a short PET tutorial in image reconstruction in OMEGA see [Tutorial](https://github.com/villekf/OMEGA/wiki/PET-tutorial). For CT imaging, see. 
 
 For help on using the individual main-files or the various functions see [Function help](https://github.com/villekf/OMEGA/wiki/Function-help)
 
