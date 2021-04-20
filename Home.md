@@ -36,11 +36,11 @@ This page contains information that should be useful when starting to use the to
 
 This page contains tips and information on how to visualize the reconstructed data.
 
-[Using GATE data](https://github.com/villekf/OMEGA/wiki/Using-GATE-PET-data)
+[Using GATE PET data](https://github.com/villekf/OMEGA/wiki/Using-GATE-PET-data)
 
 Contains details on what to take into account when simulating GATE PET data to be used in OMEGA.
 
-[Using GATE data](https://github.com/villekf/OMEGA/wiki/Using-GATE-CT-data)
+[Using GATE CT data](https://github.com/villekf/OMEGA/wiki/Using-GATE-CT-data)
 
 Contains details on what to take into account when simulating GATE CT data to be used in OMEGA.
 
