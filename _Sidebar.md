@@ -16,7 +16,7 @@
 * [Extracting the system matrix](https://github.com/villekf/OMEGA/wiki/Extracting-the-system-matrix)
 * [Using Inveon PET data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-PET-data)
 * [Using Inveon CT data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-CT-data)
-* [Using Biograph data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-data)
+* [Using Biograph PET data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-PET-data)
 * [Using custom gradient-based priors](https://github.com/villekf/OMEGA/wiki/Using-custom-gradient-based-priors)
 * [Adding custom built-in algorithms](https://github.com/villekf/OMEGA/wiki/Adding-custom-built-in-algorithms)
 * [Toolbox overview](https://github.com/villekf/OMEGA/wiki/Toolbox-overview)
