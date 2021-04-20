@@ -76,7 +76,7 @@ This page explains the contents of the open PET data [![DOI](https://zenodo.org/
 
 This page explains the contents of the open CT data and how to reconstruct it.
 
-[Using Biograph data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-data)
+[Using Biograph PET data](https://github.com/villekf/OMEGA/wiki/Using-Biograph-PET-data)
 
 Here you can find short instructions on how to extract measurement data from the Biograph mCT or Vision list-mode data.
 
