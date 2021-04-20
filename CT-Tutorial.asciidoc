@@ -157,4 +157,4 @@ Adjust the various algorithm properties here.
 
 ## Using the forward/backward projection class
 
-You can use the class to compute the forward projection (_A * x_) and the backward projection (_A^T * y_).
+You can use the class to compute the forward projection (_A * x_) and the backward projection (_A^T * y_). While `reconstructions_mainCT.m` uses the built-in algorithms, the class examples are included after it. If you do not want to use the built-in algorithms, you should comment the line with `reconstructions_mainCT`. For more information on the use of the class object, see https://github.com/villekf/OMEGA/wiki/Computing-the-forward-and-or-backward-projections#ct-data[Computing the forward and/or backward projections].
