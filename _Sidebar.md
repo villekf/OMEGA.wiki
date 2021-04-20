@@ -10,7 +10,7 @@
 * [Using GATE CT data](https://github.com/villekf/OMEGA/wiki/Using-GATE-CT-data)
 * [Extracting GATE scatter, randoms and trues data](https://github.com/villekf/OMEGA/wiki/Extracting-GATE-scatter,-randoms-and-trues-data)
 * [Computing the forward and/or backward projections](https://github.com/villekf/OMEGA/wiki/Computing-the-forward-and-or-backward-projections)
-* [Using non-cylindrical scanners](https://github.com/villekf/OMEGA/wiki/Using-non-cylindrical-scanners)
+* [Using non-cylindrical PET scanners](https://github.com/villekf/OMEGA/wiki/Using-non-cylindrical-PET-scanners)
 * [Custom detector coordinates and/or list mode reconstruction](https://github.com/villekf/OMEGA/wiki/Custom-detector-coordinates-and-or-list-mode-reconstruction)
 * [Using TOF data](https://github.com/villekf/OMEGA/wiki/Using-TOF-data)
 * [Extracting the system matrix](https://github.com/villekf/OMEGA/wiki/Extracting-the-system-matrix)
