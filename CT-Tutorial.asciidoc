@@ -1,0 +1,83 @@
+:toc:
+:stem:
+
+# Getting started
+
+This page outlines how to load and reconstruction cone/fan beam CT data with OMEGA. All the initial four example scripts are covered here.
+
+## Scanner properties
+
+This section includes all the necessary scanner specific data. This is very similar for all example scripts with the exception of the Inveon data. For Inveon data, most of the parameters are determined from the header file.
+
+*use_N_positions*
+
+Inveon data ONLY (`Inveon_CT_main.m`). Specifies the number of bed positions that are both loaded and reconstructed. The example data is a step-and-shoot data with three bed positions, but with this you can select any of them. For example, `options.use_N_positions = [1];` would load only the first bed position, `options.use_N_positions = [2,3];` would load the second and last bed positions while `options.use_N_positions = [1,2,3];` loads them all.
+
+*binning*
+
+Setting this value higher than one will bin the input data during data load. The binning is performed for both dimensions. For example binning of 2 reduces the size of the projections by two from both dimensions (e.g. 2048x3072 becomes 1024x1536). You should only use values that can be used as the divisor of the input dimensions.
+
+*xSize*
+
+The number of detector pixels/crystals in the horizontal/axial direction of the flat detector panel. If you need to transpose (permute) the input data, this value needs to be set as the final transposed dimension. Furthermore, if you use binning, you need to use the final binned dimensions.
+
+*ySize*
+
+The number of detector pixels/crystals in the vertical/transaxial direction of the flat detector panel. If you need to transpose (permute) the input data, this value needs to be set as the final transposed dimension. Furthermore, if you use binning, you need to use the final binned dimensions.
+
+*nProjections*
+
+The total number of projection images. If you wish to reduce the number of projections used for reconstruction, you should modify this value only after the data has been loaded (assuming you use the automated data load functions).
+
+*angles*
+
+The angles corresponding to the projections. This can be either degrees or radians.
+
+*dPitch*
+
+The detector pitch/size, i.e. the size of one detector crystal, in mm. If binning is used, you should multiply this value with the binning value.
+
+*sourceToDetector*
+
+The source to detector distance in mm. This is the orthogonal distance from the X-ray source to the detector panel.
+
+*sourceToCRot*
+
+The orthogonal distance in mm from the X-ray source to the origin/center of rotation/object. 
+
+*only_reconstructions*
+
+Data load is ignored if `options.SinM` already exists in the workspace. Set this to true, if you have already loaded the data and only adjust the reconstruction/image parameters. If you modify any of the measurement data parameters, you need to reload the measurement data.
+
+*FOVa_x/y*
+
+Transaxial FOV sizes in mm.
+
+*axial_fov*
+
+Axial FOV in mm.
+
+*horizontalOffset*
+
+Often with CT scanners, the center of rotation does not lie exactly in the origin. With this value you can move (offset) the source location horizontally in mm. This has a similar effect as circulary shifting the projection images. This value can be omitted if it is not required.
+
+*verticalOffset*
+
+Same as above, but for vertical direction. This value can be omitted if it is not required.
+
+## Data load
+
+Three different functions for data load are provided. These are `loadInveonCTData` for Inveon CT data only, `loadProjectionImages` for any TIFF or BMP images and `loadProjectionData` for any binary data. 
+
+*loadInveonCTData*
+
+Automatically loads Inveon CT data and parameters. The user will be prompted for the location of the projection data header (.cat.hdr).
+
+*loadProjectionImages*
+
+The user will be prompted for the first projection image (TIFF or BMP). All the images matching the same name pattern in the folder will then be loaded. If there are more images than `nProjections`, then the first `nProjections` number of images are loaded. The numbering of the images can start from 0 or 1. Binning is performed during data load.
+
+*loadProjectionData*
+
+The user will be prompted for the binary projection data. Any projection data file can be used. This is mainly intended for GATE data, but should work with any binary data. This function supports any input data type (e.g. single, double, 32-bit integer, etc.), but the type has to be input by the user (see the function help for details). The function also supports removal/ignoring of header data, either from the end of file or from the beginning. Either all binary files with the same name pattern can be loaded or only the selected file.
+
