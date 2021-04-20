@@ -18,7 +18,11 @@ This page explains the general workings of the toolbox, i.e. how the toolbox act
 
 [PET Tutorials](https://github.com/villekf/OMEGA/wiki/PET-Tutorial)
 
-This page contains a simple tutorial and an advanced example. 
+This page contains a simple PET tutorial and an advanced example. 
+
+[CT Tutorials](https://github.com/villekf/OMEGA/wiki/CT-Tutorial)
+
+This page contains tutorial information on the use of CT data.
 
 [Function help](https://github.com/villekf/OMEGA/wiki/Function-help)
 
