@@ -276,47 +276,45 @@ Four different implementations can be selected.
 
 _Implementation 1_
 
-Implementation 1 computes the system matrix as a sparse (MATLAB) matrix. This matrix is then used in MATLAB to compute the selected algorithm(s). This matrix can be either the full system matrix (not recommended) or a subset. Full system matrix is obtained by setting options.precompute_obs_matrix = true in misc properties.
+Implementation 1 computes the system matrix as a sparse (MATLAB) matrix. This matrix is then used in MATLAB to compute the selected algorithm(s). This matrix can be either the full system matrix (not recommended) or a subset. Full system matrix is obtained by setting `options.precompute_obs_matrix = true` in misc properties.
 
-If options.precompute_lor = false (misc properties), the system matrix is computed such that there is only partial memory preallocation and as such there is no parallellization. If options.precompute_lor = true, then the matrix can be preallocated after the precomputation phase and thus allowing parallellization and more efficient memory usage. 
-If you use implementation 1, it is highly recommended to do the precomputation phase (options.precompute_lor = true).
+If `options.precompute_lor = false` (misc properties), the system matrix is computed such that there is only partial memory preallocation and as such there is no parallellization. If `options.precompute_lor = true`, then the matrix can be preallocated after the precomputation phase and thus allowing parallellization and more efficient memory usage. If you use implementation 1, it is highly recommended to do the precomputation phase (`options.precompute_lor = true`).
 
 This implementation uses the most amount of memory and is also, most likely, the slowest.
 
 _Implementation 2_
 
-This is a matrix-free reconstruction method. Implementation 2 uses both OpenCL and ArrayFire and as such you need to have both OpenCL and ArrayFire libraries installed and on your path. Implementation 2 supports all algorithms and priors (except NLM) that implementation 1 supports. Implementation 2 precompiles the binaries used on the first run for the specific device.
+This is a matrix-free reconstruction method. Implementation 2 uses both OpenCL and ArrayFire and as such you need to have both OpenCL and ArrayFire libraries installed and on your path. Implementation 2 supports all algorithms and priors that implementation 1 supports. 
 
-As with implementation 1, you can run 2 with both precomputation on (options.precompute_lor = true) or off (options.precompute_lor = false). The difference in implementation 2, however, is much smaller. Precomputation only leads to somewhat faster reconstruction, especially with raw data, but is otherwise identical in performance.
-Unlike implementation 1, 2 has some additional properties you can set. First is the device used (options.use_device). Default is device 0 and, depending on the OpenCL supported devices, might also be the only device available. This is often also a GPU. You can query the available device numbers with ArrayFire_OpenCL_device_info(). Any devices shown with the aforementioned function can be used, though devices with less than 2GB of memory are not recommended.
+As with implementation 1, you can run 2 with both precomputation on (`options.precompute_lor = true`) or off (`options.precompute_lor = false`). The difference in implementation 2, however, is much smaller. Precomputation only leads to somewhat faster reconstruction, especially with raw data, but is otherwise identical in performance.
 
-Second is the usage of 64-bit atomics (options.use_64bit_atomics). This is on by default and is recommended when using GPUs. If you use CPUs, it is recommended to turn this to false as 64-bit atomics are not supported on CPU and as such cause slight delay in the kernel creation process.
+Unlike implementation 1, 2 has some additional properties you can set. First is the device used (`options.use_device`). Default is device 0 and, depending on the OpenCL supported devices, might also be the only device available. This is often also a GPU. You can query the available device numbers with `ArrayFire_OpenCL_device_info()`. Any devices shown with the aforementioned function can be used, though devices with less than 2GB of memory are not recommended.
+
+Second is the usage of 64-bit atomics (`options.use_64bit_atomics`). This is on by default and is recommended when using GPUs. If you use CPUs, it is recommended to turn this to false as 64-bit atomics are not supported on CPU and as such cause slight delay in the kernel creation process.
 
 Lastly is the ability to use CUDA (`options.use_CUDA`), that uses CUDA code instead of OpenCL code. This is recommended only for improved Siddon as other projectors tend to be slower than on OpenCL. CUDA support is also experimental and should not use 64-bit atomics.
 
 _Implementation 3_
 
-This is a matrix-free reconstruction method. Implementation 3 is a pure OpenCL method, meaning that ArrayFire libraries are not required. Implementation 3 also supports multi-device (heterogeneous or multi-GPU) computing. No binaries will be precompiled. Only OSEM and MLEM are supported (though all projectors are supported).
-Precomputation works as with implementation 2.
+This is a matrix-free reconstruction method. Implementation 3 is a pure OpenCL method, meaning that ArrayFire libraries are not required. Implementation 3 also supports multi-device (heterogeneous or multi-GPU) computing. Only OSEM and MLEM are supported (though all projectors are supported). Precomputation works as with implementation 2.
 
-Similarily to implementation 2, you can set the device used with the same parameter (options.use_device), however, unlike implementation 2 you do not select a single device, but rather a platform. Platform contains all the supported devices from the same vendor. You can view available platforms with OpenCL_device_info(). Some computing devices (especially CPUs) can be in multiple platforms. Selecting a platform will, by default, use all devices available on that platform. E.g. if you both a GPU and a CPU on the same platform, then both will be used. If you have two GPUs from the same vendor, both will be used, etc. Multi-device computing from different vendors are not supported (e.g. you can't use both an AMD and a Nvidia GPU at the same time). In multi-GPU/device case, devices with less than 2GB memory are ignored (not used).
+Similarily to implementation 2, you can set the device used with the same parameter (`options.use_device`), however, unlike implementation 2 you do not select a single device, but rather a platform. Platform contains all the supported devices from the same vendor. You can view available platforms with `OpenCL_device_info()`. Some computing devices (especially CPUs) can be in multiple platforms. Selecting a platform will, by default, use all devices available on that platform. E.g. if you both a GPU and a CPU on the same platform, then both will be used. If you have two GPUs from the same vendor, both will be used, etc. Multi-device computing from different vendors are not supported (e.g. you can't use both an AMD and a Nvidia GPU at the same time). In multi-GPU/device case, devices with less than 2GB memory are ignored (not used).
 
-The amount of data distributed between the CPU and GPU in heterogeneous computing can be adjusted with options.cpu_to_gpu_factor.  E.g. if options.cpu_to_gpu_factor = 2.5 then 2.5 times more data is given to the GPU.
-Alternatively, if options.cpu_to_gpu_factor = 0, then in multi-device platform the GPU with the highest amount of memory is used.
+The amount of data distributed between the CPU and GPU in heterogeneous computing can be adjusted with `options.cpu_to_gpu_factor`.  E.g. if `options.cpu_to_gpu_factor = 2.5` then 2.5 times more data is given to the GPU. Alternatively, if `options.cpu_to_gpu_factor = 0`, then in multi-device platform ONLY the GPU with the highest amount of memory is used.
 
 _Implementation 4_
 
-This is a matrix-free reconstruction method. Implementation 4 is a pure CPU implementation using OpenMP for parallellization. It behaves similarily to implementations 2 and 3, except that OpenCL is not required and double precision (64-bit) values are used. All algorithms except MRAMLA and MBSREM are supported. Though only one subset-based algorithm and one MLEM method can be used at the same time (with one prior). E.g. you can use MLEM and OSL-OSEM with NLM, but you can't use MLEM with OSEM and OSL-OSEM, or OSL-OSEM with MRP and MLM.
+This is a matrix-free reconstruction method. Implementation 4 is a pure CPU implementation using OpenMP for parallellization. It behaves similarly to implementations 2 and 3, except that OpenCL is not required and double precision (64-bit) values are used. All algorithms except MRAMLA and MBSREM are supported. Though only one subset-based algorithm and one MLEM method can be used at the same time (with one prior). E.g. you can use MLEM and OSL-OSEM with NLM, but you can't use MLEM with OSEM and OSL-OSEM, or OSL-OSEM with MRP and NLM.
 
 Precomputation works just as with implementations 2 and 3.
 
-There are no additional parameters for implementation 4. All threads are always used.
+There are no additional parameters for implementation 4. All cores are always used and sometimes all threads as well.
 
 **Projectors**
 
 Three different projectors can be selected, the improved Siddon's ray tracer, the orthogonal distance-based ray tracer or the volume of intersection based ray tracer. All projectors can also utilize PSF reconstruction.
 
-First is selected by setting options.projector_type = 1, which is also the default. Second with `options.projector_type = 2` and third with `options.projector_type = 3`. Implementation 1, with no precomputation, supports also the regular Siddon's algorithm (`options.projector_type = 0`), but it is not recommended.
+First is selected by setting `options.projector_type = 1`, which is also the default. Second with `options.projector_type = 2` and third with `options.projector_type = 3`. Implementation 1, with no precomputation, supports also the regular Siddon's algorithm (`options.projector_type = 0`), but it is not recommended.
 
 Improved Siddon can be used with any number of rays if no precomputation is used (`options.precompute_lor = false`). These can be set with `options.n_rays_transaxial` and `options.n_rays_axial`. More than 1 ray is not supported with implementation 1.
 
