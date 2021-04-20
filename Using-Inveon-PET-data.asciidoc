@@ -1,6 +1,6 @@
 :toc:
 
-This page describes the contents of the open Siemens Inveon PET data and how to use it. The data can be obtained from: https://doi.org/10.5281/zenodo.3528056
+This page describes the contents of the open Siemens Inveon PET data and how to use it. The data can be obtained from: https://doi.org/10.5281/zenodo.3528056. Alternatively, you can use the NEMA phantom data from https://doi.org/10.5281/zenodo.4646897.
 
 = Files included
 
