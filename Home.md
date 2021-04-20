@@ -64,9 +64,9 @@ This document explains how to perform image reconstruction by using your own inp
 
 Here you can find tutorial on how to implement your own gradient-based priors with any or all of the OMEGA MAP-algorithms. Any gradient-based priors implemented in MATLAB/Octave can be input into OMEGA and also computed matrix free.
 
-[Using non-cylindrical scanners](https://github.com/villekf/OMEGA/wiki/Using-non-cylindrical-scanners)
+[Using non-cylindrical PET scanners](https://github.com/villekf/OMEGA/wiki/Using-non-cylindrical-PET-scanners)
 
-This short article explains how to use non-cylindrical scanners or scanners that do not have discrete detectors (e.g. continuous detectors).
+This short article explains how to use non-cylindrical PET scanners or PET scanners that do not have discrete detectors (e.g. continuous detectors).
 
 [Using Inveon PET data](https://github.com/villekf/OMEGA/wiki/Using-Inveon-PET-data)
 
