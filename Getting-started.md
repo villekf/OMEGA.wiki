@@ -13,7 +13,7 @@ Table of Contents
 
 ## Installation
 
-To install OMEGA, extract the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. Finally run `install_mex`. When using git clone, the process is the same. Installation on Octave is identical to that of MATLAB.
+If you are using MATLAB, simply run the .mltbx file. All necessary folders will be automatically added to the MATLAB path. In Octave (and optionally in MATLAB) to install OMEGA, extract the contents of the zip-file (if you downloaded the release) and put the OMEGA-folder and all its subfolders to MATLAB/Octave path. When using git clone, similarly add the folders to the path. Finally, in all cases, run `install_mex`. 
 
 Whether installed as a package or as a collection of individual files, the `install_mex` function needs to be run first. This will automatically attempt to build all required mex-files. Some of them might fail to build (e.g. ROOT will always fail on Windows). You can view the build logs with `install_mex(1)`. If OpenCL headers/ROOT/ArrayFire are in non-standard locations and not on path, you can specify their paths with `install_mex(0, OpenCL_include_path, OpenCL_lib_path, AF_PATH, ROOT_PATH)`.  `OpenCL_include_path` should be the folder where `cl.h` is located, `OpenCL_lib_path` the folder where `OpenCL.lib/libOpenCL.so` (Windows/Linux) is located, `AF_PATH` the path to ArrayFire installation location and `ROOT_PATH` to ROOT installation location.
 
