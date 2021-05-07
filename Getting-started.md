@@ -6,6 +6,12 @@ To install OMEGA, extract the contents of the zip-file (if you downloaded the re
 
 Whether installed as a package or as a collection of individual files, the `install_mex` function needs to be run first. This will automatically attempt to build all required mex-files. Some of them might fail to build (e.g. ROOT will always fail on Windows). You can view the build logs with `install_mex(1)`. If OpenCL headers/ROOT/ArrayFire are in non-standard locations and not on path, you can specify their paths with `install_mex(0, OpenCL_include_path, OpenCL_lib_path, AF_PATH, ROOT_PATH)`.  `OpenCL_include_path` should be the folder where `cl.h` is located, `OpenCL_lib_path` the folder where `OpenCL.lib/libOpenCL.so` (Windows/Linux) is located, `AF_PATH` the path to ArrayFire installation location and `ROOT_PATH` to ROOT installation location.
 
+## General information
+
+Most OMEGA features are built around m-file scripts referred to as "main-files". In these main files, a struct variable, called `options`, is filled and contains all the parameters that are needed for any of the operations selected. PET and CT have quite different main-file compositions due to different properties of these imaging modalities. CT, for example, has much less adjustable parameters due to lack of corrections. Reconstruction parameters, however, are unchanged between different modalities. It is not necessary to use these main-files and not every variable present in the main-files is necessary. Many of the included functions can be used without the `options` struct, but some core functions, such as loading GATE data, require its use. In MATLAB you can run individual section easily when using the GUI, but in Octave you will need to run the entire m-file or select the required text to be run (due to the large size of the m-files, this is not recommended). Due to this, there are parameters that allow only the load of PET data (`options.only_sinos`) when the file is run, or only performing the image reconstruction (`options.only_reconstructions`).
+
+Most of the functions included are simple m-files, however, some of the more demanding work is done in MEX/OCT-files. These include, for example, sinogram creation and image reconstruction/system matrix creation.
+
 ## Examples
 
 ### PET data
