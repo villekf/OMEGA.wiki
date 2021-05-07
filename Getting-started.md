@@ -37,7 +37,7 @@ When using GATE data, all the output files of the specified format will be read 
 
 Example MAT-files for non-GATE situation (created from GATE data) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3522199.svg)](https://doi.org/10.5281/zenodo.3522199). These files are based on the above GATE-example. Raw data obtained from the GATE macros mentioned above (not normalization) can be found from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3526859.svg)](https://doi.org/10.5281/zenodo.3526859)
 
-Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056). The `Inveon_PET_main.m` file can be used automatically for this data.
+Example Inveon data is available from: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3528056.svg)](https://doi.org/10.5281/zenodo.3528056) or [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4646897.svg)](https://doi.org/10.5281/zenodo.4646897). The `Inveon_PET_main.m` file can be used automatically for this data.
 
 ### CT data
 
