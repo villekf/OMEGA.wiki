@@ -82,10 +82,10 @@ Implementation 1 is very memory intensive method since it is not a matrix-free m
 
 Due to above, only improved Siddon's algorithm is recommended as the projector. Especially 3D orthogonal distance-based or volume-based ray tracers can take significant amount of memory.
 
-On large neighborhoods MRP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9. In the case of MRP, however, this applies only if you do not have image processing toolbox and use implementation 1 or 4.
+On large neighborhoods MRP, RDP, FMH and L-filter can use significant amounts of memory. It is recommended to keep the neighborhood smaller than 9x9x9. In the case of MRP, however, this applies only if you do not have image processing toolbox and use implementation 1 or 4.
 
 As already mentioned above, using implementation 1 with `options.precompute_lor = false` is simply NOT recommended. This is only supported in order to keep feature parity (and because it was the first version that was implemented).
 
 Using the precomputed system matrix (i.e. `options.precompute_obs_matrix = true`) (implementation 1 only) can take over 100GB of memory on normal PET scanners. Due to this, it has not been tested and is not recommended for 3D reconstruction.
 
-Errors in MEX-files with implementation 2 might create memory leaks. Closing MATLAB/Octave will clear the allocated memory from the device. It is also possible that errors will cause implementation 2 to become unusable until the software is restarted.
+Errors in MEX-files with implementation 2 might create memory leaks. Closing MATLAB/Octave will clear the allocated memory from the device. It is also possible that errors will cause implementation 2 to become unusable until the software is restarted. This, however, should no longer be the case as of OMEGA v1.2.
