@@ -2,7 +2,7 @@ When using GATE data (LMF, ASCII or ROOT) the only requirements are that any of 
 
 Data produced through clusters, e.g. files with name1.dat/root, name2.dat/root, etc. do not need to be combined. Neither is there any need to adjust the time slice, i.e. it can be the same as the total duration as time step/slices can be adjusted freely as long as the time tag is included in the coincidence mask. Having a different time slice will cause all the data to be combined in the case of static reconstruction. ALL files present in the folder specified by `options.fpath` will be loaded and included. Different simulations should thus be in different folders.
 
-OMEGA has been tested mainly with cylindricalPET system, but it does also work with CPET, ECAT and scanner (OPET is untested, but should also work). ECAT has no restrictions, while cylindricalPET can't include submodules. Due to the submodules restriction, scanner also can't include more than one level 3 component. CPET, on the other hand, cannot be used without modifications as it uses continuous detectors. The only way to reconstruct CPET data is to use it in list-mode mode. This means that you need to extract the absorption coordinates (e.g. `[options.coincidences, ~, ~, ~, ~, x, y, z] = load_data(options);`) and then input those coordinates to the `options` struct (e.g. `options.x = x; options.y = y; options.z = z;`). This will enable a list-mode reconstruction. The reconstructed results may, however, be more unreliable than with other PET systems. Corrections are not available on CPET systems.
+OMEGA has been tested mainly with cylindricalPET system, but it does also work with CPET, ECAT and scanner (OPET is untested, but should also work). This, however, applies only to ASCII data and in the case of scanner, the number of levels should be five as in cylindricalPET. ROOT data, currently, only supports cylindricalPET and, most likely, the similar OPET. CPET, on the other hand, cannot be used without modifications as it uses continuous detectors. The only way to reconstruct CPET data is to use it in list-mode mode. This means that you need to extract the absorption coordinates (e.g. `[options.coincidences, ~, ~, ~, ~, x, y, z] = load_data(options);`) and then input those coordinates to the `options` struct (e.g. `options.x = x; options.y = y; options.z = z;`). This will enable a list-mode reconstruction. The reconstructed results may, however, be more unreliable than with other PET systems. Corrections are not available on CPET systems.
 
 Coincidences are loaded from files including string "Coincidences" (ASCII) or from tree named Coincidences (ROOT). Delays are loaded similarly ("delay" and delay tree).
 
@@ -10,7 +10,7 @@ ASCII or ROOT formats are recommended. If you wish to easily view the GATE data 
 
 ## Coincidence mask
 
-As mentioned above, the base requirement is that volume IDs are present for both singles (no submodules).
+As mentioned above, the base requirement is that volume IDs are present for both singles.
 
 In order to have any control on the time properties/dynamics, the first single should have its time stamp included. The time stamp is recommended in all cases, however. No tests have so far been performed in cases where no time stamps were selected. Time stamp for the second single is not necessary at the moment.
 
