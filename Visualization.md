@@ -8,7 +8,7 @@ The second section visualizes the selected algorithms for all slices at the last
 
 Running any of the sections with algorithms selected that are not included in the input `pz` variable will show a message indicating what algorithms, and their cell numbers, are included.
 
-Third section visualizes N last iterations of one algorithm.
+Third section visualizes N last iterations of one algorithm. Note that if `options.save_iter = false` then only the last iteration is saved and thus you can only visualize the last iteration (making this section unnecessary).
 
 Fourth section is similar to second, except now the original source image can be included to the visualization as well. The original source image always uses its own color scale.
 
