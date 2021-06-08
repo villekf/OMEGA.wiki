@@ -1,0 +1,5 @@
+This document outlines how to build ArrayFire with Mingw-w64 on Windows. This is necessary if you wish to use implementation 2 on Windows with Octave. It is also necessary if you want use the Mingw-w64 compiler on MATLAB on Windows. Only OpenCL is supported.
+
+## Prerequisites
+
+You'll need [Mingw-w64](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/installer/mingw-w64-install.exe/download), [CMake](https://github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3-windows-x86_64.msi), [ArrayFire source](https://github.com/arrayfire/arrayfire), an OpenCL SDK (see [installation help](https://github.com/villekf/OMEGA/wiki/Installation-help#opencl) for details) and [Boost](https://www.boost.org/) (e.g. [1.76.0](https://boostorg.jfrog.io/artifactory/main/release/1.76.0/source/boost_1_76_0.zip)).
