@@ -110,6 +110,8 @@ endif()
 19. Modify `fft_binary_lookup.cpp` in `arrayfire-build\extern\ocl_clfft-src\src\library\`, comment (add `\\` in front) lines 119-134 and line 142, i.e. 
 
 ```
+bool FFTBinaryLookup::CacheEntry::exclusive_create()
+{
 //#ifdef _WIN32
 //    std::wstring tmp;
 //    tmp.assign(this->m_filename.begin(), this->m_filename.end());
@@ -134,6 +136,7 @@ endif()
     this->m_successful_creation = (*fd != -1);
     return *fd >= 0;
 //#endif
+}
 ```
 
 20. Run Windows command prompt (`cmd.exe`). You need to run it as an admin if you are installing to a protected folder. It is in general recommended to run as admin.
