@@ -58,13 +58,19 @@ If you are using AMD GPUs, it is recommended to download and install https://git
 
 For AMD CPUs you should first install the https://github.com/GPUOpen-LibrariesAndSDKs/OCL-SDK/releases[OCL-SDK] and then either the Intel CPU runtimes from above or build https://github.com/pocl/pocl/blob/master/README.Windows[POCL] on Windows (http://portablecl.org/download.html[download]). If you are using a newer version of Visual Studio, you need to do some modification to the POCL Windows script (https://github.com/pocl/pocl/blob/master/windows/setup_and_build_win64.sh[setup_and_build_win64.sh]). For Visual Studio 2019 you need to change the following sections on lines 29 and 38 `"Visual Studio 12 Win64"` to `"Visual Studio 16" -A x64`. For older Visual Studios, simply replace the number 12 with the version you are using (see e.g. https://en.wikipedia.org/wiki/Microsoft_Visual_Studio#History[Wikipedia]).
 
+Note that if you are using Octave and want to use implementation 2, there are some special requirements for OpenCL location. See the ArrayFire section below for a link to the guide page.
+
 ### ArrayFire
+
+*These instructions are for MATLAB ONLY (when using Visual Studio):*
 
 You should install the https://www.microsoft.com/en-in/download/details.aspx?id=48145[Visual Studio 2015 (x64) runtime libraries] first.
 
 On Windows simply download the Windows binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Windows see http://arrayfire.org/docs/installing.htm#Windows[here].
 
-The above, however, only works when using MATLAB. If you wish to use ArrayFire on Octave, you need to download the ArrayFire https://github.com/arrayfire/arrayfire/archive/master.zip[source] and manually build it with http://mingw-w64.org/[MinGW-w64]. That, however, is rather difficult as the CMake files assume Visual Studio and you have to manually edit them accordingly.
+*These instructions are for Octave and for MATLAB when using Mingw-w64:*
+
+You'll need to build ArrayFire manually in order to get it to work. Furthermore, only OpenCL is supported. For details see https://github.com/villekf/OMEGA/wiki/Building-ArrayFire-with-Mingw-on-Windows[here].
 
 ### OMEGA
 
