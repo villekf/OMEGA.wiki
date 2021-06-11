@@ -146,4 +146,6 @@ endif()
 
 25. Run `install_mex(0,'','','C:\arrayfire\installation\folder')`, i.e. use the folder you specified in `CMAKE_INSTALL_PREFIX`, in Octave/MATLAB.
 
-26. Implementation 2 (OpenCL) should now be usable.
+26. Either add the `arrayfire\installation\folder' to the Windows Path, or simply copy/move `libafopencl.dll` (and possibly also `libafopencl.dll.a`) to the `OMEGA\source` folder. Note that when using MATLAB, you need to rename `libafopencl.dll` into `afopencl.dll` and `libafopencl.dll.a` into `afopencl.lib`.
+
+27. Implementation 2 (OpenCL) should now be usable in Octave/MATLAB.
