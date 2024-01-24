@@ -64,8 +64,6 @@ Note that if you are using Octave and want to use implementation 2, there are so
 
 *These instructions are for MATLAB ONLY (when using Visual Studio):*
 
-You should install the https://www.microsoft.com/en-in/download/details.aspx?id=48145[Visual Studio 2015 (x64) runtime libraries] first.
-
 On Windows simply download the Windows binary from https://arrayfire.com/download/[ArrayFire] and install it. For more help on installing ArrayFire on Windows see http://arrayfire.org/docs/installing.htm#Windows[here].
 
 *These instructions are for Octave and for MATLAB when using Mingw-w64:*
