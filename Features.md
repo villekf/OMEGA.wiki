@@ -10,8 +10,10 @@ Full list of features for OMEGA v2.0
     * Also multi-ray version available
   * Interpolation-based ray tracer
   * Volume of intersection ray tracer
+* Use custom algorithms by using the built-in projectors
+  * A class object can be created which can be used to compute the forward and/or backward projections
 * Wide range of algorithms supported:
- * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI, OSL
+ * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI, OSL, hyperbolic prior
     * PDHG supports L1, L2 and Kullback-Leibler optimization
     * FDK/FBP supports several different windowing methods: Hamming, Hann, Blackman, Nuttal, Gaussian, Shepp-Logan, cosine, Parzen (de la Vallée Poussin) or none (ramp)
 * Wide range of regularization techniques/priors:
@@ -110,10 +112,31 @@ Full list of features for OMEGA v2.0
 
 ## MATLAB/GNU Octave only
 
-* Load GATE ASCII (MATLAB/GNU Octave only) and LMF (MATLAB/GNU Octave only) data for cylindrical/ECAT PET systems
+* Load GATE ASCII and LMF data for cylindrical/ECAT PET systems
 * Load Inveon PET list-mode data 
 * Load Siemens Biograph mCT and Vision list-mode data
   * Supports both binned 32-bit list-mode data as well as 64-bit
   * Supports also .ptd-files
 * Automatically convert any of the above PET data into sinograms
 * Obtain a ground truth image from GATE ASCII or LMF data
+* Several different "implementations" available that perform the computations either on the CPU or the GPU
+   * Implementation 1 forms a sparse system matrix that is used in computations
+     * Double precision only
+     * System matrix can be extracted
+     * System matrix can be created for only a subset of data
+     * Supports all features except hyperbolic prior
+   * Implementation 2 uses OpenCL or CUDA for the reconstructions
+     * Supports all features
+   * Implementation 3 uses OpenCL for the reconstructions
+     * Supports only MLEM/OSEM
+   * Implementation 4 is a parallel matrix-free CPU implementation
+     * Uses OpenMP
+     * Supports all features except hyperbolic prior
+   * Implementation 5 is similar to implementation 4, except that forward and backward projections are performed using OpenCL
+     * All other computations are done in MATLAB/GNU Octave
+     * Supports all features except hyperbolic prior
+* Supports custom algorithms with the use of OpenCL
+   * A class object needs to be created first
+   * Forward and/or backward projections need to be transferred to host (CPU) first
+   * Simply using `y = A*x` computes the forward projection when A is the class object
+   * Similarly, `x = A' * y` computes the backprojection
