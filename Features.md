@@ -21,7 +21,7 @@ Full list of features for OMEGA v2.0
     * Several different non-local variations
     * TV, NLM and APLS support anatomic/prior image weighting
 * Supports time-varying dynamic data
-* OpenCL and CUDA support
+* OpenCL and CUDA support (single precision only)
 * Point spread function blurring
   * Optional deblurring available
 * Save the last iteration or specific iterations
@@ -73,6 +73,7 @@ Full list of features for OMEGA v2.0
 * Supports any manual sinogram-based correction
 * Supports time-of-flight (TOF) data
 * Supports formation of TOF sinograms from GATE data
+* Supports list-mode data
 
 ### CT data
 * Optimized for (CB)CT data
@@ -127,16 +128,26 @@ Full list of features for OMEGA v2.0
      * Supports all features except hyperbolic prior
    * Implementation 2 uses OpenCL or CUDA for the reconstructions
      * Supports all features
+     * Single precision only
    * Implementation 3 uses OpenCL for the reconstructions
      * Supports only MLEM/OSEM
+     * Single precision only
    * Implementation 4 is a parallel matrix-free CPU implementation
      * Uses OpenMP
      * Supports all features except hyperbolic prior
+     * Single (default) or double precision
    * Implementation 5 is similar to implementation 4, except that forward and backward projections are performed using OpenCL
      * All other computations are done in MATLAB/GNU Octave
      * Supports all features except hyperbolic prior
+     * Single precision only
 * Supports custom algorithms with the use of OpenCL
    * A class object needs to be created first
    * Forward and/or backward projections need to be transferred to host (CPU) first
    * Simply using `y = A*x` computes the forward projection when A is the class object
    * Similarly, `x = A' * y` computes the backprojection
+* Visualization function that does not require any toolboxes
+* Supports arc correction for PET (MATLAB only)
+* Supports randoms/scatter smoothing
+* Supports randoms variance reduction (PET only)
+* Supports computation of the normalization coefficients from a normalization measurement (PET only)
+* Supports increasing the sampling (i.e. interpolation) of PET sinograms
