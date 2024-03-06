@@ -74,6 +74,8 @@ Full list of features for OMEGA v2.0
 * Supports time-of-flight (TOF) data
 * Supports formation of TOF sinograms from GATE data
 * Supports list-mode data
+* Supports pseudo detectors/rings or ring gaps
+* Supports easy inclusion of GATE attenuation maps as the attenuation correction images
 
 ### CT data
 * Optimized for (CB)CT data
@@ -142,12 +144,22 @@ Full list of features for OMEGA v2.0
      * Single precision only
 * Supports custom algorithms with the use of OpenCL
    * A class object needs to be created first
-   * Forward and/or backward projections need to be transferred to host (CPU) first
+   * Forward and/or backward projections need to be transferred to host (CPU) first if using OpenCL
    * Simply using `y = A*x` computes the forward projection when A is the class object
    * Similarly, `x = A' * y` computes the backprojection
+   * Supports the system matrix approach, OpenCL or OpenMP (CPU)
+   * For SPECT, only OpenMP version is available
 * Visualization function that does not require any toolboxes
 * Supports arc correction for PET (MATLAB only)
 * Supports randoms/scatter smoothing
 * Supports randoms variance reduction (PET only)
 * Supports computation of the normalization coefficients from a normalization measurement (PET only)
+   * Component-based
 * Supports increasing the sampling (i.e. interpolation) of PET sinograms
+* Supports sinogram gap filling
+* Supports scaling of CT-based attenuation coefficient to 511 keV attenuation coefficients
+* Supports pre-correcting the sinogram
+* Allows to automatically crop voxelized phantoms/sources for MC simulations
+* Individual functions to load MetaImage or Interfile data
+* Few additional priors
+   * FMH and L-filter
