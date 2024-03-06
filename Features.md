@@ -5,6 +5,7 @@ Full list of features for OMEGA v2.0
 ### Any data
 * Supports any data that uses ray-tracing
   * Only the source and detector coordinates need to be input
+  * Source and/or detector can be inside the FOV
 * Supported projectors include:
   * Improved Siddon's ray tracer
     * Also multi-ray version available
