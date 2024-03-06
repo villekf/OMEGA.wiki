@@ -1,18 +1,119 @@
-Full list of features for OMEGA v2
+Full list of features for OMEGA v2.0
 
-## MATLAB/GNU Octave
+## MATLAB/GNU Octave/Python
 
+### Any data
 * Supports any data that uses ray-tracing
-  * Only the source and detector coordinates need to be imported
-* Optimized for PET, SPECT and (CB)CT data
-* Load GATE ASCII, ROOT or LMF data for cylindrical/ECAT PET systems
-* Load Inveon PET list-mode data
+  * Only the source and detector coordinates need to be input
+* Supported projectors include:
+  * Improved Siddon's ray tracer
+    * Also multi-ray version available
+  * Interpolation-based ray tracer
+  * Volume of intersection ray tracer
+* Wide range of algorithms supported:
+ * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI, OSL
+    * PDHG supports L1, L2 and Kullback-Leibler optimization
+    * FDK/FBP supports several different windowing methods: Hamming, Hann, Blackman, Nuttal, Gaussian, Shepp-Logan, cosine, Parzen (de la Vallée Poussin) or none (ramp)
+* Wide range of regularization techniques/priors:
+ * Quadratic prior, Huber, MRP, Weighted mean, TV, NLM, RDP, APLS, (proximal) TGV, proximal TV
+    * Several different non-local variations
+    * TV, NLM and APLS support anatomic/prior image weighting
+* Supports time-varying dynamic data
+* OpenCL and CUDA support
+* Point spread function blurring
+  * Optional deblurring available
+* Save the last iteration or specific iterations
+* Supports subsets
+  * Several different ways to select subsets
+  * Non-PET/CT/SPECT data supports three subset selection methods
+    * Divide the data into N segments
+    * Take every Nth measurement
+    * Randomly sample the measurement data
+* Seven image-based preconditioners
+  * Diagonal preconditioner
+  * EM-preconditioner
+  * IEM-preconditioner
+  * Momentum-based preconditioner
+  * Gradient-based preconditioner
+  * Filtering-based preconditioner
+  * Curvature-based preconditioner
+* Two measurement-based preconditioner
+  * Diagonal preconditioner
+  * Filtering-based preconditioner
+* Both filtering-based preconditioners support the same windowing functions and FDK/FBP
+* Filtering-based preconditioner can optionally be used for N iterations/subiterations only
+* Supports positivity enforcement for non-Poisson algorithms
+* Supports manual initial values
+* Allows the storage and output of the intermediate forward projections
+* Insert scatter/randoms correction data into the reconstruction with supported algorithms
+
+### PET features
+
+* Optimized for PET
+* Load GATE ROOT data for cylindrical/ECAT PET systems
+  * Automatically convert the PET data into sinograms
+  * Export trues, prompts, randoms and scatter sinograms
+    * Rayleigh or Compton scatter in the detector and/or phantom can be separately selected
+  * Construct dynamic sinograms
+  * Obtain a ground truth image from the GATE ROOT data
+* Supports orthogonal distance-based ray tracer
+* All projectors automatically use probabilities rather than the length of the line of intersection
+* Automatically compute detector/source coordinates for cylindrical PET data (both GATE and non-GATE data)
+* Several other subset selection methods
+  * Use every Nth column sinogram bin
+  * Use every Nth sinogram row
+  * Use every Nth sinogram column
+  * Use every Nth sinogram
+  * Randomly sample the sinograms
+  * Select the sinograms based on prime factors
+* Supports attenuation correction during reconstruction, either image-based or sinogram-based
+* Supports normalization correction during reconstruction
+* Supports any manual sinogram-based correction
+* Supports time-of-flight (TOF) data
+* Supports formation of TOF sinograms from GATE data
+
+### CT data
+* Optimized for (CB)CT data
+* Load GATE CT projections images
+* Supports GPU-optimized projectors
+  * Voxel-based backprojector as well as the previously mentioned forward projectors
+  * Branchless distance-driven projector, both for forward and backward projections
+    * Allows subtraction of the DC-component
+  * Supports hybrid projectors
+* Supports extended FOV
+  * Regularization computed only with the main image region
+* Supports multi-resolution reconstruction
+  * Extended FOV can have reduced resolution
+  * Resolution can be manually set
+  * Can be set only for axial, only for transaxial or for both directions
+* Supports projection image extrapolation
+  * Automatically extrapolate and weight projections to fix out-of-FOV artefacts
+* Supports offset correction
+  * Offset weights can be automatically computed
+  * Each projection has their own weight
+* Several other subset selection methods
+  * Use every Nth column of the projection image
+  * Use every Nth projection image row
+  * Use every Nth projection image column
+  * Use every Nth projection image
+  * Randomly sample the projection images
+  * Select the projection images based on prime factors
+* Most of the Poisson-based algorithms are supported with transmission-based (i.e. Lambert-Beer law) data as well
+  * These include PKMA, MBSREM, RAMLA, ROSEM, OSEM, MLEM and BSREM
+
+### SPECT data
+* Optimized for parallel hole SPECT data
+* Load GATE SPECT projections images
+* Automatically compute detector response function for hexagonal or round holes
+* Supports rotation-based projector
+* Supports same subset selection methods as CT
+
+## MATLAB/GNU Octave only
+
+* Load GATE ASCII (MATLAB/GNU Octave only) and LMF (MATLAB/GNU Octave only) data for cylindrical/ECAT PET systems
+* Load Inveon PET list-mode data 
 * Load Siemens Biograph mCT and Vision list-mode data
   * Supports both binned 32-bit list-mode data as well as 64-bit
   * Supports also .ptd-files
 * Automatically convert any of the above PET data into sinograms
-* Load GATE CT or SPECT projections images
-* Export trues, prompts, randoms and scatter sinograms
-  * Rayleigh or Compton scatter in the detector and/or phantom can be separately selected
-* Construct dynamic sinograms
-* Obtain a ground truth image from GATE ROOT, ASCII or LMF data
+* Obtain a ground truth image from GATE ASCII or LMF data
