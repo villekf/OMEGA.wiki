@@ -49,6 +49,7 @@ Full list of features for OMEGA v2.0
 * Supports manual initial values
 * Allows the storage and output of the intermediate forward projections
 * Insert scatter/randoms correction data into the reconstruction with supported algorithms
+* Allows input of object offsets
 
 ### PET features
 
@@ -81,6 +82,9 @@ Full list of features for OMEGA v2.0
 ### CT data
 * Optimized for (CB)CT data
 * Load GATE CT projections images
+* Automatically compute source/detector coordinates for CBCT systems
+  * Allows input of source and/or detector offsets
+  * Supports multi-bed (step-and-shoot) data
 * Supports GPU-optimized projectors
   * Voxel-based backprojector as well as the previously mentioned forward projectors
   * Branchless distance-driven projector, both for forward and backward projections
