@@ -81,6 +81,7 @@ Full list of features for OMEGA v2.0
 
 ### CT data
 * Optimized for (CB)CT data
+* Automatically load Planmeca CBCT data
 * Load GATE CT projections images
 * Automatically compute source/detector coordinates for CBCT systems
   * Allows input of source and/or detector offsets
