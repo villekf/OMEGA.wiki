@@ -14,11 +14,11 @@ Full list of features for OMEGA v2.0
 * Use custom algorithms by using the built-in projectors
   * A class object can be created which can be used to compute the forward and/or backward projections
 * Wide range of algorithms supported:
- * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI, OSL, hyperbolic prior
+ * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI and OSL
     * PDHG supports L1, L2 and Kullback-Leibler optimization
     * FDK/FBP supports several different windowing methods: Hamming, Hann, Blackman, Nuttal, Gaussian, Shepp-Logan, cosine, Parzen (de la Vallée Poussin) or none (ramp)
 * Wide range of regularization techniques/priors:
- * Quadratic prior, Huber, MRP, Weighted mean, TV, NLM, RDP, APLS, (proximal) TGV, proximal TV
+ * Quadratic prior, Huber, MRP, Weighted mean, TV, NLM, RDP, APLS, (proximal) TGV, proximal TV and hyperbolic prior
     * Several different non-local variations
     * TV, NLM and APLS support anatomic/prior image weighting
 * Supports time-varying dynamic data
