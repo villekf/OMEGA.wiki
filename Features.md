@@ -150,7 +150,7 @@ Full list of features for OMEGA v2.0
      * Single precision only
 * Supports custom algorithms with the use of OpenCL or CPU
    * A class object needs to be created first
-   * Forward and/or backward projections need to be transferred to host (CPU) first if using OpenCL
+   * Forward and/or backward projections are transferred to host (CPU) first if using OpenCL
    * Simply using `y = A*x` computes the forward projection when A is the class object
    * Similarly, `x = A' * y` computes the backprojection
    * Supports the system matrix approach, OpenCL or OpenMP (CPU)
