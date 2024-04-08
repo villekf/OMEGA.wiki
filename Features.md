@@ -50,6 +50,9 @@ Full list of features for OMEGA v2.0
 * Allows the storage and output of the intermediate forward projections
 * Insert scatter/randoms correction data into the reconstruction with supported algorithms
 * Allows input of object offsets
+* Use 2D masks to limit either forward projection or backprojection
+  * 2D mask in measurement space can be used to ignore certain measurements (values that are set at 0 are ignored)
+  * Similarly in backprojection the 2D mask can be used to specify the voxels to reconstruct (likewise values that are 0 are not reconstructed)
 
 ### PET features
 
