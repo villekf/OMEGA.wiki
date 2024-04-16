@@ -11,8 +11,11 @@ Full list of features for OMEGA v2.0
     * Also multi-ray version available
   * Interpolation-based ray tracer
   * Volume of intersection ray tracer
+  * Supports hybrid projectors
+  * All projectors have 100% GPU support
 * Use custom algorithms by using the built-in projectors
   * A class object can be created which can be used to compute the forward and/or backward projections
+  * Available in MATLAB, GNU Octave and Python
 * Wide range of algorithms supported:
  * MLEM, OSEM, RAMLA, BSREM, MBSREM, PKMA, LSQR, CGLS, FISTA, (A/E)COSEM, ROSEM, DRAMA, PDHG, CV, FDK/FBP, PDDY, SPS, RBI and OSL
     * PDHG supports L1, L2 and Kullback-Leibler optimization
@@ -22,13 +25,14 @@ Full list of features for OMEGA v2.0
     * Several different non-local variations
     * TV, NLM and APLS support anatomic/prior image weighting
 * Supports time-varying dynamic data
+  * Reconstruct dynamic data with static algorithms
 * OpenCL and CUDA support (single precision only)
 * Point spread function blurring
   * Optional deblurring available
 * Save the last iteration or specific iterations
 * Supports subsets
   * Several different ways to select subsets
-  * Non-PET/CT/SPECT data supports three subset selection methods
+  * Non-PET/Non-CT/Non-SPECT data or list-mode PET data supports three subset selection methods
     * Divide the data into N segments
     * Take every Nth measurement
     * Randomly sample the measurement data
@@ -40,19 +44,28 @@ Full list of features for OMEGA v2.0
   * Gradient-based preconditioner
   * Filtering-based preconditioner
   * Curvature-based preconditioner
-* Two measurement-based preconditioner
+* Two measurement-based preconditioners
   * Diagonal preconditioner
   * Filtering-based preconditioner
-* Both filtering-based preconditioners support the same windowing functions and FDK/FBP
+* Both filtering-based preconditioners support the same windowing functions as FDK/FBP
 * Filtering-based preconditioner can optionally be used for N iterations/subiterations only
 * Supports positivity enforcement for non-Poisson algorithms
 * Supports manual initial values
 * Allows the storage and output of the intermediate forward projections
-* Insert scatter/randoms correction data into the reconstruction with supported algorithms
+* Insert scatter and/or randoms correction data into the reconstruction with supported algorithms (Poisson-based algorithms)
 * Allows input of object offsets
-* Use 2D masks to limit either forward projection or backprojection
+  * If the object is not centered on the origin
+* Use 2D masks to limit forward projection and/or backprojection
   * 2D mask in measurement space can be used to ignore certain measurements (values that are set at 0 are ignored)
   * Similarly in backprojection the 2D mask can be used to specify the voxels to reconstruct (likewise values that are 0 are not reconstructed)
+* Supports multi-resolution reconstruction
+  * Extended FOV can have reduced resolution
+  * Resolution can be manually set
+  * Can be set only for axial, only for transaxial or for both directions
+  * Should work with all non-SPECT data
+* Allows the use of extended FOV without multi-resolution as well
+  * Priors/regularization computed only in the main volume
+  * Automatic cropping of the image
 
 ### PET features
 
@@ -61,7 +74,7 @@ Full list of features for OMEGA v2.0
   * Automatically convert the PET data into sinograms
   * Export trues, prompts, randoms and scatter sinograms
     * Rayleigh or Compton scatter in the detector and/or phantom can be separately selected
-  * Construct dynamic sinograms
+  * Form and reconstruct dynamic sinograms
   * Obtain a ground truth image from the GATE ROOT data
 * Supports orthogonal distance-based ray tracer
 * All projectors automatically use probabilities rather than the length of the line of intersection
@@ -85,6 +98,7 @@ Full list of features for OMEGA v2.0
 ### CT data
 * Optimized for (CB)CT data
 * Automatically load Planmeca CBCT data
+* Automatically load image-based projections (e.g. tiff-images)
 * Load GATE CT projections images
 * Automatically compute source/detector coordinates for CBCT systems
   * Allows input of source and/or detector offsets
@@ -94,14 +108,8 @@ Full list of features for OMEGA v2.0
   * Branchless distance-driven projector, both for forward and backward projections
     * Allows subtraction of the DC-component
   * Supports hybrid projectors
-* Supports extended FOV
-  * Regularization computed only with the main image region
-* Supports multi-resolution reconstruction
-  * Extended FOV can have reduced resolution
-  * Resolution can be manually set
-  * Can be set only for axial, only for transaxial or for both directions
 * Supports projection image extrapolation
-  * Automatically extrapolate and weight projections to fix out-of-FOV artefacts
+  * Automatically extrapolate and weight projections to fix out-of-FOV artifacts
 * Supports offset correction
   * Offset weights can be automatically computed
   * Each projection has their own weight
@@ -124,13 +132,13 @@ Full list of features for OMEGA v2.0
 
 ## MATLAB/GNU Octave only
 
-* Load GATE ASCII and LMF data for cylindrical/ECAT PET systems
+* Load GATE ASCII and LMF (LMF support has bee deprecated) data for cylindrical/ECAT PET systems
 * Load Inveon PET list-mode data 
 * Load Siemens Biograph mCT and Vision list-mode data
   * Supports both binned 32-bit list-mode data as well as 64-bit
   * Supports also .ptd-files
 * Automatically convert any of the above PET data into sinograms
-* Obtain a ground truth image from GATE ASCII or LMF data
+* Obtain a ground truth image from GATE ASCII or LMF data (LMF support has bee deprecated)
 * Several different "implementations" available that perform the computations either on the CPU or the GPU
    * Implementation 1 forms a sparse system matrix that is used in computations
      * Double precision only
@@ -172,3 +180,12 @@ Full list of features for OMEGA v2.0
 * Individual functions to load MetaImage or Interfile data
 * Few additional priors
    * FMH and L-filter
+
+## Python only
+
+* Supports custom algorithms with the use of OpenCL or CUDA
+  * All computations can be performed on the GPU without the need to transfer the data to host first
+  * `y = A * x` computes the forward projection
+  * `x = A.T() * y` computes the backprojection
+  * Allows the seamless use of Arrayfire arrays to easy implementation of algorithms without the need for GPU coding knowledge
+  * Same code can be used for either OpenCL or CUDA
