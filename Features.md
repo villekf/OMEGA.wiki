@@ -187,5 +187,5 @@ Full list of features for OMEGA v2.0
   * All computations can be performed on the GPU without the need to transfer the data to host first
   * `y = A * x` computes the forward projection
   * `x = A.T() * y` computes the backprojection
-  * Allows the seamless use of Arrayfire arrays for easy implementation of algorithms without the need for GPU coding knowledge
+  * Allows the seamless use of Arrayfire arrays for easy implementation of custom, user-made, algorithms without the need for GPU coding knowledge
   * Same code can be used for either OpenCL or CUDA
