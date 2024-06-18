@@ -1,4 +1,6 @@
-Welcome to the OMEGA wiki! This wiki is under construction and will get more documentation as the time goes on.
+# THIS DOCUMENTATION IS FOR VERSIONS 1.2.1 AND BELOW. FOR VERSION 2.0 AND UP, SEE [https://omega-doc.readthedocs.io/en/latest/](https://omega-doc.readthedocs.io/en/latest/). MOST OF THE PET RELATED DOCUMENTATION HERE IS STILL VALID FOR VERSION 2.0 AND UP THOUGH.
+
+Welcome to the OMEGA wiki!
 
 The same documentation can be found in HTML format in the doc-folder and can be viewed in MATLAB documentation under the "Supplemental software" label. You can also manually view it by opening [contents.html](https://github.com/villekf/OMEGA/blob/master/doc/contents.html).
 
