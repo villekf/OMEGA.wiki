@@ -1,4 +1,4 @@
-# THIS DOCUMENTATION IS FOR VERSIONS 1.2.1 AND BELOW. FOR VERSION 2.0 AND UP, SEE [https://omega-doc.readthedocs.io/en/latest/](https://omega-doc.readthedocs.io/en/latest/). MOST OF THE PET RELATED DOCUMENTATION HERE IS STILL VALID FOR VERSION 2.0 AND UP THOUGH.
+# THIS DOCUMENTATION IS FOR VERSIONS 1.2.1 AND BELOW. FOR VERSION 2.0 AND UP, SEE [https://omega-doc.readthedocs.io/latest/](https://omega-doc.readthedocs.io/en/latest/). MOST OF THE PET RELATED DOCUMENTATION HERE IS STILL VALID FOR VERSION 2.0 AND UP THOUGH.
 
 Welcome to the OMEGA wiki!
 
